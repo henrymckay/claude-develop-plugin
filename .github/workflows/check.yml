@@ -16,7 +16,7 @@ jobs:
       - name: Compare the shared start-up files with their master
         run: |
           for file in shared.md session-start.sh; do
-            curl -fsSL "https://raw.githubusercontent.com/henrymckay/claude/main/plugins/manage-project/hooks/$file" | cmp - "hooks/$file"
+            curl -fsSL "https://raw.githubusercontent.com/henrymckay/claude/main/plugins/write-code/hooks/$file" | cmp - "hooks/$file"
           done
       - name: Test the scripts
         run: python3 -m unittest discover -s skills/write-plugin/scripts -p 'test_*.py'

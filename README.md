@@ -38,7 +38,7 @@ claude plugin eval . --ablation none --no-publish --trust-plugin --scaffold --al
 ```
 
 `hooks/shared.md` and `hooks/session-start.sh` are copies.
-Their master is in `claude`, under `plugins/manage-project/hooks`, and a [check](.github/workflows/check.yml) fails when they differ.
+Their master is in `claude`, under `plugins/write-code/hooks`, and a [check](.github/workflows/check.yml) fails when they differ.
 
 ## 🗂️ Records
 
