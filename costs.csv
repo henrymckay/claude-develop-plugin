@@ -1,0 +1,27 @@
+agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,stage,started,wall_minutes
+1,952271,154432,1.74,xhigh,20,claude-opus-5-6,39105,e52c6353-144a-462c-9b0f-e4ffc0cf810a,costs.py on the agent's transcript,"rebuild step 2: rule keeper, review-plugin and write-skills",2026-12-29,4.7
+1,6603527,310395,5.37,xhigh,66,claude-opus-5-6,124716,e52c6353-144a-462c-9b0f-e4ffc0cf810a,costs.py on the agent's transcript,"rebuild step 2: test writer, maintain-plugin and the exam",2026-12-29,25.5
+,,,5.87,,,claude-opus-5-6,,e52c6353-144a-462c-9b0f-e4ffc0cf810a,"claude plugin eval's per-case totals, as the test writer reported",rebuild step 2: plain runs while writing maintain-plugin's tests,2026-12-29,
+,,,3.34,,,claude-opus-5-6,,e52c6353-144a-462c-9b0f-e4ffc0cf810a,claude plugin eval's totals,"rebuild step 4: maintain-plugin's visible tests, first round",2026-12-29,
+,,,2.59,,,claude-opus-5-6,,e52c6353-144a-462c-9b0f-e4ffc0cf810a,claude plugin eval's totals,"rebuild step 4: maintain-plugin's visible tests, second round",2026-12-29,
+1,8917595,614241,7.09,xhigh,82,claude-opus-5-6,111508,e52c6353-144a-462c-9b0f-e4ffc0cf810a,costs.py on the agent's transcript,"rebuild step 4: editor, maintain-plugin, three rounds",2026-12-29,27.5
+1,1782942,162431,1.67,xhigh,34,claude-opus-5-6,24942,e52c6353-144a-462c-9b0f-e4ffc0cf810a,costs.py on the agent's transcript,"rebuild step 4: reviewer, maintain-plugin, two rounds",2026-12-29,8.6
+1,1372125,290353,2.45,xhigh,28,claude-opus-5-6,36008,e52c6353-144a-462c-9b0f-e4ffc0cf810a,costs.py on the agent's transcript,"rebuild step 4: rule keeper, maintain-plugin old against new, two rounds",2026-12-29,13.8
+,,,1.04,,,claude-opus-5-6,,e52c6353-144a-462c-9b0f-e4ffc0cf810a,claude plugin eval's totals,rebuild step 4: maintain-plugin's hidden test,2026-12-29,
+3,,,2.47,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,"rebuild step 4: maintain-plugin's sweep case, three runs on the final wording",2026-12-29,
+3,,,1.86,,,claude-opus-5-6,,f8546d5d-e87d-415d-b61f-2d93a916f2e8,claude plugin eval's totals,rebuild step 4: maintain-plugin's visible tests on the final wording,2026-12-29,
+1,,,2.50,high,,claude-fable-5-2,,af22668b-d3fa-40d7-853f-3a6c448dd793,claude -p's own cost report,short maintain-plugin: written,2026-12-30,5.1
+1,,,2.01,xhigh,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,claude -p's own cost report,short maintain-plugin: checked and fixed,2026-12-30,6.4
+8,,,3.08,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,claude plugin eval's own cost report,"older tests: short maintain-plugin, four cases twice",2026-12-30,
+0,,,4.37,,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"the session's replies since the last row, at costs.py's prices",short maintain-plugin and upkeep: coordinator,2026-12-30,
+11,,,21.37,,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"their transcripts, at costs.py's prices",maintain-plugin rewritten by its own rules: writers and fresh readers,2026-12-30,
+,,,7.71,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"claude -p's and claude plugin eval's own reports, Sonnet 5.6 judging included",maintain-plugin before the mend: four older cases twice and the tidy-up,2026-12-31,
+8,,,12.63,xhigh,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"their transcripts, at costs.py's prices",maintain-plugin: the map and simplify steps mended (issue 232),2026-12-31,22.9
+,,,7.08,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"claude -p's and claude plugin eval's own reports, Sonnet 5.6 judging included","maintain-plugin after the mend: eight cases once, one loading case twice more, the tidy-up",2026-12-31,
+0,,,35.76,,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"the session's replies since the last row and small helpers, at costs.py's prices","maintain-plugin rewrite, tests and pull request: coordinator",2026-12-31,
+5,,,14.82,xhigh,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"their transcripts, at costs.py's prices","develop-plugin: the owner's review changes (issues 234, 235): the editor and its four simplify reviewers",2026-12-31,26.8
+2,,,2.51,xhigh,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"their transcripts, at costs.py's prices","develop-plugin: two fresh readers, old against new and new against the need",2026-12-31,3.3
+1,,,2.11,xhigh,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"their transcripts, at costs.py's prices",develop-plugin: the readers' findings mended,2026-12-31,7.3
+,,,5.18,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"claude plugin eval's own reports, Sonnet 5.6 judging included","develop-plugin: loading before and after the rename, seven predicted misses, four kept cases",2026-12-31,
+0,,,8.65,,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"the session's replies since the last row and one small helper, at costs.py's prices","develop-plugin: planning with the owner, review and records: coordinator",2026-12-31,
+,,,1.98,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"claude plugin eval's own reports, Sonnet 5.6 judging included",develop-plugin: the five kept cases not yet run on the final text,2026-12-31,
