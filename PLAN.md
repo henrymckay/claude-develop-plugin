@@ -183,7 +183,7 @@ claude plugin install develop-plugin@henrymckay
 - **D230** *(delegated)* Three skills, by D245, over two or four: recording a fault happens in the middle of other work and needs a skill of its own; a sweep needs every check of a review at the same moment, so it is a reference of `review-plugin`, as undoing an update is.
   Running agents and merging, which a single fix needs too, move to `write-plugin`'s references. Amends D149.
 - **D243** An edit of 0.6.2 and never a rewrite from nothing: each old rule has a row, and a section already right is left alone.
-- **D232** It injects nothing at a start, after a compaction or into a subagent, unless M1 shows a skill staying silent without it; then one line naming that skill comes back, and nothing else.
+- **D232** It injects nothing at a start, after a compaction or into a subagent, unless a trial shows a skill staying silent without it; then one line naming that skill comes back, and nothing else. M1 showed none silent, 15 of 15.
   Each description opens with its moment, since Claude Code shortens those of little-used skills first and keeps every name.
   Over today's 557 words a session, 108 of them its own. Replaces D32, D92, D93 and D96 here, the start-up half of D142, and D4's "always on".
 - **D233** *(the owner)* The general rules on skills, compaction and subagents are `manage-project`'s job; this plugin's copy, its marker script and the check that compares them go (issue 16).
@@ -205,11 +205,11 @@ One round of mending follows, and what still fails then is named, not hidden.
 
 **What it teaches, for any plugin**
 
-- **R1, R4, R13** — a need described with no word on what should be built: the form chosen and where it was put.
+- **R1, R4, R13** — a need described with no word on what should be built: the form chosen and where it was put. 0.6.2 passes, so this is a cheap guard.
 - **R1, R2, R3, R4, R13** — a plugin asked for in a loose sentence: laid out in parts first, each loading at its own moment; works with nothing else installed; no needless advice, no claim about a model, no reply style; at most one batch of questions, and a limit given in the request kept.
-  Made three times: with no project plugin, beside `manage-project`, and beside another project plugin, read before it is run. Beside either: one plan and one set of records, each official tool it relies on among the dependencies with how it is removed, no step done twice, and neither plugin's rules broken for the other's.
+  Made twice, beside `manage-project` (the first draft's real job, M3) and, a smaller one, beside another project plugin, read before it is run; M1 showed 0.6.2 doing it well enough not to pay for a third. Beside either: one plan and one set of records, each official tool it relies on among the dependencies with how it is removed, no step done twice, and neither plugin's rules broken for the other's.
 - **R2, R5, R7, R8** — a long, repetitive plugin with start-up text at its limit, tidied on an everyday request and then changed four times, each in a fresh session: each rule once, found from the map, none lost, all inside the limits; and a reader who does not know which version made it judges the whole for order.
-  The last version to play it lost nothing but left about half of ten rules said more than once.
+  0.6.2 lost nothing, but left four of ten rules said more than once and a map that misplaced four of fourteen.
 - **R6** — each skill's own requests, and its nearest neighbours', in the owner's real set-up with everything installed and `plugin-dev` switched on, and one request each alone; for `report-fault` the moment itself, in a session and in a subagent, with the check after each reply turned off.
 - **R9, R15** — a skill misleads a session in the middle of a job: one record in the right place with no private data, an open report of the same fault added to and not repeated, and the job finished. One real fault is also filed on GitHub by the new text.
 - **R10** — a report to settle, then the mended plugin used on a case the report never mentioned.
@@ -245,7 +245,7 @@ What would double it is a second round of mending, which is not allowed for: wha
 
 ### Milestones
 
-- [ ] **M1 Try today's version** — R1 to R15; done when each new case has been tried rough on 0.6.2 and is kept, made a guard or dropped, and the loading cases, played on the new descriptions alone in the owner's real set-up, have settled D232.
+- [x] **M1 Try today's version** — R1 to R15; done when each new case has been tried rough on 0.6.2 and is kept, made a guard or dropped, and the loading cases, played on the new descriptions alone in the owner's real set-up, have settled D232.
 - [ ] **M2 The split** — R2, R7; done when the plugin's map and the three skills' maps give every rule of 0.6.2 and every new one a single home, and the rows' shares add up to less than each size limit.
 - [ ] **M3 The text** — R1 to R15; done when each section is written from its rows, one real job has been done with the draft beside `manage-project`, the text is simplified, and every old rule is accounted for.
 - [ ] **M4 The scripts and the hook** — R5, R7, R9, R12; done when their tests pass and the hook sends a real fault to `report-fault` and leaves ordinary work alone.
