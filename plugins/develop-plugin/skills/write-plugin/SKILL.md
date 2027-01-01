@@ -33,7 +33,7 @@ Most go wrong by a patch for the case, not its cause, a rule said twice, or an e
 
 - **Pushing, merging and releasing, the tag included, wait for the user**, unless they or the repo's plan said otherwise; read `references/merge.md` before you merge, rename, release or get a plugin to its users, or when a reader or security review refuses.
 - **With nobody present, open a pull request and never merge it** until the user has signed in the repo's `PLAN.md` that an unattended run may, whatever else it says of merging.
-- Always the user's: installs, account settings, a new hosted repository, and anything permanent or public beyond the plugin's repository.
+- Always the user's: installs in their set-up, account settings, a new hosted repository, and anything permanent or public beyond the plugin's repository.
 - **Put no secret and nobody's data in a plugin, commit, record or post**, only the shape of the case.
   An owner's preferences, which their skill is for, go in once they know who can see it.
 - Where Claude Code refuses an action, never reach it another way.
@@ -136,7 +136,7 @@ Never skip the map (step 1) or the simplify pass (step 4), as one tidy-up silent
 5. Compare old with new, rule by rule, from `git show <commit before the work>:<path>` or a copy made first, never from memory.
    Mark each rule kept, moved, merged, reworded or dropped, and put back what went missing; a dropped pointer drops the rules behind it, unless they reach the reader another way.
 6. Bring the rest into line in the same commit: both maps, the description, injected text, the README and every pointer, grepping the skill and its neighbours for the section's name and what changed.
-   Raise the `version` wherever it is stated, or installed copies never update.
+   Raise the `version` wherever stated, or installed copies never update.
 7. Check it with `claude plugin validate --strict` (a plugin only) and `python3 "${CLAUDE_SKILL_DIR}/scripts/check_skill.py" <plugin or skill folder>` (`--another-owners` on another owner's, which may have no map).
    Then read that each section does only its row's job and each pointer is true.
 

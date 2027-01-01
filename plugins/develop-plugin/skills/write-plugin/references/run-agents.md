@@ -25,7 +25,7 @@ How an agent is briefed, and what a paid or unwatched step may spend.
   Set no limit of your own.
 - **Under the user's limit, take on a report or a round of mending only while what is left still covers what finishes it**: every check, the simplify pass, the fresh reader, any other review due and the pull request.
   Then take on no more, finish those and say why.
-- **Whoever sets a limit for one round counts the same in it**, and where it cannot cover them asks before the round, not after.
+- **Count the same in a limit for one round, whoever set it**, and where it cannot cover them ask before the round, not after.
   With nobody present, mend only what it covers to the finish, and report the rest with what it would cost.
 - **Stop an agent that passes twice its figure and look at it** (a default, 2026-12), which allows for a poor estimate but not a runaway; the outside review is excepted.
 - **With nobody present, stop at a clean commit once the run has spent twice its own estimate**, and say so and how to take it up again.
