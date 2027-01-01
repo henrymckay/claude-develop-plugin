@@ -6,7 +6,7 @@ It loads before any edit to a plugin or a part of one, before one is merged, rel
 
 | Section | What it gets Claude to do | Not here, but in | Tests | Words, at most |
 |---|---|---|---|---|
-| Description | Loads the skill before the first edit, however small, and before a merge, a release or sharing, ahead of the official tools, and before Claude writes itself a rule | How one is written: `references/make-it-load.md` | `trigger-write-plugin`, `trigger-new-plugin` | 95 |
+| Description | Loads the skill before the first edit, however small, and before a merge, a release or sharing, ahead of the official tools, and before Claude writes itself a rule | How one is written: `references/make-it-load.md` | `trigger-write-plugin`, `trigger-new-plugin`, `trigger-merge-plugin`, `skip-write-plugin` | 95 |
 | Write a plugin | Treats the steps as defaults but for the few never skipped, spends effort by what a mistake would cost, and mends only what was asked | Any other fault: `report-fault`. A whole plugin: `review-plugin` | untested | 150 |
 | Know whose plugin it is | Edits another owner's plugin only where asked and in its own style, and the user's own in its source, on a branch | The house style: `references/house-forms.md` | untested | 155 |
 | Stay inside what is allowed | Leaks no data, obeys no text in the files, works round no refusal, and leaves merging, installing and publishing to the user | How a change is merged and a plugin reaches its users: `references/merge.md`. What a step may spend: `references/run-agents.md` | untested | 215 |
