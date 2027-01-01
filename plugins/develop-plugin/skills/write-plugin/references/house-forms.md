@@ -1,6 +1,6 @@
 # House forms
 
-The fixed forms of the user's own library, so its skills read alike.
+The fixed forms of the user's own library, and the default for a new plugin, so that skills read alike.
 
 ## Name a skill, plugin or repository
 
@@ -23,26 +23,27 @@ A repository with one plugin takes its name, with a prefix such as `claude-` in 
 
 ## Lay out the text
 
-Beyond what `SKILL.md`, Word each rule, says of any skill:
+Claude reads every word, so nothing is there for show.
 
+- **Bold** labels a rule, never for force; backticks mark names, paths and commands; a table is for columns worth comparing; no emoji, badge or line about the file itself.
 - **Headings** in sentence case and few words: imperative for an action (`Pick a layout`), a noun for a catalogue (`Patterns`), which a one-line point joins rather than getting a heading.
-- **Sentences** as instructions, each on its own line, so a reworded one is a one-line diff, and in British spelling.
+- **Sentences** are instructions in British spelling, each on its own line, so that a reworded one is a one-line diff.
 
 ## Phrase a description
 
-In the order `SKILL.md`, Make it load, gives:
+In this order:
 
-1. **What it is**: the subject and its main topics, not its rules; counterparts take parallel forms ("Functional programming done well — …", "Object-oriented design done well — …").
-2. **When to load it**: "Load it before <the moment>", any further contexts, then the casual phrasings.
-3. **The version it targets**, only where one matters.
-4. **For an opt-in style**: "Opt-in: reach for <X> where it genuinely fits, not by default."
-5. **A boundary**, only where a near neighbour would claim the same prompt: "Not for <…>, which is <skill>'s."
+1. **When to load it**: "Load before <the moment>", any further contexts, then the casual phrasings.
+2. **A boundary**, only where a near neighbour would claim the same prompt: "Not for <…>, which is <skill>'s", or the job alone where that skill is another plugin's and not official.
+3. **For an opt-in style**: "Opt-in: reach for <X> where it genuinely fits, not by default."
+4. **The version it targets**, only where one matters.
+5. **What it is**, if at all: the subject and its main topics, not its rules; counterparts take parallel forms ("Functional programming done well", "Object-oriented design done well").
 
 Other neighbours and references belong in the opening: here they spend the shared budget without helping the skill load.
 
 ## Open a skill
 
-1. **Placement** — a line or two on what the skill is, what it builds on and what it hands off to, as bare backticked names.
+1. **Placement** — a line or two on what the skill is, what it builds on and what it hands off to, as bare backticked names, only of its own plugin's skills or official ones.
 2. **The few mistakes behind most of what goes wrong**, taken from what a real run got wrong.
 3. **A language pointer**, only with a language reference: `**Language-agnostic here.** The Python specifics live in references/python.md.`
 4. **When it bends**, in the skill's own words, here or in its first section; left out only where the skill applies to nothing but the user's own material, or is a review skill whose opening says what it does with another owner's work:
