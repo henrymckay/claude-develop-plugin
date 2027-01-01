@@ -37,5 +37,5 @@ For a new plugin or a finished one, in this order:
 
    Never make a repository public to get a route.
 3. **Prove it by an install from that marketplace or `.zip`**, in an empty set-up (a new `CLAUDE_CONFIG_DIR`), and show the output: your working copy loads even where what they get lacks a part.
-4. **List in order the steps only the owner can take.**
-   Nobody else can reach their account, so ask them to add the plugin there, try one request and say what happened; until then, call it unproven there.
+4. **List in order the steps left to the owner**, and to each user in their own account, which nobody else can reach: add the plugin there, try one request and say what happened.
+   Until they do, call it unproven there.

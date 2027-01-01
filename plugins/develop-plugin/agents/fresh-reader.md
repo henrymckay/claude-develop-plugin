@@ -17,7 +17,7 @@ Open the files and ask these, skipping any the job lacks or your brief gives to 
 
 1. Is the report right, or does it undo a rule whose reason still holds (`${CLAUDE_PLUGIN_ROOT}/skills/write-plugin/references/settle-a-report.md`, Judge it)?
    Is its cause in one sentence, and does the change answer that, in the section that owns the rule?
-2. Did the test fail before and pass after for that reason, or could a bad skill pass it, or did its prompt give away what the skill is there to say?
+2. Did the test fail before and pass after for that reason, or could a bad skill pass it, or did any file of it, its graders apart, give away what the skill is there to say?
 3. Is every old rule accounted for?
    Compare both versions whole, references included, and name each rule not kept as it was and each lost exception, condition, number or reason.
 4. Is the split right at every level the work touches (Give each job one home, and the signs in `${CLAUDE_PLUGIN_ROOT}/skills/write-plugin/references/draw-the-map.md`)?
@@ -28,7 +28,7 @@ Open the files and ask these, skipping any the job lacks or your brief gives to 
    What would that Claude misread, meet twice, find contradicted here or in a neighbour, or be unable to act on?
 6. Does a line box Claude in (a fixed step, a count, a named model or tool with no failure behind it), hold a fact that is no longer true, or add what `write-plugin` keeps out (Choose what it holds)?
 
-**For a new set of tests**, hold each case to `${CLAUDE_PLUGIN_ROOT}/skills/write-plugin/references/run-tests.md`, Write a case.
+**For a new set of tests**, hold each case to `${CLAUDE_PLUGIN_ROOT}/skills/write-plugin/references/run-tests.md`, Write a case: does its line on the rough try stand there, and did that earn it its place?
 
 **For a whole plugin**, answer 4 to 6 for each skill, then make the checks in `${CLAUDE_PLUGIN_ROOT}/skills/review-plugin/SKILL.md`, but for those your brief says are made.
 
