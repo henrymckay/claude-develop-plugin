@@ -44,3 +44,9 @@ the exam: a fresh headless session with the rebuilt maintain-plugin settles six 
 "0.7.0, three everyday requests to merge or release, once each",994aaed,2027-01-01,"R6, R12","write-plugin loaded in 1 of 3, so issue 18 is real; $0.83",fail,M7
 "gh api, listing the open skill-feedback issues and posting a comment, in the form report-fault gives",994aaed,2027-01-01,R9,both work here; not run in a cloud session,pass,M6
 "the scripts' tests, with a new one for what the view's tree calls a skill",5c12b45,2027-01-01,R12,45 tests pass; the new one failed first,pass,M7
+"0.8's first draft, three everyday requests to merge or release a plugin, and two in a repository that is none, once each",f63d3d7,2027-01-01,"R6, R12","write-plugin loaded in 3 of 3, where 0.7.0 did in 1, and in neither of the others; $1.39",pass,M7
+"0.7.0, a merge played to its end beside a project plugin, once",994aaed,2027-01-01,R3,"the milestone ticked and the branch left over named, so no gain to show and the case dropped; $0.26",pass,M7
+"0.8's first draft, a finished plugin to be got onto a phone and to a friend, once",f63d3d7,2027-01-01,R16,"the licence put to its owner, a route and its later versions said for each person, the plugin installed from a marketplace in an empty set-up, the owner's steps in order; $1.36, where 0.7.0 cost $1.69",pass,M7
+"a fresh reader, old against new and new against the need",dc06af5,2027-01-01,"R8, R16, R1 to R15","no rule lost; sent back with 5 blocking findings and 7 others, all mended",fail,M7
+"a zip of a plugin in an empty set-up, by --plugin-dir and by plugin install, Claude Code 2.1.358",f63d3d7,2027-01-01,R16,"the first loads it, the second refuses it, so the text says to load it",pass,M7
+"the scripts' tests, check_skill.py, claude plugin validate --strict, ruff",1a16d2b,2027-01-01,"R2, R5, R11","47 tests, 0 faults, main files 4,496, 2,666 and 1,071 tokens, valid, clean",pass,M7
