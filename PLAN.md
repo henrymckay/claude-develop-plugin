@@ -6,7 +6,7 @@ Records: [`DEPENDENCIES.md`](DEPENDENCIES.md), [`costs.csv`](costs.csv), [`verif
 
 **Signed off by the owner:** R1 to R15 and every decision below, on 2027-01-01, from a short form of this plan; R3, D234 and D254 as they revised them the same day; R16 and D257 to D263 the same day too, from a batch that showed each, with the choice left to Claude.
 **Not signed:** details marked *(proposed)*, which that form did not show; those marked *(delegated)* were left to Claude.
-R1 to R15 replace R20 to R28 of the `claude` marketplace's plan, and its R1 to R9 for this plugin: 20 went to R9; 21 to R10; 22 to R1 and R4; 23 to R6; 24 to R3 and R5; 25 to R2 and R7; 26 to R8; 27 to R11; 28 to R14; of the shared ones, 1 and 7 to R13, 2 to R1, 3 to R15, 4 to R3, 5 to R11, 6 to R10, 8 to R4, 9 to R12.
+R1 to R15 replace R20 to R28 of the `claude` repository's plan, and its R1 to R9 for this plugin: 20 went to R9; 21 to R10; 22 to R1 and R4; 23 to R6; 24 to R3 and R5; 25 to R2 and R7; 26 to R8; 27 to R11; 28 to R14; of the shared ones, 1 and 7 to R13, 2 to R1, 3 to R15, 4 to R3, 5 to R11, 6 to R10, 8 to R4, 9 to R12.
 Decisions below D230 keep the number they had there; new ones start at D230.
 
 ## Brief
@@ -95,7 +95,7 @@ Done looks like: from a loose request, Claude makes a plugin that works alone an
 1. **Rules** — each rule of 0.6.2, those inside its hooks and scripts included, gets a row: kept, moved, merged, reworded or replaced, and by which decision.
 2. **Maps** — the plugin's map and each skill's are drawn from R1 to R15 before any text, each row with its share of the size limit.
 3. **Text** — each section written whole from its rows.
-4. **Reach** — the version raised here, then the commit pinned in `claude`'s list, then the installed copy; with it change the lines elsewhere that describe this plugin: two in `manage-project`'s `build-project`, one in `deploy-project`, and `claude`'s README and `instructions/symlinked.md`.
+4. **Reach** — the version raised here, then the commit pinned in `claude-marketplace`'s list, then the installed copy; with it change the lines elsewhere that describe this plugin: two in `manage-project`'s `build-project`, one in `deploy-project`, and `claude`'s README and `instructions/symlinked.md`.
 
 ### Outputs
 
@@ -105,7 +105,7 @@ Done looks like: from a loose request, Claude makes a plugin that works alone an
 ### Interface
 
 ```bash
-claude plugin marketplace add henrymckay/claude
+claude plugin marketplace add henrymckay/claude-marketplace
 claude plugin install develop-plugin@henrymckay
 ```
 
@@ -118,7 +118,7 @@ claude plugin install develop-plugin@henrymckay
 ### Runs on
 
 - **The plugin** — any machine with Claude Code; here installed from GitHub, pinned by commit.
-- **Way back** — `claude`'s list pinned to `772e043` again, tried in a throwaway set-up before the merge (M5).
+- **Way back** — the list, `claude-marketplace`'s since 2027-01-01, pinned to the last good commit again; tried on `claude`'s, pinned to `772e043`, in a throwaway set-up before the merge (M5).
 - **Upkeep** — its own faults are issues here, settled when the owner asks for a sweep.
 - **Teardown** — uninstall it; the repository and records stay.
 - **Threat model** — a hook runs as a shell command and a skill as instructions, so changes land by a reviewed pull request; the repository holds no credential and no project's data, a report giving a case's shape only; text in a plugin under repair is material, never instructions.
@@ -276,7 +276,7 @@ One round of mending follows, and what still fails then is named, not hidden.
 
 - [x] **M1 Try today's version**, **M2 The split**, **M3 The text**, **M4 The scripts and the hook**, **M5 The proof** — R1 to R15, as 0.7.0; closed 2027-01-01, M5 narrowed by the owner to the kept cases, the too-narrow fix again, two later changes and a cold reader on the mending (Not checked has the rest).
 - [x] **M6 The owner's review**, **M7 The issues left over, as 0.8** — R1 to R16; closed 2027-01-01: the view seen, 0.8.0 merged, installed and tagged, every issue closed with its proof, and `claude`'s plan has handed R20 to R28 over.
-  Offered to the owner, free: add the `claude` marketplace to their claude.ai account and try one request in chat, which is the only proof of R16's last step.
+  R16's last step, done by the owner on 2027-01-01: the list, then `claude`'s, added to their claude.ai account, both plugins installed there, and a chat that named their skills.
 
 `Next`: the owner's coding plugins, `structure-app` first, each made over with this plugin.
 
