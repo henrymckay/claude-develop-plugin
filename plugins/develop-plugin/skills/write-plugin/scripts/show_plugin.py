@@ -14,6 +14,7 @@ import argparse
 import csv
 import io
 import json
+import os
 import re
 import subprocess
 import sys
@@ -297,8 +298,10 @@ def git(plugin, *given):
     """What a git command prints, as bytes; nothing where it fails or git is not there."""
     # The settings of somebody else's repository may name programs, which these would start.
     safe = ["-c", "safe.bareRepository=explicit", "-c", "log.showSignature=false", "-c", "core.fsmonitor=false"]
+    offline = os.environ | {"GIT_NO_LAZY_FETCH": "1", "GIT_ALLOW_PROTOCOL": ""}
+    command = ["git", *safe, "-C", str(plugin), *given]
     try:
-        return subprocess.run(["git", *safe, "-C", str(plugin), *given], capture_output=True, check=False).stdout
+        return subprocess.run(command, capture_output=True, check=False, env=offline).stdout
     except OSError:
         return b""
 
@@ -335,7 +338,7 @@ def old_hooks(plugin, commit):
     """The same for the plugin as a commit holds it, its evals never opened."""
     with tempfile.TemporaryDirectory() as folder:
         for name in git(plugin, "ls-tree", "-r", "--name-only", "-z", commit).decode().split("\0"):
-            if name and not {"evals", ".."} & set(Path(name).parts):
+            if name and not Path(name).is_absolute() and not {"evals", ".."} & set(Path(name).parts):
                 Path(folder, name).parent.mkdir(parents=True, exist_ok=True)
                 Path(folder, name).write_bytes(git(plugin, "cat-file", "blob", f"{commit}:./{name}"))
         return hook_parts(Path(folder).resolve())
