@@ -278,6 +278,12 @@ class CheckSkill(unittest.TestCase):
                 if "echo" not in str(changes):
                     self.assertEqual(found, code, printed)
 
+    def test_a_script_in_a_skill_is_followed_where_a_hook_names_its_path(self):
+        script = "skills/write-letters/scripts/say.sh"
+        moved = [("hooks/hooks.json", "/hooks/start.sh", f"/{script}")]
+        printed = check(moved, files=HOOKED | {script: "echo Hello\n"})[1]
+        self.assertIn(f"what {script} prints of its own", last_line(printed))
+
     def test_injected_text_is_held_to_the_maps_budget(self):
         two = "# Letters\n\n## Before\n\n" + "word " * 21 + "\n\n## After\n\nSend.\n"
         row = "| `hooks/context.md` | Says when to write | At a start | — | 20 |\n"
@@ -291,7 +297,7 @@ class CheckSkill(unittest.TestCase):
                 ("MAP.md", row, rows),
             ],
             "no word budget for hooks/context.md": [("MAP.md", row, row.replace("| 20 |", "| — |"))],
-            "no word budget for the prompt at Stop": [("MAP.md", "each reply | — | 20 |", "each reply | — | — |")],
+            "no word budget for the prompt at Stop": [("MAP.md", "reply | — | 20 |", "reply | — | — |")],
         }.items():
             with self.subTest(expected):
                 code, printed = check(changes, files=HOOKED)

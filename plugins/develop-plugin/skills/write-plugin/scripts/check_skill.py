@@ -163,13 +163,15 @@ def hook_texts(plugin, event, hook):
         return [(f"the prompt at {event}", hook["prompt"])], []
     command = " ".join([hook.get("command", ""), *map(str, hook.get("args", []))])
     files = [(path, path.relative_to(plugin)) for path in walk(plugin, ())]
-    held = [(path, name) for path, name in files if len(name.parts) > 1 and name.parts[0] != "skills"]
     texts, scripts, code = [], [], [command]
     for each in code:  # It grows, since a script may name a further file.
         each = re.sub(r"(?m)^\s*#.*", "", each)
-        for path, name in held:
+        for path, name in files:
+            # A skill's file and one beside the README share their names with a project's, so only a full path counts.
+            near = len(name.parts) > 1 and name.parts[0] != "skills"
+            wanted = re.escape(path.name if near else f"CLAUDE_PLUGIN_ROOT}}/{name.as_posix()}")
             known = name.as_posix() in [*scripts, *(text[0] for text in texts)]
-            if known or not re.search(rf"(?<![\w.-]){re.escape(path.name)}(?![\w-]|\.\w)", each):
+            if known or not re.search(rf"(?<![\w.-]){wanted}(?![\w-]|\.\w)", each):
                 continue
             text = path.read_text("utf-8", errors="replace")
             if path.suffix in {".md", ".txt"}:

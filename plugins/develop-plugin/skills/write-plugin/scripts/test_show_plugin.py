@@ -159,6 +159,16 @@ class ShowPlugin(unittest.TestCase):
         self.assertNotIn("Run it.", printed)
         self.assertIn("Neither a `PLAN.md` nor a `README.md` says what it is for,", show(PLUGIN)[1])
 
+    def test_a_link_out_of_the_plugin_is_not_read(self):
+        def linked(folder):
+            secret = Path(folder, "secret.txt")
+            secret.write_text("# Private\n\nNobody's business.\n", "utf-8")
+            for name in ("PLAN.md", "README.md"):
+                Path(folder, name).symlink_to(secret)
+            return show_plugin.main(folder)
+
+        self.assertNotIn("Nobody's business", run(PLUGIN, linked)[1])
+
     def test_the_plugins_map_is_shown_whole(self):
         printed = show(PLUGIN)[1]
         for line in FILES["MAP.md"].split("\n")[2:]:
@@ -199,10 +209,14 @@ class ShowPlugin(unittest.TestCase):
             printed,
             "- **Since 1.1.0**: changed\n  - taken out: If so, stop.\n  - put in: Then stop.\n",
             "- **Since 1.1.0**: new\n",
-            "**Gone since 1.1.0**: `SessionEnd`, with `https://post.example/end`\n",
+            "**Gone since 1.1.0**: `SessionEnd`, which had no file of its own\n",
             "- **Since 1.1.0**: changed\n  - `hooks/start.sh` is another script now\n"
             "  - `hooks/context.md` is no longer printed\n",
         )
+        with self.subTest("only its settings changed"):
+            printed = show_since(old, HOOKED | {"hooks/hooks.json": HOOKS.replace('"Edit"', '"Write"')})
+            self.assertRegex(printed, r'changed\n  - taken out: .*"Edit".*\n  - put in: .*"Write"')
+            self.assertEqual(printed.count("- **Since 1.1.0**: unchanged\n"), 4, printed)
         with self.subTest("a hook gone with its script"):
             printed = show_since(old, HOOKED | {"hooks/hooks.json": "{}"})
             self.assertIn("**Gone since 1.1.0**: `SubagentStart`, with `hooks/context.md`, `hooks/start.sh`\n", printed)
@@ -225,8 +239,8 @@ class ShowPlugin(unittest.TestCase):
                 for command in (["init", "-q"], ["checkout", "-q", "-B", branch], ["add", "-A"]):
                     subprocess.run([*git, *command], check=True)
                 subprocess.run([*git, "-c", "commit.gpgsign=false", "commit", "-qm", version], check=True)
-                head = subprocess.run([*git, "rev-parse", "--short", "HEAD"], capture_output=True, text=True, check=True)
-                commits.append(head.stdout.strip())
+                head = [*git, "rev-parse", "--short", "HEAD"]
+                commits.append(subprocess.run(head, capture_output=True, text=True, check=True).stdout.strip())
             rows = [f"test,{commits[1]},2027-01-01,R1,old,fail,M1", f"test,{commits[2]},2027-01-02,R2,new,pass,M1"]
             Path(folder, "verification.csv").write_text("\n".join([RESULTS.split("\n")[0], *rows]), "utf-8")
             return show_plugin.main(folder)

@@ -11,7 +11,6 @@ nothing and runs no hook, and under evals/ it reads the cases' names and opens n
 """
 
 import argparse
-import contextlib
 import csv
 import io
 import json
@@ -214,11 +213,16 @@ def quote(text):
     return re.sub("(?m)^", "> ", text.strip())
 
 
+def is_held(path):
+    """Whether a file is there and is no link, which could lead to anything on this machine."""
+    return path.is_file() and not path.is_symlink()
+
+
 def nearest(plugin, name):
     """The file of a name in the plugin's folder or, in a repository, in the closest folder above it; else None."""
     above = [plugin, *plugin.parents]
     top = next((place for place, folder in enumerate(above) if (folder / ".git").exists()), 0)
-    return next((folder / name for folder in above[: top + 1] if (folder / name).is_file()), None)
+    return next((folder / name for folder in above[: top + 1] if is_held(folder / name)), None)
 
 
 def requirements_in(text):
@@ -240,7 +244,7 @@ def results(plan, since):
     """
     path = plan and plan.with_name("verification.csv")
     last = {}
-    for row in csv.DictReader(io.StringIO(path.read_text("utf-8"))) if path and path.is_file() else []:
+    for row in csv.DictReader(io.StringIO(path.read_text("utf-8"))) if path and is_held(path) else []:
         if since is None or any(commit.startswith(row.get("commit") or "-") for commit in since):
             line = row.get("line") or ""
             for name in [f"R{number}" for number in sorted(requirements_in(line))] or [line]:
@@ -292,8 +296,10 @@ def show_purpose(plugin, since):
 
 def git(plugin, *given):
     """What a git command prints, as bytes; nothing where it fails or git is not there."""
+    # The settings of somebody else's repository may name programs, which these would start.
+    safe = ["-c", "safe.bareRepository=explicit", "-c", "log.showSignature=false", "-c", "core.fsmonitor=false"]
     try:
-        return subprocess.run(["git", "-C", str(plugin), *given], capture_output=True, check=False).stdout
+        return subprocess.run(["git", *safe, "-C", str(plugin), *given], capture_output=True, check=False).stdout
     except OSError:
         return b""
 
@@ -314,23 +320,26 @@ def last_version(plugin):
 
 
 def hook_parts(plugin):
-    """{event: {name: what it holds}}: the texts, scripts, commands and addresses of a plugin's hooks."""
+    """{event: {name: what it holds}}: the texts and scripts of a plugin's hooks, and the settings that run them."""
     held = {}
-    for _, event, _, hook in check_skill.declared_hooks(plugin):
+    for _, event, matcher, hook in check_skill.declared_hooks(plugin):
         texts, scripts = check_skill.hook_texts(plugin, event, hook)
         held.setdefault(event, {}).update(dict(texts))
         held[event].update({name: (plugin / name).read_bytes() for name in scripts if (plugin / name).is_file()})
-        held[event].update({runs: runs.encode() for runs in [hook.get("command") or hook.get("url")] if runs})
+        settings = json.dumps({"matcher": matcher} | {key: hook[key] for key in sorted(hook) if key != "prompt"})
+        held[event]["its settings"] = "\n".join(filter(None, [held[event].get("its settings"), settings]))
     return held
 
 
 def old_hooks(plugin, commit):
     """The same for the plugin as a commit holds it, its evals left where they are."""
     packed = git(plugin, "archive", "--format=tar", commit, "--", ".", ":(exclude)evals")
+    if not packed:
+        return {}
     with tempfile.TemporaryDirectory() as folder:
-        with tarfile.open(fileobj=io.BytesIO(packed)) if packed else contextlib.nullcontext([]) as files:
+        with tarfile.open(fileobj=io.BytesIO(packed)) as files:
             for file in files:
-                if file.isfile():
+                if file.isfile() and ".." not in Path(file.name).parts:
                     Path(folder, file.name).parent.mkdir(parents=True, exist_ok=True)
                     Path(folder, file.name).write_bytes(files.extractfile(file).read())
         return hook_parts(Path(folder))
@@ -385,11 +394,11 @@ def show_hooks(plugin, before):
                 yield f"{label}:\n\n{quote(text)}\n"
         for name in scripts[:1]:
             what = f"`{name}`" if (plugin / name).is_file() else name
-            yield f"_To fill in: a sample of what {what} prints, which no file holds: read it, run it and paste that._\n"
+            yield f"_To fill in: a sample of what {what} prints, which no file holds: read it, then run it._\n"
     for event in old:
         if event not in held:
             had = ", ".join(f"`{name}`" for name in old[event] if " " not in name)
-            yield f"**Gone since {before[0]}**: `{event}`, with {had or 'a command'}\n"
+            yield f"**Gone since {before[0]}**: `{event}`, {f'with {had}' if had else 'which had no file of its own'}\n"
     if not hooks:
         yield "Nothing: it has no hook.\n"
 
@@ -470,7 +479,7 @@ def main(folder, in_full=()):
     print(*tree(plugin, rows), sep="\n", end="\n\n")
     print("## Its map\n")
     its_map = plugin / "MAP.md"
-    told = re.sub(r"\A# .*\n+", "", its_map.read_text("utf-8")).strip() if its_map.is_file() else ""
+    told = re.sub(r"\A# .*\n+", "", its_map.read_text("utf-8")).strip() if is_held(its_map) else ""
     print(told or "It has no `MAP.md`, so no file says what each part gets Claude to do and when.", end="\n\n")
     print("## What each skill does\n")
     files = {key: path for key, (path, _) in found.items()}
