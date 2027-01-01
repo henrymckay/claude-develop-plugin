@@ -84,7 +84,7 @@ HOOKS = """{"hooks": {
   "SessionStart": [{"hooks": [{"type": "command", "command": "%s"}]}],
   "SubagentStart": [{"hooks": [{"type": "command", "command": "sh ${CLAUDE_PLUGIN_ROOT}/hooks/start.sh"}]}],
   "Stop": [{"hooks": [{"type": "prompt", "prompt": "Was a letter sent?"}]}]
-}}""" % PRINTS
+}}""".replace("%s", PRINTS)
 HOOK_ROWS = """| `hooks/hooks.json`, `SessionStart` | Says when to write | At a start | — | — |
 | `hooks/hooks.json`, `SubagentStart` | Says it to a helper | At its start | — | — |
 | `hooks/hooks.json`, `Stop` | Asks for the letter | After each reply | — | 20 |
@@ -168,7 +168,7 @@ class CheckSkill(unittest.TestCase):
                 self.assertIn("no MAP.md", last_line(printed))
 
     def test_a_plugin_of_one_part_needs_no_map_of_its_own(self):
-        code, printed = check(files={name: FILES[name] for name in FILES if name not in ("MAP.md", AGENT)})
+        printed = check(files={name: FILES[name] for name in FILES if name not in ("MAP.md", AGENT)})[1]
         self.assertNotIn("no MAP.md", printed)
 
     def test_an_old_command_still_runs(self):
@@ -201,8 +201,11 @@ class CheckSkill(unittest.TestCase):
         said = last_line(check()[1])
         self.assertRegex(said, r"^0 faults, 0 to look at, 1 skills; not checked: .*tells the truth")
         with self.subTest("a plugin whose skill alone was given"):
-            call = lambda folder: check_skill.main([Path(folder, "skills/write-letters")])  # noqa: E731
-            self.assertIn("whose folder was not given", last_line(run(FILES, call)[1]))
+
+            def alone(folder):
+                return check_skill.main([Path(folder, "skills/write-letters")])
+
+            self.assertIn("whose folder was not given", last_line(run(FILES, alone)[1]))
         with self.subTest("a linked skill"):
 
             def linked(folder):
