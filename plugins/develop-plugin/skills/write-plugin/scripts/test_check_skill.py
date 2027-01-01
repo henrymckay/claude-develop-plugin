@@ -5,6 +5,8 @@ python3 test_check_skill.py
 
 import contextlib
 import io
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -54,16 +56,49 @@ WIDE_MAP = """# Map of write-letters
 | `references/tone.md`: Set the tone | Sets the tone | untested | Tone | — | 90 |
 """
 
+PLUGIN_MAP = """# Map of post
+
+| Part | What it gets Claude to do | Loads or fires | Not here, but in | Words, at most |
+|---|---|---|---|---|
+| `skills/write-letters` | Writes a letter | Before the first line | Its own map | 200 |
+| `agents/proof-reader.md` | Reads a letter | When one is done | How one is written: `write-letters`, Write letters | 50 |
+"""
+
 FILES = {
     ".claude-plugin/plugin.json": '{"name": "post"}',
+    "MAP.md": PLUGIN_MAP,
     "agents/proof-reader.md": "---\nname: proof-reader\n---\nRead it.\n",
     "evals/vague-subject/prompt.md": "never read",
     "skills/write-letters/SKILL.md": SKILL,
     "skills/write-letters/MAP.md": MAP,
     "skills/write-letters/references/tone.md": "# Set the tone\n\n`SKILL.md`, Write the subject, says when.\n",
 }
+AGENT = "agents/proof-reader.md"
 SKILL_FILE, MAP_FILE = "skills/write-letters/SKILL.md", "skills/write-letters/MAP.md"
 TONE = "skills/write-letters/references/tone.md"
+BARE = "---\nname: {0}\ndescription: Packs.\n---\n\n# Pack boxes\n"
+
+# The same plugin with a hook that prints a file, one that runs a script and one that asks a small model.
+PRINTS = 'cat \\"${CLAUDE_PLUGIN_ROOT}/hooks/context.md\\"'
+HOOKS = """{"hooks": {
+  "SessionStart": [{"hooks": [{"type": "command", "command": "%s"}]}],
+  "SubagentStart": [{"hooks": [{"type": "command", "command": "sh ${CLAUDE_PLUGIN_ROOT}/hooks/start.sh"}]}],
+  "Stop": [{"hooks": [{"type": "prompt", "prompt": "Was a letter sent?"}]}]
+}}""" % PRINTS
+HOOK_ROWS = """| `hooks/hooks.json`, `SessionStart` | Says when to write | At a start | — | — |
+| `hooks/hooks.json`, `SubagentStart` | Says it to a helper | At its start | — | — |
+| `hooks/hooks.json`, `Stop` | Asks for the letter | After each reply | — | 20 |
+| `hooks/context.md` | Says when to write | At a start | — | 20 |
+| `hooks/start.sh` | Prints the helper's text | At its start | — | — |
+| `hooks/helper.md` | Says it to a helper | At its start | — | 20 |
+"""
+HOOKED = FILES | {
+    "MAP.md": PLUGIN_MAP + HOOK_ROWS,
+    "hooks/hooks.json": HOOKS,
+    "hooks/context.md": "# Letters\n\nWrite before noon.\n",
+    "hooks/start.sh": '#!/bin/sh\n# Not context.md, which the session has.\ncat "$(dirname "$0")/helper.md"\n',
+    "hooks/helper.md": "Write before noon.\n",
+}
 
 
 def run(files, call):
@@ -79,13 +114,17 @@ def run(files, call):
         return code, printed.getvalue()
 
 
-def check(changes=(), *, files=FILES, needs_map=()):
+def check(changes=(), *, files=FILES, **options):
     """The exit code and output for a plugin, the right one by default, with (file, old, new) changes made."""
     files = dict(files)
     for name, old, new in changes:
         assert old in files.get(name, ""), old
         files[name] = files[name].replace(old, new)
-    return run(files, lambda folder: check_skill.main([folder], needs_map=[Path(folder, name) for name in needs_map]))
+    return run(files, lambda folder: check_skill.main([folder], **options))
+
+
+def last_line(printed):
+    return printed.strip().split("\n")[-1]
 
 
 class CheckSkill(unittest.TestCase):
@@ -117,29 +156,145 @@ class CheckSkill(unittest.TestCase):
                 self.assertEqual(code, 1, printed)
                 self.assertIn(fault, printed)
 
-    def test_a_missing_map_is_a_fault_only_where_one_is_needed(self):
-        # One skill was edited, the other nobody touched, and neither has a map.
-        other = {"skills/pack-boxes/SKILL.md": "---\nname: pack-boxes\ndescription: Packs.\n---\n\n# Pack boxes\n"}
-        files = {name: text for name, text in FILES.items() if name != MAP_FILE} | other
-        for needs_map, code, faults, looks in (
-            ((), 0, [], ["pack-boxes", "write-letters"]),
-            (("skills/write-letters",), 1, ["write-letters"], ["pack-boxes"]),
-            ((".",), 1, ["pack-boxes", "write-letters"], []),
+    def test_a_missing_map_is_a_fault_unless_the_plugin_is_another_owners(self):
+        for name, where in ((MAP_FILE, "write-letters: no MAP.md"), ("MAP.md", ": no MAP.md, and it has 2 parts")):
+            files = {each: text for each, text in FILES.items() if each != name}
+            with self.subTest(name):
+                code, printed = check(files=files)
+                self.assertEqual((code, printed.count("FAULT")), (1, 1), printed)
+                self.assertIn(where, printed)
+                code, printed = check(files=files, another_owners=True)
+                self.assertEqual((code, printed.count("FAULT")), (0, 0), printed)
+                self.assertIn("no MAP.md", last_line(printed))
+
+    def test_a_plugin_of_one_part_needs_no_map_of_its_own(self):
+        code, printed = check(files={name: FILES[name] for name in FILES if name not in ("MAP.md", AGENT)})
+        self.assertNotIn("no MAP.md", printed)
+
+    def test_an_old_command_still_runs(self):
+        with tempfile.TemporaryDirectory() as folder:
+            Path(folder, "SKILL.md").write_text(BARE.format("pack-boxes"), "utf-8")
+            command = [sys.executable, check_skill.__file__, folder, "--needs-map", "skills/gone", "skills/pack-boxes"]
+            ran = subprocess.run(command, capture_output=True, text=True, check=False)
+        self.assertEqual((ran.returncode, ran.stderr), (1, ""), ran.stdout)
+        self.assertIn("no MAP.md", ran.stdout)
+
+    def test_a_projects_own_skills_are_seen(self):
+        files = {".claude/skills/pack-boxes/SKILL.md": BARE.format("pack-boxes")}
+        files[".claude/worktrees/old/skills/pack-boxes/SKILL.md"] = BARE.format("pack-boxes")
+        code, printed = check(files=files)
+        self.assertEqual(code, 1, printed)
+        self.assertIn("skills/pack-boxes: no MAP.md", printed)
+        self.assertIn("1 skills", last_line(printed))
+        self.assertIn("worktrees, which holds skills", last_line(printed))
+
+    def test_two_skills_of_one_name_are_both_checked(self):
+        files = {f"{plugin}/{name}": text for plugin in ("first", "second") for name, text in FILES.items()}
+        self.assertEqual(check(files=files)[0], 0)
+        for plugin in ("first", "second"):
+            with self.subTest(plugin):
+                code, printed = check([(f"{plugin}/{SKILL_FILE}", "## Pick the readers", "## Pick them")], files=files)
+                self.assertEqual(code, 1, printed)
+                self.assertIn(f"{plugin}/{MAP_FILE}: no row for the section 'Pick them'", printed)
+
+    def test_the_last_line_says_what_was_not_checked(self):
+        said = last_line(check()[1])
+        self.assertRegex(said, r"^0 faults, 0 to look at, 1 skills; not checked: .*tells the truth")
+        with self.subTest("a plugin whose skill alone was given"):
+            call = lambda folder: check_skill.main([Path(folder, "skills/write-letters")])  # noqa: E731
+            self.assertIn("whose folder was not given", last_line(run(FILES, call)[1]))
+        with self.subTest("a linked skill"):
+
+            def linked(folder):
+                Path(folder, "skills", "old-letters").symlink_to("write-letters")
+                return check_skill.main([folder])
+
+            self.assertIn("old-letters, which holds skills", last_line(run(FILES, linked)[1]))
+
+    def test_a_right_plugin_with_hooks_passes(self):
+        code, printed = check(files=HOOKED)
+        self.assertEqual((code, printed.count("FAULT"), printed.count("look  ")), (0, 0, 0), printed)
+        self.assertIn("what hooks/start.sh prints of its own", last_line(printed))
+
+    def test_the_plugins_map_is_held_to_its_parts_both_ways(self):
+        stop = "| `hooks/hooks.json`, `Stop` | Asks for the letter | After each reply | — | 20 |\n"
+        settings = '{"name": "post", "userConfig": {"stamp": {}}}'
+        two = "# Letters\n\n## Before\n\nWrite.\n\n## After\n\nSend.\n"
+        row = "| `hooks/context.md` |"
+        for fault, changes in {
+            "no row for `skills/write-letters`": [("MAP.md", "| `skills/write-letters` |", "| `agents/proof-reader.md` |")],
+            "no row for `agents/proof-reader.md`": [("MAP.md", "| `agents/proof-reader.md` |", "| `hooks/start.sh` |")],
+            "no row for `hooks/hooks.json`, `Stop`": [("MAP.md", stop, "")],
+            "no row for `hooks/start.sh`": [("MAP.md", "| `hooks/start.sh` |", "| `hooks/helper.md` |")],
+            "no row for `.claude-plugin/plugin.json`, `stamp`": [(".claude-plugin/plugin.json", '{"name": "post"}', settings)],
+            "no row for the section 'After' of hooks/context.md": [
+                ("hooks/context.md", HOOKED["hooks/context.md"], two),
+                ("MAP.md", row, "| `hooks/context.md`, Before |"),
+            ],
+            "the row `skills/send-post` matches no part": [("MAP.md", "| `skills/write-letters` |", "| `skills/send-post` |")],
+            "the row `hooks/hooks.json`, `PreCompact` matches no part": [("MAP.md", "`Stop`", "`PreCompact`")],
+            "the row `hooks/context.md`, Later matches no part": [("MAP.md", row, "| `hooks/context.md`, Later |")],
+            "points to nothing: 'Write cards'": [("MAP.md", "`write-letters`, Write letters", "`write-letters`, Write cards")],
+        }.items():
+            with self.subTest(fault):
+                code, printed = check(changes, files=HOOKED)
+                self.assertEqual(code, 1, printed)
+                self.assertIn(fault, printed)
+
+    def test_injected_text_is_held_to_claude_codes_limit_whatever_prints_it(self):
+        words = [("MAP.md", "| 20 |", "| 9,000 |")]
+        command = f'"{PRINTS}"'
+        both = command.replace("context.md", "context.md ${CLAUDE_PLUGIN_ROOT}/hooks/helper.md")
+        long, half = "word " * 2100, "word " * 1100
+        for expected, code, changes in (
+            ("`SessionStart`: 10,530 characters", 1, [("hooks/context.md", "Write", long + "Write")]),
+            ("`SubagentStart`: 10,519 characters", 1, [("hooks/helper.md", "Write", long + "Write")]),
+            ("`SessionStart`: 10,5", 1, [("hooks/hooks.json", command, f'"echo {long}"')]),
+            (
+                "`SessionStart`: 11,049 characters",
+                1,
+                [
+                    ("hooks/hooks.json", command, both),
+                    ("hooks/context.md", "Write", half + "Write"),
+                    ("hooks/helper.md", "Write", half + "Write"),
+                ],
+            ),
+            (
+                "look  hooks/hooks.json: `SubagentStart`: up to 11,049 characters",
+                0,
+                [
+                    ("hooks/start.sh", "/helper.md", "/helper.md\" || cat \"hooks/context.md"),
+                    ("hooks/context.md", "Write", half + "Write"),
+                    ("hooks/helper.md", "Write", half + "Write"),
+                ],
+            ),
         ):
-            with self.subTest(needs_map):
-                found, printed = check(files=files, needs_map=needs_map)
-                self.assertEqual(found, code, printed)
-                for kind, names in (("FAULT", faults), ("look ", looks)):
-                    said = [line for line in printed.split("\n") if line.startswith(kind) and "no MAP.md" in line]
-                    self.assertEqual([line.split(":")[0].split("/")[-1] for line in said], names, printed)
+            with self.subTest(expected):
+                found, printed = check([*words, *changes], files=HOOKED)
+                self.assertIn(expected.removeprefix("look  hooks/hooks.json: "), printed)
+                self.assertEqual(printed.count("over the 10,000"), 1, printed)
+                if "echo" not in str(changes):
+                    self.assertEqual(found, code, printed)
 
-    def test_a_needed_map_that_is_there_passes(self):
-        self.assertEqual(check(needs_map=("skills/write-letters",))[0], 0)
-
-    def test_a_folder_named_as_needing_a_map_must_hold_a_skill(self):
-        code, printed = check(needs_map=("skills/write-leters",))
-        self.assertEqual(code, 2, printed)
-        self.assertIn("write-leters", printed)
+    def test_injected_text_is_held_to_the_maps_budget(self):
+        two = "# Letters\n\n## Before\n\n" + "word " * 21 + "\n\n## After\n\nSend.\n"
+        row = "| `hooks/context.md` | Says when to write | At a start | — | 20 |\n"
+        rows = row.replace("`,", "`").replace("context.md`", "context.md`, Before") + row.replace("md`", "md`, After")
+        for expected, changes in {
+            "hooks/context.md: 25 words, over the 20": [("hooks/context.md", "Write", "word " * 20 + "Write")],
+            "hooks/helper.md: 23 words, over the 20": [("hooks/helper.md", "Write", "word " * 20 + "Write")],
+            "hooks/hooks.json, Stop: 24 words, over the 20": [("hooks/hooks.json", "Was", "word " * 20 + "Was")],
+            "hooks/context.md, Before: 21 words, over the 20": [
+                ("hooks/context.md", HOOKED["hooks/context.md"], two),
+                ("MAP.md", row, rows),
+            ],
+            "no word budget for hooks/context.md": [("MAP.md", row, row.replace("| 20 |", "| — |"))],
+            "no word budget for the prompt at Stop": [("MAP.md", "| After each reply | — | 20 |", "| After each reply | — | — |")],
+        }.items():
+            with self.subTest(expected):
+                code, printed = check(changes, files=HOOKED)
+                self.assertEqual((code, printed.count("FAULT")), (1, 1), printed)
+                self.assertIn(expected, printed)
 
     def test_a_skill_longer_than_a_compaction_gives_back_is_a_fault(self):
         for words, code in ((2900, 0), (3100, 1)):
@@ -166,11 +321,16 @@ class CheckSkill(unittest.TestCase):
             (500, 0, "not under 500"),
             (1000, 0, "not under 500"),
             (1001, 1, "over 1000"),
+            (1537, 1, "over the 1,536 at which Claude Code cuts it"),
         ):
             with self.subTest(length):
                 found, printed = check([(SKILL_FILE, "How to write a letter.", "x" * length)])
                 self.assertEqual(found, code, printed)
                 self.assertIn(expected, printed)
+
+    def test_when_to_use_counts_towards_the_cut(self):
+        changed = [(SKILL_FILE, "letter.\n---", "letter.\nwhen_to_use: " + "x" * 1530 + "\n---")]
+        self.assertIn("over the 1,536", check(changed)[1])
 
     def test_an_unknown_bracketed_section_is_only_to_look_at(self):
         code, printed = check([(SKILL_FILE, "(Pick the readers, step 2)", "(Choose a reader)")])
