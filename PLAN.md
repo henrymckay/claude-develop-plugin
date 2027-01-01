@@ -150,7 +150,7 @@ claude plugin install develop-plugin@henrymckay
 - **D245** Skills are parted by the moment each has to load: what is needed at one moment is one skill, and what only some uses of that moment need is a reference; over parting by subject.
 - **D255** *(proposed, 2027-01-01)* Every description opens with the moment it is for, whole within its first 300 characters, and what the skill is comes after, if at all.
   In the owner's own session Claude Code had cut 27 of 73 descriptions to about that length, those of skills little used, so a moment that stands later is lost just where it is needed. Over today's order, what the skill is first.
-- **D256** *(proposed)* A rule's exception stands in the same sentence or the next, since long ones were read twice. Of two rules on safety or money that contradict, the stricter stands until the owner decides. Official, in D234, means that the marketplace entry names Anthropic as author.
+- **D256** *(proposed)* A rule's exception stands in the same sentence or the next, since long ones were read twice. Of two rules on safety or money that contradict, the stricter stands until the owner decides. Official, in D234, means that the marketplace entry names Anthropic as author. Under 4,500 tokens is the figure for a main file at release, not a limit on later edits, which is 5,000.
 - **D235** Text is injected only where it has to hold before any skill could load, or where a trial shows Claude missing a skill from its description alone.
   It has its plugin's job only, a heading for each moment, one rule to a bullet, a word budget in the plugin's map, and stays under the 10,000 characters past which Claude gets a file path.
   It is reread whole after any edit, redrawn at its budget rather than squeezed, and read beside what the other installed plugins inject; it never counts or lists them (issues 12 and 14; D222).
@@ -226,7 +226,7 @@ One round of mending follows, and what still fails then is named, not hidden.
 - **R3** — installed as the README says, with no other plugin of the owner's, and beside `manage-project`.
 - **Way back** — 0.6.2 put back from its pin in an empty set-up, its skills loading.
 
-**Not checked** — months of real use; a plugin with a connector; a cloud session; another person's machine; undoing a bad update and looking through old sessions for faults, whose text is carried over unchanged. Each fault met there becomes an issue.
+**Not checked** — a plugin made beside another project plugin than `manage-project`; each skill loading with nothing else installed; a skill loading again after a compaction; a fix on a second case; the third and fourth later changes; whether any description answers a request to merge or release; months of real use; a plugin with a connector; a cloud session; another person's machine; undoing a bad update and looking through old sessions for faults, whose text is carried over unchanged. Each fault met there becomes an issue.
 
 **Challenge** — 2027-01-01, `plan-checker` on Fable, $4.46: the weakest decision and 16 findings, 8 blocking, all answered (D234's revision and D254 came after it, and are for the two fresh readers to challenge): D232; R5, R6, R7 and R15; D244; the cases for R1 and R13; D240 and D246; Not checked; Reach; D234; D250; the estimate; D239; D251; the case for R2; What passes; D230; D235, D236, D249 and A2.
 
@@ -251,7 +251,7 @@ What would double it is a second round of mending, which is not allowed for: wha
 - [x] **M2 The split** — R2, R7; done when the plugin's map and the three skills' maps give every rule of 0.6.2 and every new one a single home, and the rows' shares add up to less than each size limit.
 - [x] **M3 The text** — R1 to R15; done when each section is written from its rows, one real job has been done with the draft beside `manage-project`, the text is simplified, and every old rule is accounted for.
 - [x] **M4 The scripts and the hook** — R5, R7, R9, R12; done when their tests pass and the hook sends a real fault to `report-fault` and leaves ordinary work alone.
-- [ ] **M5 The proof** — every line above run on the final commit, both readers satisfied, the way back tried.
+- [x] **M5 The proof** — every line above run on the final commit, both readers satisfied, the way back tried; narrowed by the owner on 2027-01-01, with $10 more, to the kept cases, the too-narrow fix again, two later changes and a cold reader on the mending (Not checked has the rest).
 - [ ] **M6 The owner's review** — done when they have seen the view, it is merged and installed, the issues are closed, and `claude`'s plan hands R20 to R28 over.
 
 `Next`: the owner's coding plugins, `structure-app` first, each made over with this plugin.
