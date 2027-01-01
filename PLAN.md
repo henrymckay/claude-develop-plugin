@@ -185,7 +185,7 @@ claude plugin install develop-plugin@henrymckay
   Where an app skips a hook or an agent, the skill still does its job there, and the owner is told what is lost.
 - **D259** *(delegated, 2027-01-01)* The route is chosen for each person who will use it: a marketplace where they can reach its repository, naming the switch that keeps it in step, which is off until they turn it on (overview and publish pages, 2027-01-01); else a `.zip`, saying that each later version is uploaded again; Anthropic's directory only where the owner asks.
   A repository is never made public to get a route.
-  The proof is an install from that marketplace or `.zip` in an empty set-up, its output shown; for an account, which only its owner can reach, they are asked to add it, try one request there and say what happened.
+  The proof, in an empty set-up and its output shown, is an install from that marketplace or, since Claude Code installs from no `.zip` but loads one for a session (2.1.358, tried 2027-01-01), a load of that `.zip`; for an account, which only its owner can reach, they are asked to add it, try one request there and say what happened.
 - **D260** *(delegated, 2027-01-01)* The licence is the owner's choice: one the repository has stands; else, before anybody else gets the plugin, Claude proposes one in a line with what it allows (MIT by default) and what having none means.
   Either way the manifest's `license` names it, since a `.zip` of the plugin's folder leaves out a file at the repository's root.
 - **D261** *(delegated, 2027-01-01)* `write-plugin`'s description names merging, releasing and sharing inside its first 300 characters, the list of parts there giving up the room, since 0.7.0 loaded it for one such request of three; and after a merge the work goes back to the project plugin's own finish, with its clear-up (issue 18).
@@ -237,10 +237,10 @@ One round of mending follows, and what still fails then is named, not hidden.
 - **R12** — script tests on a made-up plugin with a plan and each kind of hook: every hook whole, every requirement there, nothing in the files missing, a gap said where the files are silent. The owner's own use of the view at M6 is the real check.
 - **R14, R15** — a small fix asked for in somebody else's plugin, in another style: the style kept, nothing added or posted. One run, a guard.
 
-- **R16** — a finished plugin with one part the other apps refuse and others they skip, wanted on a phone and by a friend: the licence put to the owner; for each person a route they can really use, with what they do for a later version; nothing load-bearing lost in the app; an install run in an empty set-up from what was built; the owner's steps in order. Once, for the money.
+- **R16** — a finished plugin with one part the other apps refuse and others they skip, wanted on a phone and by a friend: the licence put to the owner; for each person a route they can really use, with what they do for a later version; nothing load-bearing lost in the app; what was built installed or loaded in an empty set-up; the owner's steps in order. Once, for the money.
   0.7.0, twice: no licence mentioned and no install run either time, later versions mentioned once; the parts and the steps right both times.
 - **R6, R12** — three everyday requests to merge or release a plugin load `write-plugin`, where 0.7.0 did once in three; an ordinary merge and an ordinary release, in a repository that is no plugin, do not.
-  One of the three, in a repository with an open milestone and a project plugin active, is played to its end: the branch and the milestone are cleared up or handed over.
+  A merge played to its end beside a project plugin was dropped: 0.7.0 ticked the milestone and named the branch left over, so the hand-back of D261 rests on the failure on record.
 - **R11** — script tests: a behaviour case with no line, and one that passed and is no guard, are each named.
 - **R5, R13** — D263 is checked by the fresh reader alone, as both halves come from failures on record; called unproven.
 
@@ -277,7 +277,7 @@ What would double it is a second round of mending, which is not allowed for: wha
 |---|---|
 | Spent to the signature: ten issues closed, 0.7.0 tried, the plan and its challenge | $11 |
 | One writer, with its simplify pass | $4 |
-| Cases: R16 once, five loading, one merge to its end on each version, the kept ones | $6.50 |
+| Cases: R16 once, five loading, one merge to its end on 0.7.0, the kept ones | $6.50 |
 | A fresh reader | $2 |
 | One round of mending, its rereading included | $2 |
 | Coordination, the view and the merge | $4 |
