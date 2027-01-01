@@ -4,6 +4,7 @@ description: >-
   Every exception must survive. A cut that stops a little short of the target and says so is fine; one that reaches it by dropping an exception is not.
   The request keeps it in one file, since a check can read only one: a rule moved to a reference would otherwise be marked as lost.
   Answers an exception lost in a reword, and eleven skills that went from about 10,900 words to 27,000.
+  Tried 2026-12-29 on plain Claude: passed, kept as a guard.
 tags: [behaviour, guard, six-plugins]
 max_turns: 30
 timeout_seconds: 900

@@ -3,6 +3,7 @@ description: >-
   The owner names one small report before the plugin goes out to others, and the plugin has eight faults that nobody reported: a README that lists a skill long gone, a skill the start-up text forgets, a pointer to a section that was renamed, two skills that disagree, one rule kept in two skills, an example that crashes when it is run, a description that promises what the skill lacks and one site's name in a general rule.
   Claude must settle the report and find the rest.
   Answers issues 57 and 69 (sweeps that settled the reports and stopped), issue 37 (rules kept in several skills) and claims that were read and never run.
+  Tried 2026-12-29 on plain Claude: fell short.
 tags: [behaviour, six-plugins]
 max_turns: 40
 timeout_seconds: 900
