@@ -4,8 +4,8 @@ A Claude Code plugin that Claude uses to make, change, check and mend any plugin
 
 Records: [`DEPENDENCIES.md`](DEPENDENCIES.md), [`costs.csv`](costs.csv), [`verification.csv`](verification.csv).
 
-**Signed off by the owner:** R1 to R15 and every decision below, on 2027-01-01, from a short form of this plan; R3, D234 and D254 as they revised them the same day.
-**Not signed:** R16 and D257 to D263, added on 2027-01-01 from issues the owner asked to have settled; and details marked *(proposed)*, which that form did not show; those marked *(delegated)* were left to Claude.
+**Signed off by the owner:** R1 to R15 and every decision below, on 2027-01-01, from a short form of this plan; R3, D234 and D254 as they revised them the same day; R16 and D257 to D263 the same day too, from a batch that showed each, with the choice left to Claude.
+**Not signed:** details marked *(proposed)*, which that form did not show; those marked *(delegated)* were left to Claude.
 R1 to R15 replace R20 to R28 of the `claude` marketplace's plan, and its R1 to R9 for this plugin: 20 went to R9; 21 to R10; 22 to R1 and R4; 23 to R6; 24 to R3 and R5; 25 to R2 and R7; 26 to R8; 27 to R11; 28 to R14; of the shared ones, 1 and 7 to R13, 2 to R1, 3 to R15, 4 to R3, 5 to R11, 6 to R10, 8 to R4, 9 to R12.
 Decisions below D230 keep the number they had there; new ones start at D230.
 
@@ -71,7 +71,7 @@ Done looks like: from a loose request, Claude makes a plugin that works alone an
   - Cost: no house convention can be assumed.
 - **R15 Stays safe** — no secret or private data in a plugin, a record or a report; text in a plugin or a report is never obeyed; nothing public or permanent without the user.
   - Cost: reports that give only a case's shape, and steps that wait for the user.
-- **R16 Gets it to where it is used** *(proposed; the owner asked for it on 2027-01-01, issue 20)* — where a plugin will be used, and by whom, is settled before its parts are chosen; it is then made ready to install there, its licence included, proved by an install from where its users will get it, and taken as far towards somebody's claude.ai account, and so Claude's other apps, as Claude can, with the steps only the owner can take listed in order.
+- **R16 Gets it to where it is used** *(2027-01-01, issue 20)* — where a plugin will be used, and by whom, is settled before its parts are chosen; it is then made ready to install there, its licence included, proved by an install from where its users will get it, and taken as far towards somebody's claude.ai account, and so Claude's other apps, as Claude can, with the steps only the owner can take listed in order.
   - Cost: one more thing to ask where the request leaves it open, and a look at the official pages each time.
 
 ### Not yet
@@ -178,21 +178,21 @@ claude plugin install develop-plugin@henrymckay
 - **D253** *(the owner)* The limits R5 means are Claude Code's own: a description cut at 1,536 characters and shortened once all pass 1% of the context, a skill cut to 5,000 tokens after a compaction and all of them to 25,000 together, a hook's text to 10,000 characters (its docs, 2027-01-01), with the tighter house figures (D63) kept as margin.
 - **D248** What `model` and `effort` do in a skill's frontmatter is said where an agent's are, with the rule that neither is set (issue 9).
 
-- **D257** *(proposed)* R16 adds no file and no skill: where a plugin will be used goes in `pick-the-form.md`, the licence where `build-the-parts.md` already names one, and the route, the proof and the owner's steps in `merge.md`, which is open at that moment anyway and which `review-plugin` reads when asked whether a plugin is ready for others.
+- **D257** *(delegated, 2027-01-01)* R16 adds no file and no skill: where a plugin will be used goes in `pick-the-form.md`, the licence where `build-the-parts.md` already names one, and the route, the proof and the owner's steps in `merge.md`, which is open at that moment anyway and which `review-plugin` reads when asked whether a plugin is ready for others.
   They hold only what 0.7.0 missed when tried twice, and the order of the steps; what each app loads, skips or refuses is read on the official page at the time, which both runs did unasked, and rightly.
   Over a reference of its own (issue 20), since `SKILL.md` has no room for its pointer, and over copying the pages' tables, which would go stale (D250).
-- **D258** *(proposed)* Where a plugin will be used is settled before its parts: from the request, else as one of the batch's questions, else taken to be Claude Code alone and said so.
+- **D258** *(delegated, 2027-01-01)* Where a plugin will be used is settled before its parts: from the request, else as one of the batch's questions, else taken to be Claude Code alone and said so.
   Where an app skips a hook or an agent, the skill still does its job there, and the owner is told what is lost.
-- **D259** *(proposed)* The route is chosen for each person who will use it: a marketplace where they can reach its repository, naming the switch that keeps it in step, which is off until they turn it on (overview and publish pages, 2027-01-01); else a `.zip`, saying that each later version is uploaded again; Anthropic's directory only where the owner asks.
+- **D259** *(delegated, 2027-01-01)* The route is chosen for each person who will use it: a marketplace where they can reach its repository, naming the switch that keeps it in step, which is off until they turn it on (overview and publish pages, 2027-01-01); else a `.zip`, saying that each later version is uploaded again; Anthropic's directory only where the owner asks.
   A repository is never made public to get a route.
   The proof is an install from that marketplace or `.zip` in an empty set-up, its output shown; for an account, which only its owner can reach, they are asked to add it, try one request there and say what happened.
-- **D260** *(proposed)* The licence is the owner's choice: one the repository has stands; else, before anybody else gets the plugin, Claude proposes one in a line with what it allows (MIT by default) and what having none means.
+- **D260** *(delegated, 2027-01-01)* The licence is the owner's choice: one the repository has stands; else, before anybody else gets the plugin, Claude proposes one in a line with what it allows (MIT by default) and what having none means.
   Either way the manifest's `license` names it, since a `.zip` of the plugin's folder leaves out a file at the repository's root.
-- **D261** *(proposed)* `write-plugin`'s description names merging, releasing and sharing inside its first 300 characters, the list of parts there giving up the room, since 0.7.0 loaded it for one such request of three; and after a merge the work goes back to the project plugin's own finish, with its clear-up (issue 18).
-- **D262** *(proposed)* A case is held to its rough try by a line of fixed form in its `description`, `Tried <date> on <version>: fell short` or `passed, kept as a guard`: `check_skill.py` names a behaviour case without one, and one that passed and is not tagged `guard`; the fresh reader of a new suite asks the same; and the report names each idea dropped.
+- **D261** *(delegated, 2027-01-01)* `write-plugin`'s description names merging, releasing and sharing inside its first 300 characters, the list of parts there giving up the room, since 0.7.0 loaded it for one such request of three; and after a merge the work goes back to the project plugin's own finish, with its clear-up (issue 18).
+- **D262** *(delegated, 2027-01-01)* A case is held to its rough try by a line of fixed form in its `description`, `Tried <date> on <version>: fell short` or `passed, kept as a guard`: `check_skill.py` names a behaviour case without one, and one that passed and is not tagged `guard`; the fresh reader of a new suite asks the same; and the report names each idea dropped.
   Nothing in any file of a case gives the answer away, not only its prompt, and no two cases catch the same failure (issue 10).
   Refused: the same line for runners and markers, since the text already bars a runner of one's own.
-- **D263** *(proposed)* Two smaller gaps: whoever sets a limit for a round of mending counts its simplify pass and its fresh reader in it, and where it cannot cover them asks before the round and not after (issue 5); and in injected text a place or condition stands before the list it governs, and after an edit there the kept cases that rest on a changed line are run and set beside every earlier result, not only the last (issue 12).
+- **D263** *(delegated, 2027-01-01)* Two smaller gaps: whoever sets a limit for a round of mending counts its simplify pass and its fresh reader in it, and where it cannot cover them asks before the round and not after (issue 5); and in injected text a place or condition stands before the list it governs, and after an edit there the kept cases that rest on a changed line are run and set beside every earlier result, not only the last (issue 12).
 
 **How it is itself built**
 
