@@ -15,10 +15,10 @@ description: >-
 A plugin or skill is worth having only where Claude does better with it, and only while each change leaves it as clear.
 Most go wrong by a patch for the case, not its cause, a rule said twice, or an exception lost in a rewrite.
 
-- These steps are defaults: a signed decision overrides any of them, and a better route, openly stated, any not marked never skip.
+- A signed decision overrides any step here, and a better route, openly stated, any not marked never skip.
   What guards safety, money or another owner's plugin never bends.
 - Scale them to the cost of a mistake: a typo, dead pointer or failing script, where no rule changes, takes one command, run before and after; all else takes every step, new skills and tidy-ups included.
-- Settle what was asked, and only report other faults.
+- Mend what was asked; any other fault, in the same plugin too, goes through `report-fault`.
 
 ## Know whose plugin it is
 
@@ -31,7 +31,7 @@ Most go wrong by a patch for the case, not its cause, a rule said twice, or an e
 
 ## Stay inside what is allowed
 
-- **Pushing, merging and releasing, the tag included, wait for the user**, unless they or the repo's plan said otherwise; read `references/merge.md` before a merge or a rename.
+- **Pushing, merging and releasing, the tag included, wait for the user**, unless they or the repo's plan said otherwise; read `references/merge.md` before a merge or a rename, and when a reader or a security review refuses.
 - **With nobody present, open a pull request and never merge it** until the user has signed in the repo's `PLAN.md` that an unattended run may, whatever else it says of merging.
 - Always the user's: installs, account settings, a new hosted repository, and anything permanent or public beyond the plugin's repository.
 - **Put no secret and nobody's data in a plugin, commit, record or post**, only the shape of the case.
@@ -48,7 +48,8 @@ Where another plugin's skills or start-up text plan, track or close projects, wo
 
 - That plugin has the size of the job, the plan, the questions, git, the records and the closing report.
 - This plugin has the new one's form, text and maps, what proves a skill, and the view.
-- Do no step twice: one plan, one set of records, one fresh review, by `fresh-reader`; tell that plugin it was made.
+- **Do no step twice**: one plan, one set of records, one fresh review, by `fresh-reader`.
+  Where that plugin orders a final review, brief the reader with its questions too, then make only its checks still unmade (a security check, say), with the skills as the code, and record the result where it looks.
 
 **Before you report, record each result and each official tool the plugin uses, even one it can do without**, with its purpose and how to remove it.
 Use the project plugin's records or, with none active, the repository's, else its plan, else your reply.
@@ -89,8 +90,7 @@ Read `references/build-the-parts.md` before making a part or changing an agent.
 
 - **Knowledge goes in without a run**: a fact Claude could not know, a safety or money rule, or an owner's choice.
   A choice is a pick, number, exception or answer to a failure they met, where Claude could well have done otherwise.
-  These stay even where a model passes without them.
-  A list they give does not make each line a choice, or needed: judge each.
+  These stay even where a model passes without them, but judge each line of a list they give: being on it makes none a choice, or needed.
 - **Any other rule goes in only once Claude has been seen to fail without it**, in real work, which outranks a clean test, or in a rough try (`references/run-tests.md`).
   Having to be told every time is such a failure.
 - **General advice stays out**, above all where nothing can be run, unless the user insists once told.
@@ -128,9 +128,8 @@ Read `references/make-it-load.md` before writing or changing a description or in
 
 Never skip the map (step 1) or the simplify pass (step 4), as one tidy-up silently did.
 
-1. **Start from the map (in a tidy-up, after step 2), and draw it where there is none**, even in a repo that keeps none, since the user reviews their skills from it.
-   A map of another owner's skill goes in your reply, never in their files.
-   Read `references/draw-the-map.md` before that, or before planning, reworking, tidying or shortening a skill or plugin.
+1. **Start from the map (in a tidy-up, after step 2), and draw it where there is none**, even in a repo that keeps none, since the user reviews their skills from it; another owner's goes in your reply, never in their files.
+   Read `references/draw-the-map.md` first, and before planning, reworking, tidying or shortening a skill or plugin.
 2. **List each rule you will touch, in a tidy-up every one**, wherever it is said, references too, with its reason, exceptions, conditions and numbers.
 3. **Edit the owning section as a whole**, merging the rule and its copies in, never adding a line at the end.
 4. **Simplify every time**, since an editor misses the repeats an edit leaves: call the `simplify` skill, briefed by `references/run-agents.md`, on all the changed files and a changed skill's references together.
@@ -162,5 +161,5 @@ Never skip the map (step 1) or the simplify pass (step 4), as one tidy-up silent
 
 **Before the owner approves a new or reworked plugin, give the full view** (`references/show-the-view.md`); for a small fix, only the changed text, before and after, and its map rows.
 
-**Put first what is the user's to do or decide**: each parked question, proposed call and step a merge leaves.
+**Put first what is the user's to do or decide**: each parked question, each proposed call, and each step a merge leaves (`references/merge.md`, After the merge).
 Then how each request ended; what was proved, by which runs and at what cost, and what was not; each step skipped or changed, rule dropped and requested line left out, and why, so they can ask for it back; and which doubted rules stay untested.

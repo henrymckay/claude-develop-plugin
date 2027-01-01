@@ -12,7 +12,7 @@ Where the repository's plan or a scheduled task's prompt says otherwise, it wins
 3. **Settle first what cost the user most**: a wrong result, lost work or a rescue, then wasted money, then untidiness.
 4. **Make every other check in `SKILL.md`**, whatever the brief names: a sweep told to "settle these issues" stopped there and left a README describing a removed folder.
    Have a `develop-plugin:fresh-reader` read each plugin whole, told which checks are already made.
-   Where a project plugin is active, run the checks of its review that are left, with the skills as the code under review, never a second review.
+   Where a project plugin orders its own review, the two are one (`write-plugin`, Share the work with a project plugin).
 5. **Test in rounds**: once a skill's edits are all in, its own cases; once a plugin's are, every visible case, then only the failures and their skills' cases.
    Fix in up to three rounds by default (2026-12), since each is a paid run, then run every case once more, then the hidden ones.
    Let the scores decide the work: a skill that does its job gets a map and its duplicates merged, no more, and a minor failure that outlasts a fix is reported, not chased.

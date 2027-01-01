@@ -5,8 +5,8 @@ description: >-
   silent where it should speak, at odds with another), before you work round
   it or mention it; and when the user corrects you on what a skill told you,
   or should have, before you carry on. In a subagent too, however small the
-  fault. Records it once for whoever mends it. Not for one you are making,
-  mending or reviewing.
+  fault. Records it once for whoever mends it. Not for a skill you are
+  making, mending or reviewing.
 ---
 
 # Report a fault
@@ -25,7 +25,8 @@ A shipped skill is edited only with `write-plugin`, and loading that here would 
 - or should cover what the user just corrected, which always counts.
 
 **It is none when** you catch a slip of your own, the user changes their mind, or a plugin is not installed.
-Nor is a fault in the skill that is itself the work in hand: mend that there, with `write-plugin`.
+Nor is what you were asked to mend, write or review: settle that with `write-plugin`.
+Any other fault you meet there is one, in the same plugin too.
 
 ## Find where it goes
 
