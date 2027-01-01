@@ -27,20 +27,20 @@ A plugin may depend on an official plugin and on no other, since nobody here has
 - **Where it can do its job without the tool**, name the tool at the step it helps with, and what to do instead.
 - **Where it cannot**, declare the tool in the manifest's `dependencies` with its marketplace.
   The marketplace your plugin is installed from must list the tool's in `allowCrossMarketplaceDependenciesOn`, or your plugin does not load (code.claude.com/docs/en/plugins/dependencies, 2027-01-01).
-- **Either way, record it among the project's dependencies**, with what it is for and how it is removed.
+- **Either way it is recorded**: `SKILL.md`, Share the work with a project plugin.
 
 ## Build with the official tools
 
 - **A hook, an agent, a connector or a setting**: load the skill of `plugin-dev` for that part.
   Leave its `create-plugin`, which waits for the user at five points, and its `skill-development`, whose advice on what a skill says differs from this one's (0.1.2, 2027-01-01).
 - **A skill**: `skill-creator` drafts it.
+- **A mod**: load the built-in skill `plugin-authoring`.
 - **Where one is missing**, propose that the user install it, do its part by hand meanwhile and say so in the reply.
 - **Where another tool's advice on what a skill should say differs, follow this skill**, unless the user asks for that tool's conventions, or each pass rewrites the other's half.
 
 ## Write a reference or a script
 
 - **A reference holds mechanics too long for the skill, a rare case or a worked trap**, and the skill says at the step that needs it when to read it.
-  One that answers a request of its own is a second skill.
 - **It lists no API**, since a list of one buries the real traps in filler.
 - **A script goes in the skill's `scripts/`**, its test beside it, and the step that needs it gives the command.
 

@@ -37,12 +37,12 @@ The user's `feedback` setting is `${user_config.feedback}`.
 - **`file`, or any other word**: keep a local record, and file nothing in public.
 - **`off`**: record nothing, and say so in a line where the user should know.
 
-**For somebody else's plugin, keep a local record and offer in the reply to file it**; never post it unasked.
+**Where the plugin is somebody else's and the record is local, offer in the reply to file it**; never post it unasked.
 In a cloud session, whose files are lost, the reply alone carries what no issue can.
 
 ## Record it once
 
-1. **Look for the same fault first**, among the open issues and the local records, and add to it what is new rather than open a second.
+1. **Look for the same fault first**, among the open issues (`gh issue list -R <owner>/<repo> --label skill-feedback --limit 500`) and the local records, and add to it what is new rather than open a second.
 2. **Else write one**:
    - an issue, by `gh issue create -R <owner>/<repo> --label skill-feedback` or, where that is refused, as in a cloud session, `gh api repos/<owner>/<repo>/issues -f title=… -f body=… -f 'labels[]=skill-feedback'` (docs, cloud environments page, 2027-01-01);
    - or a local record, one file a fault in `~/.claude/plugin-faults/<plugin>/`, or under the skill's name where it is in no plugin, dated, its first line `state: open`.

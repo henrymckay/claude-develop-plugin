@@ -1,14 +1,14 @@
 # Run a sweep
 
 One pass through several faults at once, in one plugin or all of the user's own, when they ask for it.
-Where the repository's plan or a scheduled task's prompt says otherwise, it wins.
+Where the repository's plan or a scheduled task's prompt says otherwise, it wins, but never over `write-plugin`, Stay inside what is allowed.
 
 ## Work through the reports
 
 1. **Gather them**: `gh issue list -R <owner>/<repo> --label skill-feedback --limit 500`, in the repository the user's `CLAUDE.md` names and each plugin's `repository`.
    Where GraphQL is blocked, as in the cloud: `gh api 'repos/<owner>/<repo>/issues?labels=skill-feedback&state=open'`.
    Read the open records under `~/.claude/plugin-faults/` too, and an old `~/.claude/skill-feedback.md` while there is one; mark each settled once it is.
-2. **Look through real use** (`SKILL.md`), and record what you find, unasked, one fault per cause, by `report-fault`.
+2. **Look through real use** (`SKILL.md`), and record what you find, unasked, one fault per cause, as `report-fault`, Find where it goes and Record it once, say.
 3. **Settle first what cost the user most**: a wrong result, lost work or a rescue, then wasted money, then untidiness.
 4. **Make every other check in `SKILL.md`**, whatever the brief names: a sweep told to "settle these issues" stopped there and left a README describing a removed folder.
    Have a `develop-plugin:fresh-reader` read each plugin whole, told which checks are already made.

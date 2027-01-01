@@ -43,7 +43,7 @@ Other neighbours and references belong in the opening: here they spend the share
 
 ## Open a skill
 
-1. **Placement** — a line or two on what the skill is, what it builds on and what it hands off to, as bare backticked names, only of its own plugin's skills or official ones.
+1. **Placement** — a line or two on what the skill is, what it builds on and what it hands off to, as bare backticked names.
 2. **The few mistakes behind most of what goes wrong**, taken from what a real run got wrong.
 3. **A language pointer**, only with a language reference: `**Language-agnostic here.** The Python specifics live in references/python.md.`
 4. **When it bends**, in the skill's own words, here or in its first section; left out only where the skill applies to nothing but the user's own material, or is a review skill whose opening says what it does with another owner's work:

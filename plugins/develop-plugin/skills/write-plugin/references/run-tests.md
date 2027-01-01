@@ -9,7 +9,7 @@ Use the tool rather than a runner of your own, except for a skill in no plugin, 
 - **Try today's version before you write a scaffold, grader or runner**: a throwaway prompt in a scratch folder, its result read by eye.
   Three large projects took over a third of a budget before plain Claude scored 90 to 100% on all three.
 - **Run it once with the plugin and once without, then twice more where either fell short.**
-  Before you say that Claude does not fail without a rule, give the case, or a new skill's typical tasks, to three fresh subagents on the user's everyday model: one run usually misses a one-in-three failure.
+  Before you say Claude does well without a rule, give the case, or a new skill's typical tasks, to three fresh subagents on the user's everyday model: one run usually misses a one-in-three failure.
 - **Drop an idea that passes, whatever it cost**, unless it is a cheap guard, tagged so, which shows that an edit does no harm, such as a cut that must lose no exception.
   A kept case is exempt: today's version passes it by design.
 - **Do one real job with a changed plugin's first draft**, before its text is polished; the cost problem one such job showed came hours late.
@@ -40,9 +40,9 @@ A case is locked once somebody other than its writer has checked it: by seeing i
 After that it changes only where it was wrong, never by the skill's editor, and the report lists each change.
 
 **Keep some of a suite hidden** from whoever edits, about a quarter by default (2026-12), so that an edit fitted to the visible cases shows.
-Their folder is outside the repository, and its path comes from the prompt or your own memory, never written in the repository.
+Keep them outside the repository and never write their path in it: it comes from the prompt or your own memory.
 Whoever runs them copies them into a scratch copy of the plugin, deletes it afterwards, checks that `git status --short` shows nothing new and returns only names and scores.
-One an editor has read is replaced, and one that fails joins the visible set and is replaced.
+Replace one an editor has read, and one that fails, which joins the visible set.
 
 ## Match the user's settings
 
@@ -57,14 +57,14 @@ Both sides run on what the user has every day, or the scores flatter the skill:
 ## Run it
 
 ```bash
-claude plugin eval . --case <name> --runs 3 --model <model> --judge-model <judge> --ablation with-without --scaffold --allow-tools Write Edit --max-cost-usd <usd> --no-publish --trust-plugin
+claude plugin eval . --case <name> --runs 3 --model <model> --judge-model <judge> --ablation none --scaffold --allow-tools Write Edit --max-cost-usd <usd> --no-publish --trust-plugin
 ```
 
 - **Pass `--trust-plugin` and `--scaffold` only for a plugin whose source you have read**: the first stands in for the trust prompt, and the second runs the case's own script as the user, outside the sandbox.
 - **Keep `--no-publish`**, or the report goes to claude.ai.
 - **`--max-cost-usd` takes the user's limit or, with nobody present, twice your estimate** (`run-agents.md`, Pay for a step); else leave it out.
   It is checked before each run starts; past it the tool stops with partial results and exit code 2.
-- **Measure plain Claude once**, and again only when the case or the model changes; the runs between, and every trigger case, take `--ablation none`.
+- **Measure plain Claude once**, by `--ablation with-without`, and again only when the case or the model changes; the runs between, and every trigger case, keep `none`.
 - **Raise a long case's limits in its `prompt.md`**: the defaults are 10 turns and 300 seconds.
 - **List `Agent` under a trigger case's `disallowed_tools`** where its skill hands work to a subagent: leaving it out of `allowed_tools` does not withhold it, and the subagent runs the whole job at many times the cost.
 - **Where the tool cannot run**, give fresh subagents the case with and without the skill's text.

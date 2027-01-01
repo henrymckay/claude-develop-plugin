@@ -18,20 +18,20 @@ Plugins are told apart in their manifests' descriptions, a plugin's parts in its
 - **Part skills by the moment each has to load, never by subject.**
   What is needed at one moment is one skill; what only some uses of that moment need is a reference.
 - **Give a plugin of more than one part a `MAP.md` at its root**, with a row for each part, hooks and injected text included.
-  Printed from the files, it could not plan a part before it exists.
+  Write it by hand: one printed from the files could not plan a part before it exists.
 - **Keep a skill's row to one clause**, since its boundaries stand in its own map.
   A part with no map of its own says here what belongs elsewhere.
-- **Give injected text its budget in words, always**, and a row a heading once it is longer than one list.
+- **Where the plugin injects text, add a last column, `Words, at most`**, with that text's budget, and give it a row a heading once it is longer than one list.
 
 ```markdown
 # Map of <plugin>
 
 <What it is for, and how its skills are parted.>
 
-| Part | What it gets Claude to do | Loads or fires | Not here, but in | Words, at most |
-|---|---|---|---|---|
-| `skills/write-minutes` | Turns notes of a meeting into minutes people act on | Before the first line of minutes | Its own map | — |
-| `hooks/context.md` | Has Claude ask who was there before it writes | At each start | How minutes are laid out: `write-minutes` | 60 |
+| Part | What it gets Claude to do | Loads or fires | Not here, but in |
+|---|---|---|---|
+| `skills/write-minutes` | Turns notes of a meeting into minutes people act on | Before the first line of minutes | Its own map |
+| `agents/minute-checker.md` | Holds finished minutes against the notes, and changes nothing | Before minutes are sent | How minutes are laid out: `write-minutes` |
 ```
 
 ## Map a skill
@@ -53,8 +53,7 @@ Plugins are told apart in their manifests' descriptions, a plugin's parts in its
   A section with nothing to say there is one to cut, once each rule in it may go.
 - **Name under Not here what a reader might look for in this section**, and the one that has it.
 - **Name the kept cases that check it**, or write "untested".
-- **Add a column `Words, at most` once the main file passes 3,000 tokens**, so that a full section is redrawn at its budget and not squeezed.
-  Before that the figures only go stale.
+- **Add the column `Words, at most` only once the main file passes 3,000 tokens**, so that a full section is redrawn at its budget, not squeezed; before that the figures only go stale.
 
 ## Rework, tidy or shorten
 

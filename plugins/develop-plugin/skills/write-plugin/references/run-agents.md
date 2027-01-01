@@ -6,7 +6,7 @@ How an agent is briefed, and what a paid or unwatched step may spend.
 
 - **Give each one job, the files it needs and an expected cost**, and check what it spent before starting the next.
 - **Tell `simplify`** that the files instruct a model, to keep to what you were asked to change, to find repeats and to lose no rule, exception, number or reason.
-- **Give a fresh reader the need and both versions, never your reasoning.**
+- **Give a fresh reader the need, both versions and any test results, never your reasoning.**
   A rewrite, or several skills changed together, gets two, one holding old against new and one new against the need, which once found six lost rules and twenty needs unmet.
   Together they are the one fresh review.
 - **Where `develop-plugin:fresh-reader` cannot start**, as where the plugin is not loaded, give a general agent the text of `agents/fresh-reader.md`, with the plugin's real path for the variable, and `write-plugin` to read first; where no agent can, say that one session edited and judged.
@@ -19,7 +19,7 @@ How an agent is briefed, and what a paid or unwatched step may spend.
 ## Pay for a step
 
 - **Say what a paid step should cost before it starts.**
-  Keep to a limit the user gives, and set none of your own; at theirs, take on no more, finish the checks and say why.
+  Set no limit of your own; at the user's, take on no more, finish the checks and say why.
 - **Stop an agent that passes twice its figure and look at it** (a default, 2026-12), which allows for a poor estimate but not a runaway; the outside review is excepted.
-- **With nobody present, stop at a clean commit once the run has spent twice its own estimate**, and say so, with how to take it up again.
+- **With nobody present, stop at a clean commit once the run has spent twice its own estimate**, and say so and how to take it up again.
 - **Treat a usage limit as a pause**: list what is settled and resume at the first step that is not.
