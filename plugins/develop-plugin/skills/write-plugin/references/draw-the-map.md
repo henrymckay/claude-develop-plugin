@@ -49,11 +49,11 @@ Plugins are told apart in their manifests' descriptions, a plugin's parts in its
 - **Draw the split before any text, from the need**: list the jobs, give each one home and leave none without; the jobs set their number, never a target.
 - **Order the sections** with what matters most first, no term used before it is explained, and one that draws the others together last.
 - **Give each section a row, by its exact heading and in order**, the title standing for the opening, then each reference, script or asset.
-- **Say in one plain line what Claude does differently because of it**, never what it is about, so the user can review the skill from the map alone.
+- **Say in one plain line, about 25 words, what Claude does differently because of it**, never what it is about, so the user can review the skill from the map alone.
   A section with nothing to say there is one to cut, once each rule in it may go.
 - **Name under Not here what a reader might look for in this section**, and the one that has it.
 - **Name the kept cases that check it**, or write "untested".
-- **Add the column `Words, at most` only once the main file passes 3,000 tokens**, so that a full section is redrawn at its budget, not squeezed; before that the figures only go stale.
+- **Add the column `Words, at most` only once the main file passes 3,000 tokens**, with some 20 words to spare a section, so that a full section is redrawn at its budget, not squeezed; before that the figures only go stale.
 
 ## Rework, tidy or shorten
 

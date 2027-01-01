@@ -10,7 +10,7 @@ How an agent is briefed, and what a paid or unwatched step may spend.
 - **Give a fresh reader the need, both versions and any test results, never your reasoning.**
   A rewrite, or several skills changed together, gets two, one holding old against new and one new against the need, which once found six lost rules and twenty needs unmet.
   Together they are the one fresh review.
-  Where a project plugin orders a final review, give the reader its questions too, then make only its checks still unmade (a security check, say), with the skills as the code, and record the result where that plugin looks.
+  Where a project plugin orders a final review, give the reader its questions too, then make only its checks still unmade (a security check, say), with the skills as the code under review, and record the result where that plugin looks.
 - **Where `develop-plugin:fresh-reader` cannot start**, as where the plugin is not loaded, give a general agent the text of `agents/fresh-reader.md`, with the plugin's real path for the variable, and `write-plugin` to read first; where no agent can, say that one session edited and judged.
 - **Take a second opinion, never in the fresh reader's place**, from `plugin-dev`'s `plugin-validator` and `skill-reviewer`, where installed.
   The second's advice on what a skill says yields to this plugin's, but for the exception in `build-the-parts.md`, Build with the official tools.

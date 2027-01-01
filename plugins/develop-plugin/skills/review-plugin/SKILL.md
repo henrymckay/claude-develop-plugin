@@ -24,6 +24,7 @@ Asked to review a skill or plugin, or whether one is still right or ready for ot
 Then make every check in the next five sections that fits, running it where you can.
 
 Give the findings worst first, each verified or inferred, then each check left out and why.
+Name in it every rule no case tries, never a sample of them, and say that being untested is no reason to cut one.
 On the user's own plugin, then settle each as a report (`write-plugin`, Settle what is asked).
 
 ## Check the split
@@ -46,7 +47,6 @@ Hold every level there is to `write-plugin`, Give each job one home, and to the 
 - **What grew while the rest held steady**: compare each file's word count, each description's length and each plugin's always-on cost (`claude --plugin-dir <plugin folder> plugin details <plugin>`) with the last review's, since each fix adds a sentence and nobody rewrites the whole.
 - **Stale or conflicting instructions** that `/doctor prompt-audit <folder>` finds, each a lead to verify.
 - **What a new everyday model no longer needs**: when it changes, run each kept case without the plugin and propose for removal each rule that `write-plugin`, Choose what it holds, then lets go.
-  Name each rule no case reaches as unchecked.
 
 ## Run the wiring
 

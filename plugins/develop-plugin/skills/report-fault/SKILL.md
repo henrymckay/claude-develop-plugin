@@ -25,7 +25,7 @@ A shipped skill is edited only with `write-plugin`, and loading that here would 
 - or should cover what the user just corrected, which always counts.
 
 **It is none when** you catch a slip of your own, the user changes their mind, or a plugin is not installed.
-Nor is what you were asked to mend, write or review: settle that with `write-plugin`.
+Nor is what you were asked to mend, write, test or review: settle that with `write-plugin`.
 Any other fault you meet there is one, in the same plugin too.
 
 ## Find where it goes
