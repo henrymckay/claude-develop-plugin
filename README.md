@@ -14,11 +14,11 @@ The plugin's [`MAP.md`](plugins/develop-plugin/MAP.md) says in a line what each 
 
 ## 🛠️ Install
 
-It is listed in the [`claude`](https://github.com/henrymckay/claude) marketplace, beside other plugins, and needs none of them.
+It is listed in [`claude-marketplace`](https://github.com/henrymckay/claude-marketplace), beside other plugins, and needs none of them.
 It uses Anthropic's `plugin-dev` and `skill-creator` where they are installed, and says what to do where they are not.
 
 ```bash
-claude plugin marketplace add henrymckay/claude
+claude plugin marketplace add henrymckay/claude-marketplace
 claude plugin install develop-plugin@henrymckay
 ```
 
@@ -30,7 +30,7 @@ claude plugin install develop-plugin@henrymckay
 
 1. Work on a branch and try it with `claude --plugin-dir plugins/develop-plugin`.
 2. Run the checks and the tests below.
-3. After the merge, put the new commit in `develop-plugin`'s entry in the [marketplace list](https://github.com/henrymckay/claude/blob/main/.claude-plugin/marketplace.json), which pins it, so nothing reaches an install unreviewed.
+3. After the merge, put the new commit in `develop-plugin`'s entry in the [marketplace list](https://github.com/henrymckay/claude-marketplace/blob/main/.claude-plugin/marketplace.json), which pins it, so nothing reaches an install unreviewed.
 
 ```bash
 cd plugins/develop-plugin
