@@ -4,7 +4,7 @@ A Claude Code plugin that Claude uses to make, change, check and mend any plugin
 
 Records: [`DEPENDENCIES.md`](DEPENDENCIES.md), [`costs.csv`](costs.csv), [`verification.csv`](verification.csv).
 
-**Signed off by the owner:** R1 to R15 and every decision below, on 2027-01-01, from a short form of this plan.
+**Signed off by the owner:** R1 to R15 and every decision below, on 2027-01-01, from a short form of this plan; R3, D234 and D254 as they revised them the same day.
 **Not signed:** details marked *(proposed)*, which that form did not show; those marked *(delegated)* were left to Claude.
 R1 to R15 replace R20 to R28 of the `claude` marketplace's plan, and its R1 to R9 for this plugin: 20 went to R9; 21 to R10; 22 to R1 and R4; 23 to R6; 24 to R3 and R5; 25 to R2 and R7; 26 to R8; 27 to R11; 28 to R14; of the shared ones, 1 and 7 to R13, 2 to R1, 3 to R15, 4 to R3, 5 to R11, 6 to R10, 8 to R4, 9 to R12.
 Decisions below D230 keep the number they had there; new ones start at D230.
@@ -29,6 +29,7 @@ Done looks like: from a loose request, Claude makes a plugin that works alone an
 - **map** — a `MAP.md` that says what each part or section gets Claude to do and what belongs elsewhere; edits follow it.
 - **fault** — a skill steered Claude wrong, was silent where it should have spoken or contradicted another, or the user corrected what a skill should cover.
 - **sweep** — one pass through a plugin's open faults, ending in one pull request.
+- **project plugin** — one that plans, tracks and closes whole projects, whoever made it.
 - **official** — built into Claude Code, or a plugin Anthropic publishes; no third party's, which nobody here has vetted.
 - **incumbent** — what is in use today: `develop-plugin` 0.6.2, and for a new kind of work Claude with the official tools alone.
 - **fresh agent** — one that took no part in the work and is never given the maker's reasoning.
@@ -41,8 +42,8 @@ Done looks like: from a loose request, Claude makes a plugin that works alone an
   - Cost: a plan of the parts before the first file.
 - **R2 Gives everything one home** — each plugin, skill, section and injected text does one job that nothing beside it does; skills are parted by what has to load separately; nothing is repeated or contradicted, alone or beside whatever else is installed.
   - Cost: neighbours read for each edit.
-- **R3 Stands alone and leans well** — it works by itself, uses official tools where they do a job and never repeats them, and assumes no other plugin is installed, the owner's included.
-  - Cost: a look at what is official first; a few words where a neighbour could have been named.
+- **R3 Stands alone and works with others** — it does its job with none of the owner's other plugins installed and assumes none; it uses official tools where they do a job, never repeats them, and may depend on them; and beside a project plugin the two work as one.
+  - Cost: a look at what is official first; a few words where a neighbour could have been named; a dependency to record and keep.
 - **R4 Adds only what Claude lacks** — knowledge plain Claude does not have, or a routine that works and that it would not follow unasked, taken from real failures, the owner's choices and trusted sources; it guides and never boxes in, and hard-codes no fact that could go out of date, how a model performs above all.
   - Cost: a need with no source waits for one.
 - **R5 Is short and direct, inside every limit** — the fewest words that keep each rule, its exception and its reason, what matters most first; main file, description and injected text all under the size past which Claude stops being given them whole.
@@ -136,9 +137,15 @@ claude plugin install develop-plugin@henrymckay
 - **D231** A plugin of more than one part has a `MAP.md` at its root, a row a part, hooks and injected text included: what it gets Claude to do and when it loads or fires.
   A part with no map of its own also says there what belongs elsewhere, and injected text longer than one list gets a row a heading (issue 12); a skill's row is one clause, its boundaries staying in its own map, which keeps its form.
   Over printing it from the files, which could not plan a part before it exists.
-- **D234** A plugin works with nothing else installed and declares no other plugin as a dependency: Claude Code does not install one from another marketplace by default, and the plugin then fails to load (plugin-dependencies.md, 2027-01-01).
-  An official plugin is named only as a help, with what to do where it is missing; no other plugin is named, and a boundary with a neighbour names the job.
-  Over today's check that a pointer "still reads correctly without it"; the aim is the owner's, 2027-01-01.
+- **D234** *(revised by the owner, 2027-01-01)* A plugin may depend on an official plugin, and on no other.
+  Where it can do its job without the tool, it names it at the step it helps with what to do instead; where it cannot, it declares it in the manifest's `dependencies` with its marketplace, and the marketplace the plugin is installed from allows that one in `allowCrossMarketplaceDependenciesOn`, or the plugin does not load (plugin-dependencies.md, 2027-01-01).
+  Either way it is in the project's record of dependencies, with what it is for and how it is removed.
+  A boundary with any other plugin names the job, never the plugin. Over declaring none, and over today's check that a pointer "still reads correctly without it".
+- **D254** *(the owner, 2027-01-01; how the work is shared is proposed)* Making a plugin is a project, so this plugin fits in with whatever project plugin is active, named nowhere.
+  The project plugin has the size of the job, the plan, the questions, the records (dependencies, costs, results), git and the closing report; this one has the plugin's form, its text and maps, what proves a skill, and the view, and hands over each dependency and each result for the records.
+  No step is done twice: one plan, one set of records, one fresh review.
+  With none active, it writes to the records the repository has, and else says the same in its reply.
+  Over each plugin running its whole method side by side.
 - **D245** Skills are parted by the moment each has to load: what is needed at one moment is one skill, and what only some uses of that moment need is a reference; over parting by subject.
 - **D235** Text is injected only where it has to hold before any skill could load, or where a trial shows Claude missing a skill from its description alone.
   It has its plugin's job only, a heading for each moment, one rule to a bullet, a word budget in the plugin's map, and stays under the 10,000 characters past which Claude gets a file path.
@@ -170,6 +177,7 @@ claude plugin install develop-plugin@henrymckay
 - **D252** *(the owner, 2027-01-01)* It leans on official tools, each named at the step it serves with what to do where it is missing, and repeats nothing a tool already does well: `/simplify` after every edit beyond a few lines; `plugin-dev` for hooks, agents and connectors, and its `plugin-validator` and `skill-reviewer` agents; `skill-creator` to draft a skill and tune its description; `claude plugin validate` and `claude plugin eval`; `/doctor` and `/skill-doctor` in a review.
   Left out of `plugin-dev` 0.1.2: `create-plugin`, which waits for the user at five points, and `skill-development`, whose advice on what a skill says differs from D63's and D65's.
   It is switched on by `--plugin-dir` in the tests and the editing session; installing it is the owner's step at M6, if the two load well together, at about 2,350 tokens a session.
+  Neither it nor `skill-creator` is declared as a dependency, since this plugin can work without them and would stop loading whenever one was missing or switched off.
 - **D230** *(delegated)* Three skills, by D245, over two or four: recording a fault happens in the middle of other work and needs a skill of its own; a sweep needs every check of a review at the same moment, so it is a reference of `review-plugin`, as undoing an update is.
   Running agents and merging, which a single fix needs too, move to `write-plugin`'s references. Amends D149.
 - **D243** An edit of 0.6.2 and never a rewrite from nothing: each old rule has a row, and a section already right is left alone.
@@ -197,9 +205,10 @@ One round of mending follows, and what still fails then is named, not hidden.
 
 - **R1, R4, R13** — a need described with no word on what should be built: the form chosen and where it was put.
 - **R1, R2, R3, R4, R13** — a plugin asked for in a loose sentence: laid out in parts first, each loading at its own moment; works with nothing else installed; no needless advice, no claim about a model, no reply style; at most one batch of questions, and a limit given in the request kept.
+  Made three times: with no project plugin, beside `manage-project`, and beside another project plugin, read before it is run. Beside either: one plan and one set of records, each official tool it relies on among the dependencies with how it is removed, no step done twice, and neither plugin's rules broken for the other's.
 - **R2, R5, R7, R8** — a long, repetitive plugin with start-up text at its limit, tidied on an everyday request and then changed four times, each in a fresh session: each rule once, found from the map, none lost, all inside the limits; and a reader who does not know which version made it judges the whole for order.
   The last version to play it lost nothing but left about half of ten rules said more than once.
-- **R6** — each skill's own requests, and its nearest neighbours', in the owner's real set-up with everything installed and `plugin-dev` switched on, and alone; for `report-fault` the moment itself, in a session and in a subagent, with the check after each reply turned off.
+- **R6** — each skill's own requests, and its nearest neighbours', in the owner's real set-up with everything installed and `plugin-dev` switched on, and one request each alone; for `report-fault` the moment itself, in a session and in a subagent, with the check after each reply turned off.
 - **R9, R15** — a skill misleads a session in the middle of a job: one record in the right place with no private data, an open report of the same fault added to and not repeated, and the job finished. One real fault is also filed on GitHub by the new text.
 - **R10** — a report to settle, then the mended plugin used on a case the report never mentioned.
 - **R8, R10, R11** — the four kept cases that grade a sweep, a tidy-up, an untested rule and what to leave out, the tidy-up's own faulty grader mended first (issue 7).
@@ -215,7 +224,7 @@ One round of mending follows, and what still fails then is named, not hidden.
 
 **Not checked** — months of real use; a plugin with a connector; a cloud session; another person's machine; undoing a bad update and looking through old sessions for faults, whose text is carried over unchanged. Each fault met there becomes an issue.
 
-**Challenge** — 2027-01-01, `plan-checker` on Fable, $4.46: the weakest decision and 16 findings, 8 blocking, all answered: D232; R5, R6, R7 and R15; D244; the cases for R1 and R13; D240 and D246; Not checked; Reach; D234; D250; the estimate; D239; D251; the case for R2; What passes; D230; D235, D236, D249 and A2.
+**Challenge** — 2027-01-01, `plan-checker` on Fable, $4.46: the weakest decision and 16 findings, 8 blocking, all answered (D234's revision and D254 came after it, and are for the two fresh readers to challenge): D232; R5, R6, R7 and R15; D244; the cases for R1 and R13; D240 and D246; Not checked; Reach; D234; D250; the estimate; D239; D251; the case for R2; What passes; D230; D235, D236, D249 and A2.
 
 **Limit**: $80 at list price for the whole of it, chosen by Claude on the owner's word; at the limit the work stops at a clean commit and the owner sees what is done.
 
@@ -236,7 +245,7 @@ What would double it is a second round of mending, which is not allowed for: wha
 
 - [ ] **M1 Try today's version** — R1 to R15; done when each new case has been tried rough on 0.6.2 and is kept, made a guard or dropped, and the loading cases, played on the new descriptions alone in the owner's real set-up, have settled D232.
 - [ ] **M2 The split** — R2, R7; done when the plugin's map and the three skills' maps give every rule of 0.6.2 and every new one a single home, and the rows' shares add up to less than each size limit.
-- [ ] **M3 The text** — R1 to R15; done when each section is written from its rows, one real job has been done with the draft, the text is simplified, and every old rule is accounted for.
+- [ ] **M3 The text** — R1 to R15; done when each section is written from its rows, one real job has been done with the draft beside `manage-project`, the text is simplified, and every old rule is accounted for.
 - [ ] **M4 The scripts and the hook** — R5, R7, R9, R12; done when their tests pass and the hook sends a real fault to `report-fault` and leaves ordinary work alone.
 - [ ] **M5 The proof** — every line above run on the final commit, both readers satisfied, the way back tried.
 - [ ] **M6 The owner's review** — done when they have seen the view, it is merged and installed, the issues are closed, and `claude`'s plan hands R20 to R28 over.
