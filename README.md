@@ -44,4 +44,5 @@ Their master is in `claude`, under `plugins/write-code/hooks`, and a [check](.gi
 
 - **[`DEPENDENCIES.md`](DEPENDENCIES.md)** lists what it needs.
 - **[`costs.csv`](costs.csv)** and **[`verification.csv`](verification.csv)** hold what each round cost and proved.
+- **[`PLAN.md`](PLAN.md)** holds the requirements, the decisions and what comes next.
 - **History before 2026-12-31** is in `claude`, up to commit [`9abad23`](https://github.com/henrymckay/claude/commit/9abad23a7ff6823a930ce193751e394c5c6fbf72), where the plugin was `maintain-plugin`. An issue number in a record from before then is one of `claude`'s.

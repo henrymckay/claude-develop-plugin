@@ -3,7 +3,7 @@
 ## Accounts and services
 
 - **This GitHub repository** — public, free; the source, the `skill-feedback` issues and the check on each push; removed by archiving it.
-- **[`henrymckay/claude`](https://github.com/henrymckay/claude)** — the marketplace list this plugin is installed from, which pins it by commit; the master of `hooks/shared.md` and `hooks/session-start.sh`; the signed requirements and decisions, in its `PLAN.md`, until this repository has a plan.
+- **[`henrymckay/claude`](https://github.com/henrymckay/claude)** — the marketplace list this plugin is installed from, which pins it by commit; the master of `hooks/shared.md` and `hooks/session-start.sh`; earlier decisions, in its `PLAN.md`, which this repository's plan cites by number.
 
 No credential is held here.
 

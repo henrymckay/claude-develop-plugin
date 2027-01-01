@@ -26,3 +26,5 @@ agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,s
 0,,,8.65,,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"the session's replies since the last row and one small helper, at costs.py's prices","develop-plugin: planning with the owner, review and records: coordinator",2026-12-31,
 ,,,1.98,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"claude plugin eval's own reports, Sonnet 5.6 judging included",develop-plugin: the five kept cases not yet run on the final text,2026-12-31,
 0,,,4.13,,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"the session's replies since the last row, at costs.py's prices","the owner's last review, the merge and a repository of its own: coordinator",2026-12-31,
+1,1358367,165235,4.46,xhigh,34,claude-fable-5-2,63369,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py on the agent's transcript,the plan for 0.7: its challenge,2027-01-01,15.5
+0,8838991,390727,6.69,xhigh,94,claude-opus-5-6,89732,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py on the session's replies since the owner's prompt,the plan for 0.7: written with the owner,2027-01-01,37.6
