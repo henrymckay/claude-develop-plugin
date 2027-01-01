@@ -126,7 +126,7 @@ claude plugin install develop-plugin@henrymckay
 
 - **A skill stays silent or steers wrong** — an issue here, mended where the rule belongs.
 - **An issue cannot be filed** (the service refuses, or there is no remote) — the local record, and a line in the reply; in a cloud session, whose files are lost, the reply alone.
-- **The plugin is somebody else's** — the report is offered in the reply, and nothing is posted.
+- **The plugin is somebody else's** — the local record, and the report offered in the reply; nothing is posted.
 - **Nobody is present and no limit was given** — the run stops at a clean commit once it has spent twice its own estimate, and says so.
 - **An official tool is missing** — the step is done by hand, and the reply says so.
 
@@ -136,6 +136,7 @@ claude plugin install develop-plugin@henrymckay
 
 - **D231** A plugin of more than one part has a `MAP.md` at its root, a row a part, hooks and injected text included: what it gets Claude to do and when it loads or fires.
   A part with no map of its own also says there what belongs elsewhere, and injected text longer than one list gets a row a heading (issue 12); a skill's row is one clause, its boundaries staying in its own map, which keeps its form.
+  *(proposed)* A row gives its share of words where a limit is near: injected text always, a skill's rows once its main file passes 3,000 tokens; elsewhere the figures would only go stale.
   Over printing it from the files, which could not plan a part before it exists.
 - **D234** *(revised by the owner, 2027-01-01)* A plugin may depend on an official plugin, and on no other.
   Where it can do its job without the tool, it names it at the step it helps with what to do instead; where it cannot, it declares it in the manifest's `dependencies` with its marketplace, and the marketplace the plugin is installed from allows that one in `allowCrossMarketplaceDependenciesOn`, or the plugin does not load (plugin-dependencies.md, 2027-01-01).
@@ -153,7 +154,7 @@ claude plugin install develop-plugin@henrymckay
   It has its plugin's job only, a heading for each moment, one rule to a bullet, a word budget in the plugin's map, and stays under the 10,000 characters past which Claude gets a file path.
   It is reread whole after any edit, redrawn at its budget rather than squeezed, and read beside what the other installed plugins inject; it never counts or lists them (issues 12 and 14; D222).
 - **D236** `report-fault` looks for the same fault first and adds to it; files an issue where the user can push, by `gh api` where `gh issue` is refused, as in a cloud session (issue 2); else writes one file a fault in `~/.claude/plugin-faults/<plugin>/`, with a state, open or settled, which a sweep works through like issues.
-  *(proposed)* A new plugin is given a `repository` and the label, so that its faults have somewhere to go.
+  *(proposed)* A new plugin is given a `repository` and the label, so that its faults have somewhere to go; a fault in somebody else's plugin is kept in the same local folder and offered in the reply, never posted; one in a skill that belongs to no plugin goes under the skill's name; and `feedback` set to off silences the check after each reply too.
   Over one flat file with no state; the `feedback` setting keeps its three values. Amends D3 and D33.
 - **D240** *(the owner)* The full view for a new or reworked plugin; for a small fix only the changed text, before and after, and the map rows it touches.
   The view opens with the goal, each requirement in a line with how it was checked, and what is failed or unchecked, printed by the script from `PLAN.md` where it finds those headings, else from the README's opening; Claude adds the few decisions that shape the plugin, each with its number (issue 11).
@@ -170,7 +171,7 @@ claude plugin install develop-plugin@henrymckay
   Any other fact that could go out of date is looked up when it is needed; where a rule cannot work without it, as with a size limit, it stands once, with its date and source, and each review checks it again.
   Over today's text, which asks only that a model or effort be a dated default.
 - **D251** A fix answers the root cause and is not fitted to the report: the cause is put in one sentence, free of the report's own names and data, before any edit; the report's suggested fix is evidence, not the answer; and where a fix needs a case, it is proved on the reported one and on a second with the same cause and nothing else in common, written from that sentence by an agent that has not seen the fix.
-  It costs one more small run a fault. Over today's text, which says to find the cause but proves a fix on the reported case alone, so that one fitted to it passes.
+  It costs one more small run a fault, the second case being run once *(proposed)*. Over today's text, which says to find the cause but proves a fix on the reported case alone, so that one fitted to it passes.
 - **D253** *(the owner)* The limits R5 means are Claude Code's own: a description cut at 1,536 characters and shortened once all pass 1% of the context, a skill cut to 5,000 tokens after a compaction and all of them to 25,000 together, a hook's text to 10,000 characters (its docs, 2027-01-01), with the tighter house figures (D63) kept as margin.
 - **D248** What `model` and `effort` do in a skill's frontmatter is said where an agent's are, with the rule that neither is set (issue 9).
 
@@ -246,7 +247,7 @@ What would double it is a second round of mending, which is not allowed for: wha
 ### Milestones
 
 - [x] **M1 Try today's version** — R1 to R15; done when each new case has been tried rough on 0.6.2 and is kept, made a guard or dropped, and the loading cases, played on the new descriptions alone in the owner's real set-up, have settled D232.
-- [ ] **M2 The split** — R2, R7; done when the plugin's map and the three skills' maps give every rule of 0.6.2 and every new one a single home, and the rows' shares add up to less than each size limit.
+- [x] **M2 The split** — R2, R7; done when the plugin's map and the three skills' maps give every rule of 0.6.2 and every new one a single home, and the rows' shares add up to less than each size limit.
 - [ ] **M3 The text** — R1 to R15; done when each section is written from its rows, one real job has been done with the draft beside `manage-project`, the text is simplified, and every old rule is accounted for.
 - [ ] **M4 The scripts and the hook** — R5, R7, R9, R12; done when their tests pass and the hook sends a real fault to `report-fault` and leaves ordinary work alone.
 - [ ] **M5 The proof** — every line above run on the final commit, both readers satisfied, the way back tried.

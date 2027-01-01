@@ -31,3 +31,4 @@ agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,s
 ,,,14.27,medium,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,"the test sessions' own totals, Sonnet 5.6 judging included","0.7 M1: today's version tried on the new cases, and the loading cases",2027-01-01,
 0,,,6.15,xhigh,,claude-opus-5-6,,af22668b-d3fa-40d7-853f-3a6c448dd793,costs.py on the session's replies since the last row,0.7 M1: coordinator,2027-01-01,
 1,,,2.49,xhigh,,claude-opus-5-6,,,the writer's session's own total,"0.7 M1: the three descriptions, by the fresh writer",2027-01-01,
+3,,,6.42,xhigh,,claude-opus-5-6,,,"the writer's session's own total, less the row above","0.7 M2: the rule table and the maps, by the fresh writer",2027-01-01,
