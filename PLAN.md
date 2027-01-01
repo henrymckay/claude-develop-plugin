@@ -194,7 +194,7 @@ claude plugin install develop-plugin@henrymckay
   Refused: the same line for runners and markers, since the text already bars a runner of one's own.
 - **D263** *(delegated, 2027-01-01)* Two smaller gaps: whoever sets a limit for a round of mending counts its simplify pass and its fresh reader in it, and where it cannot cover them asks before the round and not after (issue 5); and in injected text a place or condition stands before the list it governs, and after an edit there the kept cases that rest on a changed line are run and set beside every earlier result, not only the last (issue 12).
 
-- **D264** *(proposed)* "Always the user's: installs" in `write-plugin`, Stay inside what is allowed, now reads "installs in their set-up", so that Claude may run the trial install of D259 in an empty one; over leaving the exception in a reference, where it contradicted the rule.
+- **D264** *(the owner, 2027-01-01)* "Always the user's: installs" in `write-plugin`, Stay inside what is allowed, now reads "installs in their set-up", so that Claude may run the trial install of D259 in an empty one; over leaving the exception in a reference, where it contradicted the rule.
 
 **How it is itself built**
 
@@ -275,11 +275,8 @@ One round of mending follows, and what still fails then is named, not hidden.
 ### Milestones
 
 - [x] **M1 Try today's version**, **M2 The split**, **M3 The text**, **M4 The scripts and the hook**, **M5 The proof** — R1 to R15, as 0.7.0; closed 2027-01-01, M5 narrowed by the owner to the kept cases, the too-narrow fix again, two later changes and a cold reader on the mending (Not checked has the rest).
-- [ ] **M6 The owner's review** — done when they have seen the view, it is merged and installed, the issues are closed, and `claude`'s plan hands R20 to R28 over.
-  Left on 2027-01-01: issues 5, 10, 12, 18, 19 and 20, which M7 settles; the other ten are closed, each with its proof.
-- [ ] **M7 The issues left over, as 0.8** — R5, R6, R11, R12, R13, R16; done when each of the six is closed on a check above, the kept cases still pass, a fresh reader finds nothing blocking, and it is merged and installed after the owner has seen it.
-  For this round the incumbent, the version the editor works by and the way back are 0.7.0 (`994aaed`), and the fresh reader covers R16.
-  Offered to the owner, free: add the `claude` marketplace to their claude.ai account, or upload the `.zip`, and try one request in chat, which is the only proof of the last step.
+- [x] **M6 The owner's review**, **M7 The issues left over, as 0.8** — R1 to R16; closed 2027-01-01: the view seen, 0.8.0 merged, installed and tagged, every issue closed with its proof, and `claude`'s plan has handed R20 to R28 over.
+  Offered to the owner, free: add the `claude` marketplace to their claude.ai account and try one request in chat, which is the only proof of R16's last step.
 
 `Next`: the owner's coding plugins, `structure-app` first, each made over with this plugin.
 
