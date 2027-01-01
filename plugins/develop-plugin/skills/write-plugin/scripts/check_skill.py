@@ -144,6 +144,8 @@ def declared_hooks(plugin):
     told = read_json(plugin / MANIFEST).get("hooks", [])
     sources = {"hooks/hooks.json": read_json(plugin / "hooks/hooks.json")}
     for each in told if isinstance(told, list) else [told]:
+        if isinstance(each, str) and plugin not in (plugin / each).resolve().parents:
+            continue  # It leads out of the plugin.
         if isinstance(each, str):
             sources[Path(each).as_posix()] = read_json(plugin / each)
         else:
@@ -169,7 +171,7 @@ def hook_texts(plugin, event, hook):
         for path, name in files:
             # A skill's file and one beside the README share their names with a project's, so only a full path counts.
             near = len(name.parts) > 1 and name.parts[0] != "skills"
-            wanted = re.escape(path.name if near else f"CLAUDE_PLUGIN_ROOT}}/{name.as_posix()}")
+            wanted = ("" if near else r"CLAUDE_PLUGIN_ROOT\}?\"?/") + re.escape(path.name if near else name.as_posix())
             known = name.as_posix() in [*scripts, *(text[0] for text in texts)]
             if known or not re.search(rf"(?<![\w.-]){wanted}(?![\w-]|\.\w)", each):
                 continue

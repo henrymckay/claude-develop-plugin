@@ -17,7 +17,6 @@ import json
 import re
 import subprocess
 import sys
-import tarfile
 import tempfile
 from pathlib import Path
 
@@ -308,7 +307,8 @@ def last_version(plugin):
     """(version, its last commit, the commits of the work since) for the version before this; None if git knows none."""
     now, last = check_skill.read_json(plugin / check_skill.MANIFEST).get("version"), "HEAD"
     for commit in git(plugin, "log", "--format=%H", "--", check_skill.MANIFEST).decode().split():
-        found = re.search(rb'"version":\s*"([^"]+)"', git(plugin, "show", f"{commit}:./{check_skill.MANIFEST}"))
+        manifest = git(plugin, "cat-file", "blob", f"{commit}:./{check_skill.MANIFEST}")
+        found = re.search(rb'"version":\s*"([^"]+)"', manifest)
         if found and found[1].decode() != now:
             # On a branch the work began where it left main, which may be long after that version was set.
             left = git(plugin, "merge-base", "HEAD", "main").decode().strip()
@@ -332,17 +332,13 @@ def hook_parts(plugin):
 
 
 def old_hooks(plugin, commit):
-    """The same for the plugin as a commit holds it, its evals left where they are."""
-    packed = git(plugin, "archive", "--format=tar", commit, "--", ".", ":(exclude)evals")
-    if not packed:
-        return {}
+    """The same for the plugin as a commit holds it, its evals never opened."""
     with tempfile.TemporaryDirectory() as folder:
-        with tarfile.open(fileobj=io.BytesIO(packed)) as files:
-            for file in files:
-                if file.isfile() and ".." not in Path(file.name).parts:
-                    Path(folder, file.name).parent.mkdir(parents=True, exist_ok=True)
-                    Path(folder, file.name).write_bytes(files.extractfile(file).read())
-        return hook_parts(Path(folder))
+        for name in git(plugin, "ls-tree", "-r", "--name-only", "-z", commit).decode().split("\0"):
+            if name and not {"evals", ".."} & set(Path(name).parts):
+                Path(folder, name).parent.mkdir(parents=True, exist_ok=True)
+                Path(folder, name).write_bytes(git(plugin, "cat-file", "blob", f"{commit}:./{name}"))
+        return hook_parts(Path(folder).resolve())
 
 
 def what_changed(new, old):

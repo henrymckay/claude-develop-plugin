@@ -280,9 +280,16 @@ class CheckSkill(unittest.TestCase):
 
     def test_a_script_in_a_skill_is_followed_where_a_hook_names_its_path(self):
         script = "skills/write-letters/scripts/say.sh"
-        moved = [("hooks/hooks.json", "/hooks/start.sh", f"/{script}")]
-        printed = check(moved, files=HOOKED | {script: "echo Hello\n"})[1]
-        self.assertIn(f"what {script} prints of its own", last_line(printed))
+        for root in ("${CLAUDE_PLUGIN_ROOT}", "$CLAUDE_PLUGIN_ROOT"):
+            with self.subTest(root):
+                moved = [("hooks/hooks.json", "${CLAUDE_PLUGIN_ROOT}/hooks/start.sh", f"{root}/{script}")]
+                printed = check(moved, files=HOOKED | {script: "echo Hello\n"})[1]
+                self.assertIn(f"what {script} prints of its own", last_line(printed))
+
+    def test_a_hooks_file_outside_the_plugin_is_not_read(self):
+        files = {f"post/{name}": text for name, text in FILES.items()} | {"settings.json": HOOKS}
+        files["post/.claude-plugin/plugin.json"] = '{"name": "post", "hooks": "../settings.json"}'
+        self.assertEqual(check(files=files)[0], 0)
 
     def test_injected_text_is_held_to_the_maps_budget(self):
         two = "# Letters\n\n## Before\n\n" + "word " * 21 + "\n\n## After\n\nSend.\n"
