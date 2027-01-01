@@ -109,7 +109,7 @@ claude plugin install develop-plugin@henrymckay
 
 | Skill | Loads when | Holds |
 |---|---|---|
-| `write-plugin` | a plugin or any part of one is made or changed, one fault mended included | the form and layout, one home, what goes in, wording, loading, editing without loss, proof, the view; as references, running agents and merging |
+| `write-plugin` | a plugin or any part of one is made or changed, one fault mended included, or Claude keeps getting something wrong and what to do about it is open | the form and layout, one home, what goes in, wording, loading, editing without loss, proof, the view; as references, running agents and merging |
 | `review-plugin` | somebody asks whether a plugin is still right or ready to share, several faults are to be worked through, or an update broke something | the checks of its split, text, wiring, other files and real use; as references, a sweep, undoing an update, the outside review, a trial build |
 | `report-fault` | a skill fails in the middle of other work, or the user corrects what one should cover | whether it is a fault, whose, whether it is already reported, how to record it, then back to the work |
 
@@ -140,13 +140,15 @@ claude plugin install develop-plugin@henrymckay
 - **D234** *(revised by the owner, 2027-01-01)* A plugin may depend on an official plugin, and on no other.
   Where it can do its job without the tool, it names it at the step it helps with what to do instead; where it cannot, it declares it in the manifest's `dependencies` with its marketplace, and the marketplace the plugin is installed from allows that one in `allowCrossMarketplaceDependenciesOn`, or the plugin does not load (plugin-dependencies.md, 2027-01-01).
   Either way it is in the project's record of dependencies, with what it is for and how it is removed.
-  A boundary with any other plugin names the job, never the plugin. Over declaring none, and over today's check that a pointer "still reads correctly without it".
+  A boundary with any other plugin names the job, never the plugin; an official one may be named. Over declaring none, and over today's check that a pointer "still reads correctly without it".
 - **D254** *(the owner, 2027-01-01; how the work is shared is proposed)* Making a plugin is a project, so this plugin fits in with whatever project plugin is active, named nowhere.
   The project plugin has the size of the job, the plan, the questions, the records (dependencies, costs, results), git and the closing report; this one has the plugin's form, its text and maps, what proves a skill, and the view, and hands over each dependency and each result for the records.
   No step is done twice: one plan, one set of records, one fresh review.
   With none active, it writes to the records the repository has, and else says the same in its reply.
   Over each plugin running its whole method side by side.
 - **D245** Skills are parted by the moment each has to load: what is needed at one moment is one skill, and what only some uses of that moment need is a reference; over parting by subject.
+- **D255** *(proposed, 2027-01-01)* Every description opens with the moment it is for, whole within its first 300 characters, and what the skill is comes after, if at all.
+  In the owner's own session Claude Code had cut 27 of 73 descriptions to about that length, those of skills little used, so a moment that stands later is lost just where it is needed. Over today's order, what the skill is first.
 - **D235** Text is injected only where it has to hold before any skill could load, or where a trial shows Claude missing a skill from its description alone.
   It has its plugin's job only, a heading for each moment, one rule to a bullet, a word budget in the plugin's map, and stays under the 10,000 characters past which Claude gets a file path.
   It is reread whole after any edit, redrawn at its budget rather than squeezed, and read beside what the other installed plugins inject; it never counts or lists them (issues 12 and 14; D222).
