@@ -153,13 +153,22 @@ def map_rows(skill):
     return sections, files
 
 
+def skill_jobs(plugin):
+    """{skill folder: a row with its job} from the plugin's map, since a description opens with when a skill loads."""
+    columns = {"section": check_skill.PLUGIN_COLUMNS["section"], "does": COLUMNS["does"]}
+    map_file = plugin / "MAP.md"
+    rows = check_skill.read_map(map_file, columns)[0] if is_held(map_file) else []
+    jobs = {plugin / row["section"].strip("`/"): {"does": row["does"]} for row in rows}
+    return {folder: job for folder, job in jobs.items() if is_held(folder / "SKILL.md")}
+
+
 def what_it_does(path, row):
     """A line on a file or folder, from its map row where it has one, else from the file."""
     if path.name == "evals":
         return "the test cases, listed under What is tested" if cases(path) else "no test case yet"
     if path.is_dir():
         skill = path / "SKILL.md"
-        return split_sentence(described(skill))[0] if skill.is_file() else FOLDERS.get(path.name)
+        return row.get("does") or (split_sentence(described(skill))[0] if skill.is_file() else FOLDERS.get(path.name))
     if path.name in KEYED:
         does, key = KEYED[path.name]
         names = ", ".join(names_in(check_skill.read_json(path), key)) or "nothing that can be read"
@@ -467,7 +476,7 @@ def main(folder, in_full=()):
         print(*(f"no such section: {each}" for each in missing), sep="\n")
         return 2
     manifest = check_skill.read_json(plugin / check_skill.MANIFEST)
-    rows = {path: row for skill in skills.values() for path, row in map_rows(skill)[1].items()}
+    rows = {path: row for skill in skills.values() for path, row in map_rows(skill)[1].items()} | skill_jobs(plugin)
     before = last_version(plugin)
     print(f"# `{manifest.get('name', plugin.name)}` {manifest.get('version', '(no version)')}\n")
     print(f"{manifest.get('description', 'No `plugin.json` says what it is for.')}\n")

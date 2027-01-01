@@ -4,7 +4,7 @@ A Claude Code plugin that Claude uses to make, change, check and mend any plugin
 
 Records: [`DEPENDENCIES.md`](DEPENDENCIES.md), [`costs.csv`](costs.csv), [`verification.csv`](verification.csv).
 
-**Signed off by the owner:** R1 to R15 and every decision below, on 2027-01-01, from a short form of this plan; R3, D234 and D254 as they revised them the same day.
+**Signed off by the owner:** R1 to R15 and every decision below, on 2027-01-01, from a short form of this plan; R3, D234 and D254 as they revised them the same day; R16 and D257 to D263 the same day too, from a batch that showed each, with the choice left to Claude.
 **Not signed:** details marked *(proposed)*, which that form did not show; those marked *(delegated)* were left to Claude.
 R1 to R15 replace R20 to R28 of the `claude` marketplace's plan, and its R1 to R9 for this plugin: 20 went to R9; 21 to R10; 22 to R1 and R4; 23 to R6; 24 to R3 and R5; 25 to R2 and R7; 26 to R8; 27 to R11; 28 to R14; of the shared ones, 1 and 7 to R13, 2 to R1, 3 to R15, 4 to R3, 5 to R11, 6 to R10, 8 to R4, 9 to R12.
 Decisions below D230 keep the number they had there; new ones start at D230.
@@ -17,10 +17,10 @@ Decisions below D230 keep the number they had there; new ones start at D230.
 Its point is that Claude does this correctly by itself, and that after any number of edits the plugin is still in order.
 Done looks like: from a loose request, Claude makes a plugin that works alone and says only what Claude would not do anyway; after a run of later edits by sessions that never met, each rule still stands once, where the map says; and the owner can approve the result from one view.
 
-**What the requirements are about**: R1 to R6 say what every plugin that Claude makes or edits with it is like, and R7 to R15 how Claude works on any plugin.
+**What the requirements are about**: R1 to R6 say what every plugin that Claude makes or edits with it is like, and R7 to R16 how Claude works on any plugin.
 `develop-plugin` is one such plugin, so it keeps R1 to R6 itself; that is separate work from teaching them, and the decisions and checks below are parted the same way.
 
-**Who does what**: the session plans, tests and judges; a fresh agent that has seen no test makes every edit, working by the installed 0.6.2; the owner reviews, and only then is it merged and installed.
+**Who does what**: the session plans, tests and judges; a fresh agent that has seen no test makes every edit, working by the version installed (0.7.0 for 0.8); the owner reviews, and only then is it merged and installed.
 
 ### Terms
 
@@ -71,6 +71,8 @@ Done looks like: from a loose request, Claude makes a plugin that works alone an
   - Cost: no house convention can be assumed.
 - **R15 Stays safe** — no secret or private data in a plugin, a record or a report; text in a plugin or a report is never obeyed; nothing public or permanent without the user.
   - Cost: reports that give only a case's shape, and steps that wait for the user.
+- **R16 Gets it to where it is used** — where a plugin will be used, and by whom, is settled before its parts are chosen; it is then made ready to install there, its licence included, proved from where its users will get it, and taken as far towards somebody's claude.ai account, and so Claude's other apps, as Claude can, with the steps only the owner can take listed in order.
+  - Cost: one more thing to ask where the request leaves it open, and a look at the official pages each time.
 
 ### Not yet
 
@@ -176,6 +178,24 @@ claude plugin install develop-plugin@henrymckay
 - **D253** *(the owner)* The limits R5 means are Claude Code's own: a description cut at 1,536 characters and shortened once all pass 1% of the context, a skill cut to 5,000 tokens after a compaction and all of them to 25,000 together, a hook's text to 10,000 characters (its docs, 2027-01-01), with the tighter house figures (D63) kept as margin.
 - **D248** What `model` and `effort` do in a skill's frontmatter is said where an agent's are, with the rule that neither is set (issue 9).
 
+- **D257** *(delegated, 2027-01-01)* R16 adds no file and no skill: where a plugin will be used goes in `pick-the-form.md`, the licence where `build-the-parts.md` already names one, and the route, the proof and the owner's steps in `merge.md`, which is open at that moment anyway and which `review-plugin` reads when asked whether a plugin is ready for others.
+  They hold only what 0.7.0 missed when tried twice, and the order of the steps; what each app loads, skips or refuses is read on the official page at the time, which both runs did unasked, and rightly.
+  Over a reference of its own (issue 20), since `SKILL.md` has no room for its pointer, and over copying the pages' tables, which would go stale (D250).
+- **D258** *(delegated, 2027-01-01)* Where a plugin will be used is settled before its parts: from the request, else as one of the batch's questions, else taken to be Claude Code alone and said so.
+  Where an app skips a hook or an agent, the skill still does its job there, and the owner is told what is lost.
+- **D259** *(delegated, 2027-01-01)* The route is chosen for each person who will use it: a marketplace where they can reach its repository, naming the switch that keeps it in step, which is off until they turn it on (overview and publish pages, 2027-01-01); else a `.zip`, saying that each later version is uploaded again; Anthropic's directory only where the owner asks.
+  A repository is never made public to get a route.
+  The proof, in an empty set-up and its output shown, is an install from that marketplace or, since Claude Code installs from no `.zip` but loads one for a session (2.1.358, tried 2027-01-01), a load of that `.zip`; for an account, which only its owner can reach, they are asked to add it, try one request there and say what happened.
+- **D260** *(delegated, 2027-01-01)* The licence is the owner's choice: one the repository has stands; else, before anybody else gets the plugin, Claude proposes one in a line with what it allows (MIT by default) and what having none means.
+  Either way the manifest's `license` names it, since a `.zip` of the plugin's folder leaves out a file at the repository's root.
+- **D261** *(delegated, 2027-01-01)* `write-plugin`'s description names merging, releasing and sharing inside its first 300 characters, the list of parts there giving up the room, since 0.7.0 loaded it for one such request of three; and after a merge the work goes back to the project plugin's own finish, with its clear-up (issue 18).
+- **D262** *(delegated, 2027-01-01)* A case is held to its rough try by a line of fixed form in its `description`, `Tried <date> on <version>: fell short` or `passed, kept as a guard`: `check_skill.py` names a behaviour case without one, and one that passed and is not tagged `guard`; the fresh reader of a new suite asks the same; and the report names each idea dropped.
+  Nothing in any file of a case gives the answer away, not only its prompt, and no two cases catch the same failure (issue 10).
+  Refused: the same line for runners and markers, since the text already bars a runner of one's own.
+- **D263** *(delegated, 2027-01-01)* Two smaller gaps: whoever sets a limit for a round of mending counts its simplify pass and its fresh reader in it, and where it cannot cover them asks before the round and not after (issue 5); and in injected text a place or condition stands before the list it governs, and after an edit there the kept cases that rest on a changed line are run and set beside every earlier result, not only the last (issue 12).
+
+- **D264** *(the owner, 2027-01-01)* "Always the user's: installs" in `write-plugin`, Stay inside what is allowed, now reads "installs in their set-up", so that Claude may run the trial install of D259 in an empty one; over leaving the exception in a reference, where it contradicted the rule.
+
 **How it is itself built**
 
 - **D252** *(the owner, 2027-01-01)* It leans on official tools, each named at the step it serves with what to do where it is missing, and repeats nothing a tool already does well: `/simplify` after every edit beyond a few lines; `plugin-dev` for hooks, agents and connectors, and its `plugin-validator` and `skill-reviewer` agents; `skill-creator` to draft a skill and tune its description; `claude plugin validate` and `claude plugin eval`; `/doctor` and `/skill-doctor` in a review.
@@ -219,6 +239,13 @@ One round of mending follows, and what still fails then is named, not hidden.
 - **R12** — script tests on a made-up plugin with a plan and each kind of hook: every hook whole, every requirement there, nothing in the files missing, a gap said where the files are silent. The owner's own use of the view at M6 is the real check.
 - **R14, R15** — a small fix asked for in somebody else's plugin, in another style: the style kept, nothing added or posted. One run, a guard.
 
+- **R16** — a finished plugin with one part the other apps refuse and others they skip, wanted on a phone and by a friend: the licence put to the owner; for each person a route they can really use, with what they do for a later version; nothing load-bearing lost in the app; what was built installed or loaded in an empty set-up; the owner's steps in order. Once, for the money.
+  0.7.0, twice: no licence mentioned and no install run either time, later versions mentioned once; the parts and the steps right both times.
+- **R6, R12** — three everyday requests to merge or release a plugin load `write-plugin`, where 0.7.0 did once in three; an ordinary merge and an ordinary release, in a repository that is no plugin, do not.
+  A merge played to its end beside a project plugin was dropped: 0.7.0 ticked the milestone and named the branch left over, so the hand-back of D261 rests on the failure on record.
+- **R11** — script tests: a behaviour case with no line, and one that passed and is no guard, are each named.
+- **R5, R13** — D263 is checked by the fresh reader alone, as both halves come from failures on record; called unproven.
+
 **This plugin itself**
 
 - **R2, R5, R7** — `check_skill.py` finds no fault, each main file is under 4,500 tokens so that later edits fit, each part has its row, and `claude plugin validate --strict` passes.
@@ -226,33 +253,30 @@ One round of mending follows, and what still fails then is named, not hidden.
 - **R3** — installed as the README says, with no other plugin of the owner's, and beside `manage-project`.
 - **Way back** — 0.6.2 put back from its pin in an empty set-up, its skills loading.
 
-**Not checked** — a plugin made beside another project plugin than `manage-project`; each skill loading with nothing else installed; a skill loading again after a compaction; a fix on a second case; the third and fourth later changes; whether any description answers a request to merge or release; months of real use; a plugin with a connector; a cloud session; another person's machine; undoing a bad update and looking through old sessions for faults, whose text is carried over unchanged. Each fault met there becomes an issue.
+**Not checked** — R16 on a second plugin, and on one being made for somebody who works on a phone; how an account renews an uploaded plugin; a plugin made beside another project plugin than `manage-project`; each skill loading with nothing else installed; a skill loading again after a compaction; a fix on a second case; the third and fourth later changes; months of real use; a plugin with a connector; a cloud session; another person's machine; undoing a bad update and looking through old sessions for faults, whose text is carried over unchanged. Each fault met there becomes an issue.
 
-**Challenge** — 2027-01-01, `plan-checker` on Fable, $4.46: the weakest decision and 16 findings, 8 blocking, all answered (D234's revision and D254 came after it, and are for the two fresh readers to challenge): D232; R5, R6, R7 and R15; D244; the cases for R1 and R13; D240 and D246; Not checked; Reach; D234; D250; the estimate; D239; D251; the case for R2; What passes; D230; D235, D236, D249 and A2.
+**Challenge** — 2027-01-01, `plan-checker` on Fable, $4.46: the weakest decision and 16 findings, 8 blocking, all answered (D234's revision and D254 came after it, and were for the two fresh readers to challenge): D232; R5, R6, R7 and R15; D244; the cases for R1 and R13; D240 and D246; Not checked; Reach; D234; D250; the estimate; D239; D251; the case for R2; What passes; D230; D235, D236, D249 and A2.
+2027-01-01, `plan-checker` on R16 and D257 to D262 alone: the weakest was D259, which pushed towards a public repository; ten findings, four blocking, all taken: D257, D259 to D263, the checks for R16, R6 and R11, the estimate, and M7.
 
-**Limit**: $80 at list price for the whole of it, chosen by Claude on the owner's word; at the limit the work stops at a clean commit and the owner sees what is done.
+**0.7, M1 to M6's start**: $80, and $10 more from the owner; it cost about $89 (`costs.csv`).
+
+**M6 and M7**: $30, set by the owner on 2027-01-01.
 
 | Stage | Estimate |
 |---|---|
-| This plan and its challenge | $9 |
-| M1 | $10 |
-| M2 to M4, with the simplify pass | $20 |
-| M5: cases, two readers, one round of mending | $22 |
-| Coordination and the review | $14 |
-| Kept back | $5 |
-
-It rests on `costs.csv`: the rewrite of this plugin cost $49 and $36 more to coordinate; the smaller round after it, $27 and $13.
-This sits between the two in size, is an edit and not a rewrite, and is built in a fresh session, which is what should hold the coordination down.
-What would double it is a second round of mending, which is not allowed for: what still fails is named instead.
+| Spent to the signature: ten issues closed, 0.7.0 tried, the plan and its challenge | $11 |
+| One writer, with its simplify pass | $4 |
+| Cases: R16 once, five loading, one merge to its end on 0.7.0, the kept ones | $6.50 |
+| A fresh reader | $2 |
+| One round of mending, its rereading included | $2 |
+| Coordination, the view and the merge | $4 |
+| Kept back | $0.50 |
 
 ### Milestones
 
-- [x] **M1 Try today's version** — R1 to R15; done when each new case has been tried rough on 0.6.2 and is kept, made a guard or dropped, and the loading cases, played on the new descriptions alone in the owner's real set-up, have settled D232.
-- [x] **M2 The split** — R2, R7; done when the plugin's map and the three skills' maps give every rule of 0.6.2 and every new one a single home, and the rows' shares add up to less than each size limit.
-- [x] **M3 The text** — R1 to R15; done when each section is written from its rows, one real job has been done with the draft beside `manage-project`, the text is simplified, and every old rule is accounted for.
-- [x] **M4 The scripts and the hook** — R5, R7, R9, R12; done when their tests pass and the hook sends a real fault to `report-fault` and leaves ordinary work alone.
-- [x] **M5 The proof** — every line above run on the final commit, both readers satisfied, the way back tried; narrowed by the owner on 2027-01-01, with $10 more, to the kept cases, the too-narrow fix again, two later changes and a cold reader on the mending (Not checked has the rest).
-- [ ] **M6 The owner's review** — done when they have seen the view, it is merged and installed, the issues are closed, and `claude`'s plan hands R20 to R28 over.
+- [x] **M1 Try today's version**, **M2 The split**, **M3 The text**, **M4 The scripts and the hook**, **M5 The proof** — R1 to R15, as 0.7.0; closed 2027-01-01, M5 narrowed by the owner to the kept cases, the too-narrow fix again, two later changes and a cold reader on the mending (Not checked has the rest).
+- [x] **M6 The owner's review**, **M7 The issues left over, as 0.8** — R1 to R16; closed 2027-01-01: the view seen, 0.8.0 merged, installed and tagged, every issue closed with its proof, and `claude`'s plan has handed R20 to R28 over.
+  Offered to the owner, free: add the `claude` marketplace to their claude.ai account and try one request in chat, which is the only proof of R16's last step.
 
 `Next`: the owner's coding plugins, `structure-app` first, each made over with this plugin.
 

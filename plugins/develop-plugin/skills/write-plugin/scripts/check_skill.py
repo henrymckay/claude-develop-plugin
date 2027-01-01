@@ -6,8 +6,9 @@ Prints each fault, then things to look at, then the words in each file, with the
 tokens and the description's length of each SKILL.md. The last line counts them and
 says what was not checked. Exits 1 where there is a fault. A missing MAP.md is one, of
 a skill and of a plugin with more than one part, unless --another-owners says that the
-plugin is not the user's. It changes nothing, runs no hook and never opens a file under
-evals/.
+plugin is not the user's. A case that does not say how the version then in use did on a
+rough try of it is a thing to look at. It changes nothing, runs no hook, and prints
+nothing that a case holds.
 """
 
 import argparse
@@ -25,6 +26,8 @@ CHARACTERS_PER_TOKEN = 3
 DESCRIPTION_AIM, DESCRIPTION_LIMIT, DESCRIPTION_CUT = 500, 1000, 1536
 # The characters of a hook's text past which Claude gets a file path instead (the same docs).
 INJECTED_LIMIT = 10_000
+# The line in a case's description on how the version then in use did on a rough try of it.
+TRIED = re.compile(r"Tried \d{4}-\d\d-\d\d on [^:]+: (fell short|passed, kept as a guard)")
 # What the heading of each map column the checks read says, whatever the map's shape.
 COLUMNS = {"section": r"\bsection", "elsewhere": r"\bnot (?:here|hold)\b", "tests": r"\btests?\b"}
 PLUGIN_COLUMNS = {"section": r"\bparts?\b", "elsewhere": COLUMNS["elsewhere"], "words": r"\bwords\b"}
@@ -249,6 +252,29 @@ def check_tests(skill, map_rows):
             yield f"row '{row['section']}' names a test that is not there: {name}"
 
 
+def check_cases(plugin):
+    """Things to look at in a plugin's cases: one with no line on its rough try, or that passed it and is no guard."""
+    evals = plugin / "evals"
+    found = (path for name in ("prompt.md", "case.yaml") for path in evals.rglob(name))
+    for case in sorted({path.parent for path in found if "results" not in path.relative_to(evals).parts}):
+        prompt, beside = (
+            path.read_text("utf-8") if path.is_file() else "" for path in (case / "prompt.md", case / "case.yaml")
+        )
+        front = re.match(r"---\n.*?\n---", prompt, re.DOTALL)
+        fields = f"{front[0] if front else ''}\n{beside}"
+        said = " ".join(fields.split())
+        tags = set(re.findall(r"[\w-]+", " ".join(re.findall(r"\btags: (.*?)(?= \w+:| ---|$)", said))))
+        tried = TRIED.search(said)
+        if "trigger" in tags:
+            continue
+        if not tried:
+            yield f"{case}: no line on its rough try"
+        elif re.search(r"^description:\s*(?![\s>|'\"]).*?Tried ", fields, re.DOTALL | re.MULTILINE):
+            yield f"{case}: the line on its rough try breaks an unfolded description, so write that as `>-`"
+        elif tried[1] != "fell short" and "guard" not in tags:
+            yield f"{case}: passed its rough try and is not tagged `guard`"
+
+
 def parts(plugin):
     """What a plugin is made of, as its map names it: (file or skill folder,), or (file, a hook or setting in it)."""
     hooks = [(file, event) for file, event, _, _ in declared_hooks(plugin)]
@@ -437,8 +463,12 @@ def main(folders, another_owners=False):
         if any(folder in [plugin, *plugin.parents] for folder in folders):
             for kind, what in check_plugin(plugin, skills):
                 found[kind].append(what)
+            if another_owners:
+                found["unchecked"].append("the rough try of each case")
+            else:
+                found["look"] += check_cases(plugin)
         else:
-            found["unchecked"].append(f"the map and hooks of {plugin}, whose folder was not given")
+            found["unchecked"].append(f"the map, hooks and cases of {plugin}, whose folder was not given")
     for skill in skills:
         for kind, what in check_sizes(skill):
             found[kind].append(f"{skill}: {what}")

@@ -4,7 +4,7 @@ A [Claude Code](https://code.claude.com/docs) plugin that Claude uses to make, c
 
 ## 📦 What it holds
 
-- **[`write-plugin`](plugins/develop-plugin/skills/write-plugin)** makes or changes a plugin, a skill or whatever serves better, and loses no rule on the way.
+- **[`write-plugin`](plugins/develop-plugin/skills/write-plugin)** makes or changes a plugin, a skill or whatever serves better, loses no rule on the way, and gets a plugin to the people who will use it.
 - **[`review-plugin`](plugins/develop-plugin/skills/review-plugin)** finds what is wrong with a whole plugin, works through several faults and undoes a bad update.
 - **[`report-fault`](plugins/develop-plugin/skills/report-fault)** records a fault in a skill, met in the middle of other work, and goes back to that work.
 - **[`fresh-reader`](plugins/develop-plugin/agents/fresh-reader.md)** is an agent that checks work it had no part in.

@@ -22,6 +22,7 @@ A plugin goes wrong where nobody reports it: a hook dies unseen, a fact goes sta
 
 Asked to review a skill or plugin, or whether one is still right or ready for others, read every file.
 Then make every check in the next five sections that fits, running it where you can.
+Where the question is whether it is ready for others, hold it to `write-plugin`'s `references/merge.md`, Get it to its users, too.
 
 Give the findings worst first, each verified or inferred, then each check left out and why.
 Name in it every rule no case tries, never a sample of them, and say that being untested is no reason to cut one.
