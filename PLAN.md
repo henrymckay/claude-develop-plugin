@@ -194,6 +194,8 @@ claude plugin install develop-plugin@henrymckay
   Refused: the same line for runners and markers, since the text already bars a runner of one's own.
 - **D263** *(delegated, 2027-01-01)* Two smaller gaps: whoever sets a limit for a round of mending counts its simplify pass and its fresh reader in it, and where it cannot cover them asks before the round and not after (issue 5); and in injected text a place or condition stands before the list it governs, and after an edit there the kept cases that rest on a changed line are run and set beside every earlier result, not only the last (issue 12).
 
+- **D264** *(proposed)* "Always the user's: installs" in `write-plugin`, Stay inside what is allowed, now reads "installs in their set-up", so that Claude may run the trial install of D259 in an empty one; over leaving the exception in a reference, where it contradicted the rule.
+
 **How it is itself built**
 
 - **D252** *(the owner, 2027-01-01)* It leans on official tools, each named at the step it serves with what to do where it is missing, and repeats nothing a tool already does well: `/simplify` after every edit beyond a few lines; `plugin-dev` for hooks, agents and connectors, and its `plugin-validator` and `skill-reviewer` agents; `skill-creator` to draft a skill and tune its description; `claude plugin validate` and `claude plugin eval`; `/doctor` and `/skill-doctor` in a review.
