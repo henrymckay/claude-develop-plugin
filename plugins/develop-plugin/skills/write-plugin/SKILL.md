@@ -1,13 +1,13 @@
 ---
 name: write-plugin
 description: >-
-  Load before you make, change, fix, test or shorten a Claude skill, plugin or
-  any part of one (SKILL.md, agent, hook, command, manifest), however small,
-  ahead of skill-creator and plugin-dev; and before you settle what Claude
-  keeps getting wrong or being told, or write it a rule of your own. For "why
-  didn't it load?", "skill or hook?", "this skill is a mess", "fix what it
-  says". Not for a review, several faults or a bad update (review-plugin), nor
-  to record one met in other work (report-fault).
+  Load before you make, change, fix, test, shorten, merge, release or share a
+  Claude skill, plugin or any part of one (agent, hook), however small, ahead
+  of skill-creator and plugin-dev; and before you settle what Claude keeps
+  getting wrong or being told, or write it a rule of your own. For "why didn't
+  it load?", "skill or hook?", "this skill is a mess", "fix what it says". Not
+  for a review, several faults or a bad update (review-plugin), nor to record
+  one met in other work (report-fault).
 ---
 
 # Write a plugin
@@ -31,7 +31,7 @@ Most go wrong by a patch for the case, not its cause, a rule said twice, or an e
 
 ## Stay inside what is allowed
 
-- **Pushing, merging and releasing, the tag included, wait for the user**, unless they or the repo's plan said otherwise; read `references/merge.md` before a merge or a rename, and when a reader or a security review refuses.
+- **Pushing, merging and releasing, the tag included, wait for the user**, unless they or the repo's plan said otherwise; read `references/merge.md` before you merge, rename, release or get a plugin to its users, or when a reader or security review refuses.
 - **With nobody present, open a pull request and never merge it** until the user has signed in the repo's `PLAN.md` that an unattended run may, whatever else it says of merging.
 - Always the user's: installs, account settings, a new hosted repository, and anything permanent or public beyond the plugin's repository.
 - **Put no secret and nobody's data in a plugin, commit, record or post**, only the shape of the case.
@@ -66,7 +66,7 @@ Park each with a recommended answer and carry on; make smaller calls yourself, r
 ## Pick the form
 
 Read `references/pick-the-form.md` before adding a plugin, any part of one, a setting or a rule no section owns: a new one is often wrong, and the answer may be nothing.
-Read `references/build-the-parts.md` before making a part, or changing a hook, an agent or any frontmatter.
+Read `references/build-the-parts.md` before making a part, or changing a hook, agent or any frontmatter.
 
 ## Give each job one home
 
@@ -136,7 +136,7 @@ Never skip the map (step 1) or the simplify pass (step 4), as one tidy-up silent
 5. Compare old with new, rule by rule, from `git show <commit before the work>:<path>` or a copy made first, never from memory.
    Mark each rule kept, moved, merged, reworded or dropped, and put back what went missing; a dropped pointer drops the rules behind it, unless they reach the reader another way.
 6. Bring the rest into line in the same commit: both maps, the description, injected text, the README and every pointer, grepping the skill and its neighbours for the section's name and what changed.
-   Raise the plugin's `version` wherever it is stated, or installed copies never update.
+   Raise the `version` wherever it is stated, or installed copies never update.
 7. Check it with `claude plugin validate --strict` (a plugin only) and `python3 "${CLAUDE_SKILL_DIR}/scripts/check_skill.py" <plugin or skill folder>` (`--another-owners` on another owner's, which may have no map).
    Then read that each section does only its row's job and each pointer is true.
 
@@ -154,11 +154,11 @@ Never skip the map (step 1) or the simplify pass (step 4), as one tidy-up silent
 - Never open a hidden test or an answer key while you may still edit the skill; meeting one, stop reading and say so.
 - End any change longer than a few lines with a new `develop-plugin:fresh-reader`, never skipped on a rewrite and briefed by `references/run-agents.md`.
   A first map needs none; a few lines need one only where they change a safety or money rule or answer a blocking finding.
-  On top of these readers, a reworked plugin gets the outside review (`review-plugin`'s `references/outside-review.md`).
+  A reworked plugin gets the outside review too (`review-plugin`'s `references/outside-review.md`).
 
 ## Show and report
 
 Before the owner approves a new or reworked plugin, give the full view (`references/show-the-view.md`); for a small fix, only its text before and after, and its map rows.
 
-Put first what is the user's to do or decide: each parked question, proposed call and step a merge leaves (`references/merge.md`).
+Put first what is the user's to do or decide: each parked question, proposed call and step left to them (`references/merge.md`).
 Then how each request ended; what was proved, by which runs and at what cost, and what was not; each step skipped or changed, rule dropped and requested line left out, and why, so they can ask for it back; and which doubted rules stay untested.

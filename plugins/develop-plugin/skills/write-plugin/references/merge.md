@@ -1,7 +1,7 @@
-# Merge
+# Merge and share
 
-When a change to a plugin is merged, sent back or parked, and what the merge leaves to do.
-Whose word it waits for is in `SKILL.md`, Stay inside what is allowed.
+When a change to a plugin is merged, sent back or parked, what the merge leaves to do, and how a plugin gets to its users.
+Whose word each step waits for is in `SKILL.md`, Stay inside what is allowed.
 
 ## Before the merge
 
@@ -22,3 +22,20 @@ Whose word it waits for is in `SKILL.md`, Stay inside what is allowed.
 
 - **Name each step it leaves the user**: a restart for a changed hook, agent or injected text; a new link for a renamed instruction file; the release tag; and an install for an added plugin or a moved skill, since a marketplace entry installs nothing and the skill otherwise vanishes.
 - **Compare `marketplace.json` with `claude plugin list`**, and name any not installed.
+- **Where a project plugin is active, go back to its own finish**, its clear-up included, or the branch and the open milestone are left behind.
+
+## Get it to its users
+
+For a new plugin or a finished one, in this order:
+
+1. **Settle which apps it is for, and its licence**, where either is open: `pick-the-form.md`, Settle where it will be used, and `build-the-parts.md`, Start a plugin.
+   Mend first any part those apps would refuse or skip.
+2. **Choose the route for each person who will use it**, and tell them how a later version reaches them (claude.com/docs/plugins/overview and code.claude.com/docs/en/plugins/publish, 2027-01-01):
+   - **a marketplace**, where they can reach its repository, naming the switch that keeps it in step, which is off until they turn it on;
+   - **a `.zip` of the plugin's folder**, where they cannot, saying that they upload each later version again;
+   - **Anthropic's directory**, only where the owner asks.
+
+   Never make a repository public to get a route.
+3. **Prove it by an install from that marketplace or `.zip`**, in an empty set-up (a new `CLAUDE_CONFIG_DIR`), and show the output: your working copy loads even where what they get lacks a part.
+4. **List in order the steps only the owner can take.**
+   Nobody else can reach their account, so ask them to add the plugin there, try one request and say what happened; until then, call it unproven there.

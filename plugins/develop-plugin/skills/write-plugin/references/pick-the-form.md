@@ -10,6 +10,12 @@ A need with no source waits for one: a rule invented to be thorough takes the at
 **For a whole subject, as in "make me a plugin for X", ask the user once, with recommended answers, for what only they know**: their picks, numbers and exceptions.
 Without these the skill ends up empty, since Claude does the general part well.
 
+## Settle where it will be used
+
+- **Before its parts, settle which of Claude's apps it will be used in, and by whom**: from the request, else with the questions above, else as Claude Code alone, saying so.
+- **For any other app, read what it loads, skips or refuses** (claude.com/docs/plugins/platform-support) at the time, since that changes.
+- **Where an app skips a hook or an agent, have the skill do that job there**, and tell the owner what is lost.
+
 ## Look for what exists
 
 - **Use or extend what already covers it, and never repeat it**: an official tool above all (one built into Claude Code, or a plugin Anthropic publishes), an installed plugin or a section of a skill.

@@ -6,7 +6,7 @@ Nothing is injected at a start, after a compaction or into a subagent; a line th
 
 | Part | What it gets Claude to do | Loads or fires | Not here, but in | Words, at most |
 |---|---|---|---|---|
-| `skills/write-plugin` | Makes, changes or mends a plugin or any part of one, in the right form and without losing a rule | Before the first edit, or before settling what Claude keeps getting wrong | Its own map | — |
+| `skills/write-plugin` | Makes, changes or mends a plugin or any part of one, in the right form and without losing a rule, and gets it to its users | Before the first edit, a merge, a release or sharing, or before settling what Claude keeps getting wrong | Its own map | — |
 | `skills/review-plugin` | Finds what is wrong with a whole plugin, works through many faults and undoes a bad update | Before the first check, when asked whether one is right, or to settle several faults or an update that broke something | Its own map | — |
 | `skills/report-fault` | Records a fault in a skill once, where it will be mended, and goes back to the work | During other work, when a skill fails or the user corrects what one should cover | Its own map | — |
 | `agents/fresh-reader.md` | Reads finished work on a plugin cold, for lost rules and faults, and changes nothing | Started before work on a plugin is called done | When a reader is due: `write-plugin`, Prove it. What it is given: `write-plugin`'s `references/run-agents.md` | — |
