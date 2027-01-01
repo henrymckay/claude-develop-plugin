@@ -17,7 +17,7 @@ Open the files and ask these, skipping any the job lacks or your brief gives to 
 
 1. Is the report right, or does it undo a rule whose reason still holds (`${CLAUDE_PLUGIN_ROOT}/skills/write-plugin/references/settle-a-report.md`, Judge it)?
    Is its cause in one sentence, and does the change answer that, in the section that owns the rule?
-2. Did the test fail before and pass after for that reason, or could a bad skill pass it, or did any file of it, its graders apart, give away what the skill is there to say?
+2. Did the test fail before and pass after for that reason, or could a bad skill pass it, or did any part of it but its graders and `description` give away what the skill is there to say?
 3. Is every old rule accounted for?
    Compare both versions whole, references included, and name each rule not kept as it was and each lost exception, condition, number or reason.
 4. Is the split right at every level the work touches (Give each job one home, and the signs in `${CLAUDE_PLUGIN_ROOT}/skills/write-plugin/references/draw-the-map.md`)?

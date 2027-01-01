@@ -121,7 +121,7 @@ A skill is for knowledge Claude lacks, and routines it would not necessarily fol
   A description, and what a hook injects, is all Claude sees when it decides.
 - After any change to either, prove that it fires, by its trigger cases and its near neighbours', whose prompts it may now take.
 
-Read `references/make-it-load.md` before writing or changing either, or where a skill did not load, and `references/inject-text.md` before a hook injects text.
+Before writing or changing either, or where a skill did not load, read `references/make-it-load.md`; for injected text, `references/inject-text.md` too.
 
 ## Change it and lose nothing
 
