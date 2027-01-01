@@ -4,10 +4,10 @@ How a description is written, and what to do where two clash or one stays silent
 
 ## Write the description
 
-- **Open with the moment it is for, whole within the first 300 characters**; what the skill is comes after, if at all.
-  A session with many skills cut 27 of 73 descriptions near there, those of the skills least used (2027-01-01).
-- **Then the casual phrasings a user would type**, in plain prose, under 500 characters in all and never past 1,000.
-- **A moment is an act**, such as the first line of a kind of code, the first command that writes or the report that calls work finished, never a state the work creates late.
+- **Fit the whole moment into the first 300 characters**, all that a crowded session may show (Find why one stays silent).
+  The order is in `house-forms.md`, Phrase a description.
+- **Keep it in plain prose**, under 500 characters in all and never past 1,000.
+- **Take as the moment**, say, the first line of a kind of code, the first command that writes or the report that calls work finished, never a state the work creates late.
   In two unattended builds, skills triggered by an act loaded.
   Those triggered by topic ("for writing tests") never did, nor one that waited for "a project that has a plan" when the plan came after the code.
 - **Write it before the body**, as its goal, and again after, to match what the body came to hold.
@@ -26,6 +26,6 @@ How a description is written, and what to do where two clash or one stays silent
 ## Find why one stays silent
 
 - **Look for crowding before rewording.**
-  Claude Code cuts each description at 1,536 characters, and once all of them pass 1% of the context window it drops those of the least-used skills, leaving their names (docs, skills page, 2027-01-01).
+  Claude Code cuts each description at 1,536 characters, and once all of them pass 1% of the context window it drops those of the least-used skills, leaving their names (docs, skills page, 2027-01-01); one session that day showed 27 of 73 cut to about 300 characters instead.
 - **See what each costs** with `claude --plugin-dir <plugin folder> plugin details <plugin>`; without the flag it reads the installed copy, not your edit.
 - **Where a trigger case misses, use `skill-creator`'s tuner**, or, where that is missing, reword the moment and run the case again.

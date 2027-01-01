@@ -25,15 +25,15 @@ A repository with one plugin takes its name, with a prefix such as `claude-` in 
 
 Claude reads every word, so nothing is there for show.
 
-- **Bold** labels a rule, never for force; backticks mark names, paths and commands; a table is for columns worth comparing; no emoji, badge or line about the file itself.
+- **Backticks** mark names, paths and commands; a table is for columns worth comparing; no emoji, badge or line about the file itself.
 - **Headings** in sentence case and few words: imperative for an action (`Pick a layout`), a noun for a catalogue (`Patterns`), which a one-line point joins rather than getting a heading.
 - **Sentences** are instructions in British spelling, each on its own line, so that a reworded one is a one-line diff.
 
 ## Phrase a description
 
-In this order:
+Only the moment first is a rule; the rest is the usual order:
 
-1. **When to load it**: "Load before <the moment>", any further contexts, then the casual phrasings.
+1. **When to load it**: "Load before <the moment>", any further contexts, then the casual phrasings a user would type.
 2. **A boundary**, only where a near neighbour would claim the same prompt: "Not for <…>, which is <skill>'s", or the job alone where that skill is another plugin's and not official.
 3. **For an opt-in style**: "Opt-in: reach for <X> where it genuinely fits, not by default."
 4. **The version it targets**, only where one matters.

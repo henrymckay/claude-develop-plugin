@@ -2,17 +2,17 @@
 
 One pass through several faults at once, in one plugin or all of the user's own, when they ask for it.
 Where the repository's plan or a scheduled task's prompt says otherwise, it wins, but never over `write-plugin`, Stay inside what is allowed.
+Brief, price and stop its agents by `write-plugin`'s `references/run-agents.md`.
 
 ## Work through the reports
 
 1. **Gather them**: `gh issue list -R <owner>/<repo> --label skill-feedback --limit 500`, in the repository the user's `CLAUDE.md` names and each plugin's `repository`.
-   Where GraphQL is blocked, as in the cloud: `gh api 'repos/<owner>/<repo>/issues?labels=skill-feedback&state=open'`.
+   Where `gh issue` is refused, list them as `report-fault`, Record it once, says.
    Read the open records under `~/.claude/plugin-faults/` too, and an old `~/.claude/skill-feedback.md` while there is one; mark each settled once it is.
 2. **Look through real use** (`SKILL.md`), and record what you find, unasked, one fault per cause, as `report-fault`, Find where it goes and Record it once, say.
 3. **Settle first what cost the user most**: a wrong result, lost work or a rescue, then wasted money, then untidiness.
 4. **Make every other check in `SKILL.md`**, whatever the brief names: a sweep told to "settle these issues" stopped there and left a README describing a removed folder.
    Have a `develop-plugin:fresh-reader` read each plugin whole, told which checks are already made.
-   Where a project plugin orders its own review, the two are one (`write-plugin`, Share the work with a project plugin).
 5. **Test in rounds**: once a skill's edits are all in, its own cases; once a plugin's are, every visible case, then only the failures and their skills' cases.
    Fix in up to three rounds by default (2026-12), since each is a paid run, then run every case once more, then the hidden ones.
    Let the scores decide the work: a skill that does its job gets a map and its duplicates merged, no more, and a minor failure that outlasts a fix is reported, not chased.

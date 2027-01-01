@@ -1,7 +1,6 @@
 # Build the parts
 
 How a plugin is started and each of its parts made, once `pick-the-form.md` has earned it.
-Each part does only its own job, whatever its kind.
 
 ## Start a plugin
 
@@ -23,15 +22,17 @@ Each part does only its own job, whatever its kind.
 ## Depend on an official tool
 
 A plugin may depend on an official plugin and on no other, since nobody here has vetted a third party's.
+Official means that its marketplace entry names Anthropic as `author`, since Anthropic's own marketplace lists other people's too (2027-01-01).
 
 - **Where it can do its job without the tool**, name the tool at the step it helps with, and what to do instead.
-- **Where it cannot**, declare the tool in the manifest's `dependencies` with its marketplace.
+- **Where it cannot**, declare the tool in the manifest's `dependencies` with its marketplace, and a version range where the tool tags releases.
   The marketplace your plugin is installed from must list the tool's in `allowCrossMarketplaceDependenciesOn`, or your plugin does not load (code.claude.com/docs/en/plugins/dependencies, 2027-01-01).
+  A tool already on passes without that, so try the install in an empty set-up (a new `CLAUDE_CONFIG_DIR`).
 - **Either way it is recorded**: `SKILL.md`, Share the work with a project plugin.
 
 ## Build with the official tools
 
-- **A hook, an agent, a connector or a setting**: load the skill of `plugin-dev` for that part.
+- **A hook, an agent, a connector or a setting**: load the skill of `plugin-dev` for that part, and check a new or changed hook or agent by `review-plugin`, Run the wiring.
   Leave its `create-plugin`, which waits for the user at five points, and its `skill-development`, whose advice on what a skill says differs from this one's (0.1.2, 2027-01-01).
 - **A skill**: `skill-creator` drafts it.
 - **A mod**: load the built-in skill `plugin-authoring`.

@@ -34,9 +34,9 @@ Hold every level there is to `write-plugin`, Give each job one home, and to the 
 - **The skills of a plugin**: read the opening lines of their maps side by side, then write a handful of the user's typical prompts and say which descriptions claim each.
 - **The sections of a skill**: each does its row's job, all of it and no other section's.
 - **What is said twice, or both ways**: grep each load-bearing rule's key words, and read side by side each skill with its references and the skills that meet.
-- **Everything the installed plugins inject**: read it together, as Claude gets it, hooks' messages and text for subagents included; text that several carry is a finding, since each has one home.
+- **Everything the installed plugins inject**: read it together, as Claude gets it, hooks' messages and text for subagents included, and hold it to `write-plugin`'s `references/inject-text.md`; text that several carry is a finding, since each has one home.
 - **Pointers**: each target still says what its pointer claims, and a toolchain's commands stay in the skill that owns the toolchain.
-  None names a plugin but its own or an official one (`write-plugin`'s `references/build-the-parts.md`).
+  None names a plugin but its own or an official one.
 
 ## Read the skills
 
@@ -57,10 +57,10 @@ A hook, an agent or a link can read well and not work.
   It also prints the word counts and description lengths, and what it did not check.
 - **Each hook runs**: pipe a start-up script a `SessionStart` and a `SubagentStart` input (`{"session_id":"x","hook_event_name":"SubagentStart","agent_id":"a"}`) and read what it prints, the second as valid JSON.
   Check a prompt hook by the message that should trip it.
-- **Text injected into a subagent reaches it**, since a subagent loads `CLAUDE.md` but no session-start output.
+- **Text injected into a subagent reaches it**, since a subagent loads `CLAUDE.md` but no session-start output (docs, sub-agents page, 2027-01-01).
   In an empty folder, run `claude -p` with `--setting-sources project,local` and a `--plugin-dir` for each plugin, so that nothing installed masks the result, and have a general-purpose subagent list the headings it sees.
-  Each plugin's text appears once in the session and once in the subagent, with one plugin and with all.
-- **Each agent gets what its file names**: Claude Code silently ignores a field it does not know, so after a change read the tools, skills, model and effort in one agent's transcript.
+  Each plugin's text appears once wherever it injects, with one plugin and with all.
+- **Each agent gets what its file names**: Claude Code silently ignores a field it does not know (docs, sub-agents page, 2027-01-01), so after a change read the tools, skills, model and effort in one agent's transcript.
 - **No agent or skill of the user's own sets a model or an effort**: `grep -rnE '^(model|effort):' --include='*.md' <plugin folder>/agents <plugin folder>/skills` finds none in a frontmatter.
 - **Each plugin changed since its last release has a higher `version`**, the same in `plugin.json` and any marketplace entry that states it (`claude plugin tag --dry-run` shows whether).
 - **Every symlink resolves or dangles on purpose**, no sync-conflict copy (`name 2.ext`) sits in the tree, and `.gitignore` covers editor folders, caches and OS files.

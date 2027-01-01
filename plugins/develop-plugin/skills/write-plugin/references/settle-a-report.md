@@ -15,6 +15,8 @@ This comes first, since a test written to a wrong request fails, then passes, an
 
 - **Before any edit, write the cause in one sentence, free of the report's own names and data.**
   Not "it exported the Lisbon sales with commas", but "nothing says which separator a file takes where the reader's locale uses a decimal comma".
+- **Where the wrong line is a copy of what another file holds, the copy is the cause**: take the copies out and point to the source, or each can go wrong again.
+  `SKILL.md`, Give each job one home, says what may stand twice.
 - **Take the report's suggested fix as evidence, not as the answer.**
 - **Write the fix to the sentence, not to the report**: it changes what the cause touches, and no line of it names the reported case.
 

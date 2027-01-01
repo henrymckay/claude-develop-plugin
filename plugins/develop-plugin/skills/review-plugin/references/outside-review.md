@@ -4,7 +4,7 @@ How a reworked plugin is judged by a reader who took no part in it.
 
 End the rework with one read-only review by a fresh `develop-plugin:fresh-reader`, on the strongest model at its highest effort: twelve sweeps passed their own checks while one such review found unproven claims graded proven.
 Give it the diff, the plan, the last such review's proposals, the table of skills loaded and the questions below, and none of your reasoning.
-Ask for no tidy-ups, set no spending cap, and skip it only with a reason in the report.
+Ask for no tidy-ups, set no spending cap of your own (the user's holds), and skip it only with a reason in the report.
 
 Ask the same questions each time, so answers can be compared:
 

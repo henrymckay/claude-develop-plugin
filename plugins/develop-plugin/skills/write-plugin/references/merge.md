@@ -7,7 +7,7 @@ Whose word it waits for is in `SKILL.md`, Stay inside what is allowed.
 
 - **Merge once the cases pass, the reader agrees where one is due, and every dropped rule has a reason.**
 - **A fix nothing could test merges only where no case can run at all**, two readers agree, one holding old against new, and the pull request calls it unproven.
-- **Re-run first** every suite and `claude plugin validate --strict`, unless their last pass was on this very commit, and open each result file, branch, run or transcript the report cites.
+- **Re-run first** `claude plugin validate --strict`, always, and every suite, unless its last pass was on this very commit, and open each result file, branch, run or transcript the report cites.
 - **Take an agent's word only for what it read**, and say in the merge note what was re-run.
 - **Give a renamed plugin an entry in `renames` in `marketplace.json`**, or installed copies are lost with their saved options (docs, marketplace reference, 2027-01-01).
 

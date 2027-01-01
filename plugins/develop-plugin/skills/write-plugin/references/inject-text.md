@@ -15,4 +15,3 @@ Text a hook puts in front of Claude unasked, at a start, after a compaction, int
 - **Hold it to its word budget in the plugin's map**, and under 10,000 characters, past which Claude Code hands over a file path instead (docs, hooks page, 2027-01-01).
 - **Reread it whole after any edit**, and at its budget redraw it, never squeeze.
 - **Read it beside what the other installed plugins inject**: no two say the same thing, and none contradicts another.
-- **Never count or list the plugins in it**, since each is installed on its own.

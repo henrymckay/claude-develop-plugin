@@ -43,9 +43,11 @@ In a cloud session, whose files are lost, the reply alone carries what no issue 
 
 ## Record it once
 
+Where `gh issue` is refused, as in a cloud session, use `gh api repos/<owner>/<repo>/issues` (docs, cloud environments page, 2027-01-01): to list, with `--paginate` and `?labels=skill-feedback&state=open`, the path in quotes; to comment, with `/<n>/comments -f body=…`; to create, with `-f title=… -f body=… -f 'labels[]=skill-feedback'`.
+
 1. **Look for the same fault first**, among the open issues (`gh issue list -R <owner>/<repo> --label skill-feedback --limit 500`) and the local records, and add to it what is new rather than open a second.
 2. **Else write one**:
-   - an issue, by `gh issue create -R <owner>/<repo> --label skill-feedback` or, where that is refused, as in a cloud session, `gh api repos/<owner>/<repo>/issues -f title=… -f body=… -f 'labels[]=skill-feedback'` (docs, cloud environments page, 2027-01-01);
+   - an issue, by `gh issue create -R <owner>/<repo> --label skill-feedback`;
    - or a local record, one file a fault in `~/.claude/plugin-faults/<plugin>/`, or under the skill's name where it is in no plugin, dated, its first line `state: open`.
 3. **Name the skill and section, what happened, what should have happened and the kind of project.**
    Give the shape of the case, never the project's data, since either record may end up in public.
