@@ -68,7 +68,7 @@ FILES = {
     ".claude-plugin/plugin.json": '{"name": "post"}',
     "MAP.md": PLUGIN_MAP,
     "agents/proof-reader.md": "---\nname: proof-reader\n---\nRead it.\n",
-    "evals/vague-subject/prompt.md": "never read",
+    "evals/vague-subject/prompt.md": "---\ndescription: Tried 2027-01-01 on 1.0.0: fell short.\ntags: [behaviour]\n---\nWrite.\n",
     "skills/write-letters/SKILL.md": SKILL,
     "skills/write-letters/MAP.md": MAP,
     "skills/write-letters/references/tone.md": "# Set the tone\n\n`SKILL.md`, Write the subject, says when.\n",
@@ -349,6 +349,28 @@ class CheckSkill(unittest.TestCase):
     def test_when_to_use_counts_towards_the_cut(self):
         changed = [(SKILL_FILE, "letter.\n---", "letter.\nwhen_to_use: " + "x" * 1530 + "\n---")]
         self.assertIn("over the 1,536", check(changed)[1])
+
+    def test_a_case_says_how_todays_version_did_on_the_rough_try(self):
+        said = "Tried 2027-01-01 on plain Claude: "
+        guard = f"---\ndescription: >-\n  A letter.\n  {said}passed, kept as a guard.\ntags: [{{0}}]\n---\nWrite it.\n"
+        for prompt, looks in (
+            ("---\ntags: [trigger]\n---\nWrite it.\n", ""),
+            (f"---\ndescription: A letter. {said}fell short.\ntags: [behaviour]\n---\nWrite it.\n", ""),
+            (guard.format("behaviour, guard"), ""),
+            (guard.format("behaviour"), "vague-subject: passed its rough try and is not tagged `guard`"),
+            (f"---\ntags: [behaviour]\n---\n{said}fell short.\n", "vague-subject: no line on its rough try"),
+            ("Write it.\n", "vague-subject: no line on its rough try"),
+        ):
+            with self.subTest(prompt):
+                files = FILES | {"evals/vague-subject/prompt.md": prompt}
+                code, printed = check(files=files)
+                self.assertEqual((code, printed.count("rough try")), (0, int(bool(looks))), printed)
+                self.assertIn(looks, printed)
+                self.assertNotIn("rough try", check(files=files, another_owners=True)[1])
+        in_yaml = FILES | {
+            "evals/vague-subject/case.yaml": f"name: a\ndescription: {said}fell short\ntags: [behaviour]\n"
+        }
+        self.assertNotIn("rough try", check(files=in_yaml)[1])
 
     def test_an_unknown_bracketed_section_is_only_to_look_at(self):
         code, printed = check([(SKILL_FILE, "(Pick the readers, step 2)", "(Choose a reader)")])
