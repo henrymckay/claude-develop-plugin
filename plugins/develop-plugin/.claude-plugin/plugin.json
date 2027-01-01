@@ -1,7 +1,7 @@
 {
   "name": "develop-plugin",
-  "description": "Write Claude Code skills and plugins from a need, and keep improving them from reports and real use without their growing disorganised, rambling, contradictory or out of date. A hook has Claude record each skill gap it meets.",
-  "version": "0.6.2",
+  "description": "Make, change, check and mend Claude Code plugins and skills, so that after any number of edits each rule still stands once, where a map says, and none is lost. When a skill fails Claude in other work, the fault is recorded where it will be mended.",
+  "version": "0.7.0",
   "author": {
     "name": "claude contributors"
   },
@@ -9,8 +9,8 @@
   "userConfig": {
     "feedback": {
       "type": "string",
-      "title": "Skill feedback destination",
-      "description": "Where Claude records a skill gap it hits: issues (a GitHub issue on the owning plugin's repository), file (~/.claude/skill-feedback.md, for a machine whose work must not reach a public tracker) or off.",
+      "title": "Where faults in skills are recorded",
+      "description": "Where Claude records a fault it meets in a skill: issues (a GitHub issue on the plugin's own repository, where you can push to it), file (one file a fault in ~/.claude/plugin-faults/, for a machine whose work must not reach a public tracker) or off (nowhere; the check after each reply still runs, and Claude then records nothing).",
       "default": "issues"
     }
   },

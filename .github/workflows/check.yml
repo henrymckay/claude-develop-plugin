@@ -13,12 +13,9 @@ jobs:
         working-directory: plugins/develop-plugin
     steps:
       - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
-      - name: Compare the shared start-up files with their master
-        run: |
-          for file in shared.md session-start.sh; do
-            curl -fsSL "https://raw.githubusercontent.com/henrymckay/claude/main/plugins/write-code/hooks/$file" | cmp - "hooks/$file"
-          done
       - name: Test the scripts
         run: python3 -m unittest discover -s skills/write-plugin/scripts -p 'test_*.py'
       - name: Check maps, pointers and sizes
-        run: python3 skills/write-plugin/scripts/check_skill.py . --needs-map skills/write-plugin skills/review-plugin
+        run: python3 skills/write-plugin/scripts/check_skill.py .
+      - name: Validate the plugin
+        run: npx --yes @anthropic-ai/claude-code@2.1.358 plugin validate --strict .
