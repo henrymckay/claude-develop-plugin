@@ -12,7 +12,7 @@ How a plugin is started and each of its parts made, once `pick-the-form.md` has 
   - the part it is for, mostly one skill with its map, and that skill's first cases in `evals/`; with more than one part, a `MAP.md` at its root;
   - an entry of the same name in the repository's `.claude-plugin/marketplace.json`, or nobody can install it;
   - a `README.md` for the repository, saying what each plugin is for and how to install it, and a licence before others use it.
-    One the repository has stands; else propose one to the owner in a line, MIT by default, with what it allows and what having none means.
+    A licence the repository already has stands; else propose one to the owner in a line, MIT by default, with what it allows and what having none means.
     Either way name it in the manifest's `license`, since a `.zip` of the plugin's folder leaves out a file at the repository's root.
 - **Add any other folder when what goes in it is earned**: `agents/`, `hooks/`, an `.mcp.json`, a skill's `references/`, `scripts/` and `assets/`.
   Never `commands/`, the older form of a skill (Claude Code docs, 2027-01-01).

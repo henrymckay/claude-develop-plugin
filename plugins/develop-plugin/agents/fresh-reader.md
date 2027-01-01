@@ -28,7 +28,7 @@ Open the files and ask these, skipping any the job lacks or your brief gives to 
    What would that Claude misread, meet twice, find contradicted here or in a neighbour, or be unable to act on?
 6. Does a line box Claude in (a fixed step, a count, a named model or tool with no failure behind it), hold a fact that is no longer true, or add what `write-plugin` keeps out (Choose what it holds)?
 
-**For a new set of tests**, hold each case to `${CLAUDE_PLUGIN_ROOT}/skills/write-plugin/references/run-tests.md`, Write a case: does its line on the rough try stand there, and did that earn it its place?
+**For a new set of tests**, hold each case to `${CLAUDE_PLUGIN_ROOT}/skills/write-plugin/references/run-tests.md`, Write a case: does its `description` carry the `Tried …` line, and did that try earn the case its place (Try it rough first, there)?
 
 **For a whole plugin**, answer 4 to 6 for each skill, then make the checks in `${CLAUDE_PLUGIN_ROOT}/skills/review-plugin/SKILL.md`, but for those your brief says are made.
 

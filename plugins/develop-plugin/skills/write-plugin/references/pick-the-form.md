@@ -12,8 +12,8 @@ Without these the skill ends up empty, since Claude does the general part well.
 
 ## Settle where it will be used
 
-- **Before its parts, settle which of Claude's apps it will be used in, and by whom**: from the request, else with the questions above, else as Claude Code alone, saying so.
-- **For any other app, read what it loads, skips or refuses** (claude.com/docs/plugins/platform-support) at the time, since that changes.
+- **Before choosing any part, settle which of Claude's apps the result will be used in, and by whom**: from the request, else with the questions above, else as Claude Code alone, saying so.
+- **For any other app, read afresh what it loads, skips or refuses** (claude.com/docs/plugins/platform-support), since that changes.
 - **Where an app skips a hook or an agent, have the skill do that job there**, and tell the owner what is lost.
 
 ## Look for what exists

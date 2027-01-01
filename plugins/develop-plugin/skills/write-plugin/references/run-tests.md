@@ -10,8 +10,9 @@ Use the tool rather than a runner of your own, except for a skill in no plugin, 
   Three large projects took over a third of a budget before plain Claude scored 90 to 100% on all three.
 - **Run it once with the plugin and once without, then twice more where either fell short.**
   Before you say Claude does well without a rule, give the case, or a new skill's typical tasks, to three fresh subagents on the user's everyday model: one run usually misses a one-in-three failure.
-- **Drop an idea that passes, whatever it cost, and name it in the report**, unless it is a cheap guard, tagged `guard`, which shows that an edit does no harm, such as a cut that must lose no exception.
+- **Drop an idea that passes, whatever it cost**, unless it is a cheap guard, tagged `guard`, which shows that an edit does no harm, such as a cut that must lose no exception.
   A kept case is exempt: today's version passes it by design.
+  Name each idea dropped in the report.
 - **Do one real job with a changed plugin's first draft**, before its text is polished; the cost problem one such job showed came hours late.
 - **Prefer what has told versions apart cheaply**: small cases from real failures, and a blind reader hunting for faults in finished work.
   Whole rebuilds did so worst for the money.
@@ -23,11 +24,12 @@ Use the tool rather than a runner of your own, except for a skill in no plugin, 
 - **Hold it to its rough try by a line of fixed form in its `description`**: `Tried <date> on <version>: fell short` or `Tried <date> on <version>: passed, kept as a guard`, the date as `2027-01-01` and the version `plain Claude` where the plugin has none yet.
   `check_skill.py` names a behaviour case (any not tagged `trigger`) without the line, and one that passed and is not tagged `guard`.
 - **Have a fix's second case written from the cause's sentence**, by an agent that has not seen the fix: same cause, nothing else in common.
-- **Let nothing in any file of a case give away what the skill is there to say**, not only its prompt, its graders apart: where one states a rule, following it shows the rule neither to work nor to be needless.
+- **Let no file of a case, its graders apart, give away what the skill is there to say**: where one states a rule, following it shows the rule neither to work nor to be needless.
 - **Give it the conditions of the failure**: every plugin installed, or a scaffold with the work half done, since a one-line prompt passes where a long build missed the skill.
 - **Ask whether a bad skill could pass it, whether a good one could fail it, and whether the user would care about what it measures**; rewrite one that fails any of the three.
-- **Give every skill a case that should load it and one that checks what it then does**, and let no two cases catch the same failure, a fix's second case apart.
+- **Give every skill a case that should load it and one that checks what it then does.**
   Only beside the neighbour it is likeliest to be confused with, add one that should not load it (a `tool_used` grader on `Skill` with `min: 0` and `max: 0`): every case is a paid session.
+  For the same reason no two cases catch the same failure, a fix's second case apart.
 
 ## Grade the result
 

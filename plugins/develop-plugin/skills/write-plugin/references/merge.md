@@ -28,7 +28,7 @@ Whose word each step waits for is in `SKILL.md`, Stay inside what is allowed.
 
 For a new plugin or a finished one, in this order:
 
-1. **Settle which apps it is for, and its licence**, where either is open: `pick-the-form.md`, Settle where it will be used, and `build-the-parts.md`, Start a plugin.
+1. **Settle, where still open, which apps it is for** (`pick-the-form.md`, Settle where it will be used) **and its licence** (`build-the-parts.md`, Start a plugin).
    Mend first any part those apps would refuse or skip.
 2. **Choose the route for each person who will use it**, and tell them how a later version reaches them (claude.com/docs/plugins/overview and code.claude.com/docs/en/plugins/publish, 2027-01-01):
    - **a marketplace**, where they can reach its repository, naming the switch that keeps it in step, which is off until they turn it on;
@@ -37,5 +37,5 @@ For a new plugin or a finished one, in this order:
 
    Never make a repository public to get a route.
 3. **Prove it by an install from that marketplace or `.zip`**, in an empty set-up (a new `CLAUDE_CONFIG_DIR`), and show the output: your working copy loads even where what they get lacks a part.
-4. **List in order the steps left to the owner**, and to each user in their own account, which nobody else can reach: add the plugin there, try one request and say what happened.
-   Until they do, call it unproven there.
+4. **List in order the steps left to the owner**, those of After the merge included, **then each user's**, in an account nobody else can reach: add the plugin there, try one request and say what happened.
+   Until a user has, call the plugin unproven in that account.

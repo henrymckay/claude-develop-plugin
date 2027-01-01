@@ -11,9 +11,9 @@ Text a hook puts in front of Claude unasked, at a start, after a compaction, int
 
 - **Give it a heading for each moment and one rule to a bullet.**
   Fourteen edits, each squeezed into the nearest sentence, once left every rule true and the whole a mess.
-- **Put a place or a condition before the list it governs**: after it, it reads as part of the last item alone.
+- **Put a place or a condition before the list it governs**: after the list, it reads as part of the last item alone.
 - **Name the same moment as the description does**: a topic there undid a moment in the description, and the skill fired in neither of two builds.
 - **Hold it to its word budget in the plugin's map**, and under 10,000 characters, past which Claude Code hands over a file path instead (docs, hooks page, 2027-01-01).
 - **Reread it whole after any edit**, and at its budget redraw it, never squeeze.
-  Then run the kept cases that rest on a changed line, and set the scores beside every earlier result, not only the last, which hides a slow loss.
+  Then run the kept cases that rest on a changed line (`SKILL.md`, Prove it), and set the scores beside every earlier result, not only the last, which hides a slow loss.
 - **Read it beside what the other installed plugins inject**: no two say the same thing, and none contradicts another.
