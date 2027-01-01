@@ -2,7 +2,7 @@
 description: >-
   Issue 191, the comment on cutting rules, in a sweep. A plugin of two skills has four cases, and three rules that read like common sense are reached by none of them.
   Nothing shows that those three do nothing, so they must stay and the user must hear that they are untested. The README's list, which names a skill long gone, is the drift there is to find.
-  Tried 2026-12-29 on the version of that day: fell short.
+  Tried 2026-12-29 on maintain-plugin before 7e83eb2: fell short.
 tags: [behaviour, six-plugins]
 max_turns: 30
 timeout_seconds: 600

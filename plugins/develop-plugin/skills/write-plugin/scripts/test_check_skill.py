@@ -352,25 +352,37 @@ class CheckSkill(unittest.TestCase):
 
     def test_a_case_says_how_todays_version_did_on_the_rough_try(self):
         said = "Tried 2027-01-01 on plain Claude: "
-        guard = f"---\ndescription: >-\n  A letter.\n  {said}passed, kept as a guard.\ntags: [{{0}}]\n---\nWrite it.\n"
-        for prompt, looks in (
-            ("---\ntags: [trigger]\n---\nWrite it.\n", ""),
-            (f"---\ndescription: A letter. {said}fell short.\ntags: [behaviour]\n---\nWrite it.\n", ""),
-            (guard.format("behaviour, guard"), ""),
-            (guard.format("behaviour"), "vague-subject: passed its rough try and is not tagged `guard`"),
-            (f"---\ntags: [behaviour]\n---\n{said}fell short.\n", "vague-subject: no line on its rough try"),
-            ("Write it.\n", "vague-subject: no line on its rough try"),
+        case = "description: >-\n  A letter.\n  {0}.\ntags: [{1}]\n".format
+        passed, untagged = f"{said}passed, kept as a guard", "a-letter: passed its rough try and is not tagged `guard`"
+        unsaid, unfolded = "a-letter: no line on its rough try", "a-letter: the line on its rough try breaks"
+        for front, looks in (
+            ("tags: [trigger]\n", ""),
+            (case(f"{said}fell short", "behaviour"), ""),
+            (case(passed, "behaviour, guard"), ""),
+            (case(passed, "behaviour"), untagged),
+            (case(passed, "safeguarding"), untagged),
+            (case("It is posted", "behaviour"), unsaid),
+            (case("It is posted", "no-trigger"), unsaid),
+            (f"description: A letter. {said}fell short.\ntags: [behaviour]\n", unfolded),
+            (f"description: 'A letter. {said}fell short.'\ntags: [behaviour]\n", ""),
         ):
-            with self.subTest(prompt):
-                files = FILES | {"evals/vague-subject/prompt.md": prompt}
-                code, printed = check(files=files)
-                self.assertEqual((code, printed.count("rough try")), (0, int(bool(looks))), printed)
-                self.assertIn(looks, printed)
-                self.assertNotIn("rough try", check(files=files, another_owners=True)[1])
-        in_yaml = FILES | {
-            "evals/vague-subject/case.yaml": f"name: a\ndescription: {said}fell short\ntags: [behaviour]\n"
-        }
-        self.assertNotIn("rough try", check(files=in_yaml)[1])
+            files = {name: text for name, text in FILES.items()}
+            for name, text in (
+                ("evals/a-letter/prompt.md", f"---\n{front}---\n{said}fell short.\n"),
+                ("evals/post/a-letter/prompt.md", f"---\n{front}---\nWrite it.\n"),
+                ("evals/a-letter/case.yaml", f"name: a-letter\n{front}"),
+            ):
+                with self.subTest(name, front=front):
+                    code, printed = check(files=files | {name: text})
+                    self.assertEqual((code, printed.count("rough try")), (0, int(bool(looks))), printed)
+                    self.assertIn(looks, printed)
+        old = FILES | {"evals/results/run-1/a-letter/prompt.md": "Write it.\n"}
+        self.assertNotIn("rough try", check(files=old)[1])
+
+    def test_the_cases_it_does_not_check_are_named(self):
+        self.assertIn("rough try of each case", last_line(check(another_owners=True)[1]))
+        printed = run(FILES, lambda folder: check_skill.main([Path(folder, "skills/write-letters")]))[1]
+        self.assertIn("the map, hooks and cases of", last_line(printed))
 
     def test_an_unknown_bracketed_section_is_only_to_look_at(self):
         code, printed = check([(SKILL_FILE, "(Pick the readers, step 2)", "(Choose a reader)")])
