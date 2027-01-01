@@ -52,7 +52,7 @@ A hook, an agent or a link can read well and not work.
   A prompt hook is checked by the message that should trip it.
 - **The rules reach a subagent**, which loads `CLAUDE.md` but no session-start output: in an empty folder, run `claude -p` with `--setting-sources project,local` and a `--plugin-dir` for each plugin, so that nothing installed masks the result, and have a general-purpose subagent list the headings it sees.
   Each list and any shared text appear once in the session and once in the subagent, with one plugin and with all.
-- **Shared text is one file**: where several plugins carry a copy, `cmp` the copies, and check any map of plugins to skills against the folders.
+- **Shared text is one file**: where several plugins carry a copy, `cmp` the copies, and see that the text neither counts nor lists the plugins, since each is installed on its own.
 - **Each agent gets what its file names**: Claude Code silently ignores a field it does not know, so after a change read the tools, skills, model and effort in one agent's transcript.
 - **No agent or skill of the user's own sets a model or an effort**: `grep -rnE '^(model|effort):' --include='*.md' <plugin folder>/agents <plugin folder>/skills` finds none in a frontmatter.
 - **Each plugin changed since its last release has a higher `version`**, the same in `plugin.json` and any marketplace entry that states it (`claude plugin tag --dry-run` shows whether).
