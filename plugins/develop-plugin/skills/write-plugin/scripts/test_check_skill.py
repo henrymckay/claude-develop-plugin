@@ -268,7 +268,7 @@ class CheckSkill(unittest.TestCase):
                 "look  hooks/hooks.json: `SubagentStart`: up to 11,049 characters",
                 0,
                 [
-                    ("hooks/start.sh", "/helper.md", "/helper.md\" || cat \"hooks/context.md"),
+                    ("hooks/start.sh", "/helper.md", '/helper.md" || cat "hooks/context.md'),
                     ("hooks/context.md", "Write", half + "Write"),
                     ("hooks/helper.md", "Write", half + "Write"),
                 ],

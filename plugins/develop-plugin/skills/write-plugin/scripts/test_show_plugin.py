@@ -270,9 +270,13 @@ class ShowPlugin(unittest.TestCase):
             "`hooks.json`: runs at SessionStart, Stop\n",
             "`start.sh`: Print the start-up text.\n",
             "`post.py`: Send a letter.\n",
-            "`write-letters/`: How to write a letter.\n",
+            "`write-letters/`: Writes a letter\n",
             "`tone.md` (10 words, tested: no): Sets the tone\n",
         )
+
+    def test_a_skill_with_no_row_in_the_plugins_map_is_described_by_its_own_words(self):
+        for its_map in ("", FILES["MAP.md"].replace("skills/write-letters", "skills/send-post")):
+            self.assert_shows(show(PLUGIN | {"MAP.md": its_map})[1], "`write-letters/`: How to write a letter.\n")
 
     def test_a_skill_shows_what_loads_it_and_what_its_sections_do(self):
         said = 'Load before you "write to the council". How to write a letter.'
