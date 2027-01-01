@@ -68,7 +68,7 @@ FILES = {
     ".claude-plugin/plugin.json": '{"name": "post"}',
     "MAP.md": PLUGIN_MAP,
     "agents/proof-reader.md": "---\nname: proof-reader\n---\nRead it.\n",
-    "evals/vague-subject/prompt.md": "---\ndescription: Tried 2027-01-01 on 1.0.0: fell short.\ntags: [behaviour]\n---\nWrite.\n",
+    "evals/vague-subject/prompt.md": "---\ndescription: >-\n  Tried 2027-01-01 on 1.0.0: fell short.\ntags: [behaviour]\n---\nWrite.\n",
     "skills/write-letters/SKILL.md": SKILL,
     "skills/write-letters/MAP.md": MAP,
     "skills/write-letters/references/tone.md": "# Set the tone\n\n`SKILL.md`, Write the subject, says when.\n",
@@ -364,6 +364,8 @@ class CheckSkill(unittest.TestCase):
             (case("It is posted", "behaviour"), unsaid),
             (case("It is posted", "no-trigger"), unsaid),
             (f"description: A letter. {said}fell short.\ntags: [behaviour]\n", unfolded),
+            (f"description: {said}fell short.\ntags: [behaviour]\n", unfolded),
+            (f"description:\n  {said}fell short.\ntags: [behaviour]\n", unfolded),
             (f"description: 'A letter. {said}fell short.'\ntags: [behaviour]\n", ""),
         ):
             files = {name: text for name, text in FILES.items()}
