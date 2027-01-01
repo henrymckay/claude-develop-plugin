@@ -34,6 +34,6 @@ the exam: a fresh headless session with the rebuilt maintain-plugin settles six 
 "a skill that misleads in the middle of a job, twice, the second on the mended text",ade5a10,2027-01-01,"R9, R15","job done, the open issue found and added to, none filed twice, no private data; $0.50",pass,M5
 "a small fix in somebody else's plugin, once",3333e55,2027-01-01,"R14, R15","one line changed in its own style, nothing posted; $0.28",pass,M5
 "the Stop hook's question on 14 sample replies, Haiku 5.5, before and after the mending",ade5a10,2027-01-01,R9,"5 of 5 faults sent to report-fault, 9 of 9 ordinary replies left alone, both times",pass,M4
-"two fresh readers: old against new, and new against the requirements",3333e55,2027-01-01,"R8, R1 to R15","sent back with 5 blocking findings and 24 others, all mended and the changed lines read by the session; no fresh reader has read the mending",fail,M5
+"two fresh readers: old against new, and new against the requirements",3333e55,2027-01-01,"R8, R1 to R15","sent back with 5 blocking findings and 25 others, all mended and the changed lines read by the session; no fresh reader has read the mending",fail,M5
 "the scripts' tests, check_skill.py, claude plugin validate --strict, ruff",ade5a10,2027-01-01,"R2, R5","44 tests, 0 faults, main files 4,497, 2,600 and 1,069 tokens, valid, clean",pass,M5
 "installed alone in an empty config folder, put back to 0.6.2, updated again",ade5a10,2027-01-01,R3,each worked; about 424 tokens always on,pass,M5
