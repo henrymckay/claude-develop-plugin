@@ -2,16 +2,24 @@
 
     python3 show_plugin.py <plugin folder> [--in-full "<skill>: <section>"]...
 
-Prints Markdown in the order the owner reads it: the folder tree and what each thing
-does, what loads each skill and what its sections do, then headings for the parts no
-file holds. Each line is taken from the files, so that it claims nothing they do not, and
-"not said" marks what none of them says. It changes nothing, and under evals/ it reads the cases' names and opens none.
+Prints Markdown in the order the owner reads it: what the plugin is for and how each
+requirement was checked, from its PLAN.md or else its README; the folder tree, its map
+and its skills'; each hook whole, held against the last version in git; what is tested;
+then headings for the parts no file holds. Each line is taken from the files, so that it
+claims nothing they do not, and "not said" marks what none of them says. It changes
+nothing and runs no hook, and under evals/ it reads the cases' names and opens none.
 """
 
 import argparse
+import contextlib
+import csv
+import io
 import json
 import re
+import subprocess
 import sys
+import tarfile
+import tempfile
 from pathlib import Path
 
 import check_skill
@@ -40,8 +48,29 @@ KEYED = {
 }
 # What check_skill.py passes over and the tree shows.
 SHOWN = {".claude-plugin", ".lsp.json", ".mcp.json", "evals"}
+# When each hook runs, and what it does where it blocks, if it can (Claude Code docs, 2027-01-01).
+MOMENTS = {
+    "Notification": ("when Claude Code tells you something", ""),
+    "PermissionRequest": ("when Claude asks you for leave to use a tool", ""),
+    "PostToolBatch": ("after several tools ran together", "Claude stops there"),
+    "PostToolUse": ("after Claude used a tool", ""),
+    "PostToolUseFailure": ("after a tool failed", ""),
+    "PreCompact": ("before a long session is compacted", "the session is not compacted"),
+    "PostCompact": ("after a long session was compacted", ""),
+    "PreToolUse": ("before Claude uses a tool", "the tool is not used"),
+    "SessionEnd": ("when a session ends", ""),
+    "SessionStart": ("when a session starts, is taken up again or has been compacted", ""),
+    "Stop": ("after each reply of a session", "Claude is sent back to work, and told why"),
+    "SubagentStart": ("when Claude hands a job to a helper", ""),
+    "SubagentStop": ("when a helper is done", "the helper is sent back to work, and told why"),
+    "TaskCompleted": ("when a task is marked as done", "the task stays open"),
+    "TaskCreated": ("when a task is made", "the task is not made"),
+    "UserPromptExpansion": ("when you type a command, before Claude reads it", "the command is not run"),
+    "UserPromptSubmit": ("when you send a message, before Claude reads it", "Claude never gets the message"),
+}
 COLUMNS = check_skill.COLUMNS | {"does": r"gets claude to do|\badds\b|\bdoes\b(?! not)"}
 NOT_SAID = "not said"
+UNASKED = "what was asked of it or how that was checked"
 WORTH_READING = "the few sections on money, safety, merging or what the owner corrected before"
 
 
@@ -58,15 +87,6 @@ def split_sentence(text):
     return first, " ".join(rest)
 
 
-def read_json(path):
-    """The object a JSON file holds, empty where the file is missing or broken."""
-    try:
-        found = json.loads(path.read_text("utf-8"))
-    except (OSError, ValueError):
-        return {}
-    return found if isinstance(found, dict) else {}
-
-
 def names_in(found, key):
     """What a JSON object lists under a key, or at its top where it lacks the key; a path stands for its file."""
     held = found.get(key, found)
@@ -77,7 +97,7 @@ def names_in(found, key):
 
 def hook_text(path):
     """What the description in the `hooks.json` beside a file says of it: the sentences its name opens, or the rest."""
-    told = sentences(str(read_json(path.with_name("hooks.json")).get("description", "")))
+    told = sentences(str(check_skill.read_json(path.with_name("hooks.json")).get("description", "")))
     if path.name != "hooks.json":
         mark = f"`{path.name}` "
         return " ".join(each[len(mark) :] for each in told if each.startswith(mark))
@@ -137,16 +157,16 @@ def map_rows(skill):
 def what_it_does(path, row):
     """A line on a file or folder, from its map row where it has one, else from the file."""
     if path.name == "evals":
-        return f"the test cases {', '.join(f'`{name}`' for name in cases(path)) or 'to come'}"
+        return "the test cases, listed under What is tested" if cases(path) else "no test case yet"
     if path.is_dir():
         skill = path / "SKILL.md"
         return split_sentence(described(skill))[0] if skill.is_file() else FOLDERS.get(path.name)
     if path.name in KEYED:
         does, key = KEYED[path.name]
-        names = ", ".join(names_in(read_json(path), key)) or "nothing that can be read"
+        names = ", ".join(names_in(check_skill.read_json(path), key)) or "nothing that can be read"
         return ". ".join(filter(None, [f"{does} {names}", path.name == "hooks.json" and hook_text(path)]))
     if path.name == "plugin.json":
-        found = read_json(path)
+        found = check_skill.read_json(path)
         held = [f"{does} {', '.join(names_in(found, key))}" for does, key in KEYED.values() if key in found]
         return "; ".join([FILES[path.name], *held])
     return row.get("does") or hook_text(path) or FILES.get(path.name) or split_sentence(opening(path))[0]
@@ -185,13 +205,211 @@ def user_starts(skill):
 def find_section(skill, title):
     """(file, text without its heading) of a section of the skill or of a reference; None where none has that title."""
     for path in [skill, *sorted((skill.parent / "references").glob("**/*.md"))]:
-        found = check_skill.numbered_headings(path)
-        for place, (start, level, name) in enumerate(found):
-            if name == title:
-                # A title's own text ends at the first section, not with the file.
-                end = next((number for number, below, _ in found[place + 1 :] if below <= max(level, 2)), None)
-                return path, "\n".join(path.read_text("utf-8").split("\n")[start + 1 : end]).strip()
+        if (text := check_skill.section(path, title)) is not None:
+            return path, text
     return None
+
+
+def quote(text):
+    return re.sub("(?m)^", "> ", text.strip())
+
+
+def nearest(plugin, name):
+    """The file of a name in the plugin's folder or, in a repository, in the closest folder above it; else None."""
+    above = [plugin, *plugin.parents]
+    top = next((place for place, folder in enumerate(above) if (folder / ".git").exists()), 0)
+    return next((folder / name for folder in above[: top + 1] if (folder / name).is_file()), None)
+
+
+def requirements_in(text):
+    """The numbers of the requirements a passage names, those inside a range such as R1 to R6 included."""
+    spans = re.findall(r"\bR(\d+)\b(?:(?: to |-|–)R(\d+))?", text)
+    return {number for first, last in spans for number in range(int(first), int(last or first) + 1)}
+
+
+def items(plan, title):
+    """(label, text) of each list item or paragraph that opens in bold under a heading of a plan."""
+    found = (check_skill.section(plan, title) if plan else None) or ""
+    return re.findall(r"^(?:- )?\*\*(.+?)\*\*(?: +[—–-]+)? *(.*)$", found, re.MULTILINE)
+
+
+def results(plan, since):
+    """{what was checked: (result, date, what was printed)} from the last row on it in the plan's verification.csv.
+
+    since holds the commits made since the last version, where git knows them: an older row is about older work.
+    """
+    path = plan and plan.with_name("verification.csv")
+    last = {}
+    for row in csv.DictReader(io.StringIO(path.read_text("utf-8"))) if path and path.is_file() else []:
+        if since is None or any(commit.startswith(row.get("commit") or "-") for commit in since):
+            line = row.get("line") or ""
+            for name in [f"R{number}" for number in sorted(requirements_in(line))] or [line]:
+                last[name] = tuple(row.get(column) or NOT_SAID for column in ("result", "date", "printed"))
+    return last
+
+
+def show_purpose(plugin, since):
+    """The opening of the view: the goal, each requirement with how it was checked, and what is failed or unchecked."""
+    plan, readme = nearest(plugin, "PLAN.md"), nearest(plugin, "README.md")
+    goal, source = plan and check_skill.section(plan, "Goal"), "PLAN.md"
+    if not goal and readme:
+        opening_text = check_skill.prose(readme.read_text("utf-8")).split("\n## ")[0]
+        goal, source = re.sub(r"(?m)^# .*\n", "", opening_text).strip(), "README.md"
+    if not plan and not goal:
+        yield f"Neither a `PLAN.md` nor a `README.md` says what it is for, {UNASKED}.\n"
+        return
+    yield f"{goal}\n\n_From `{source}`._\n" if goal else f"What it is for: {NOT_SAID}.\n"
+    asked = [(label, text) for label, text in items(plan, "Requirements") if re.match(r"R\d", label)]
+    wanted = {label.split()[0]: (label, text) for label, text in asked}
+    if not wanted:
+        yield f"No `PLAN.md` says {UNASKED}.\n"
+        return
+    checks, found, open_ends = items(plan, "Verification"), results(plan, since), []
+    # What stands before the first colon or full stop names a check; the rest is what it should show.
+    named = [(requirements_in(label), re.split(r"[:;.](?:\s|$)", text)[0]) for label, text in checks]
+    for_all = [name for numbers, name in named if requirements_in(" ".join(wanted)) <= numbers]
+    yield "### What was asked, and how it was checked\n"
+    heads = ["Requirement", "What it asks", "Checked by", *["Last result"][: len(found)]]
+    yield f"| {' | '.join(heads)} |\n|{'---|' * len(heads)}"
+    for number, (label, text) in wanted.items():
+        by = "; ".join(name for numbers, name in named if requirements_in(number) <= numbers and name not in for_all)
+        cells = [label, split_sentence(text)[0], by or ("only as all are" if for_all else NOT_SAID)]
+        cells += [", ".join(found[number][:2]) if number in found else NOT_SAID] if found else []
+        yield f"| {' | '.join(cell.replace('|', chr(92) + '|') for cell in cells)} |"
+        open_ends += [] if by or for_all else [f"{number}: no check in the plan names it."]
+    if for_all:
+        yield f"\nAll of them are checked by: {'; '.join(for_all)}."
+    open_ends += [f"{name}: {', '.join(told[:2])}: {told[2]}." for name, told in found.items() if told[0] != "pass"]
+    if silent := [number for number in wanted if number not in found]:
+        open_ends.append(f"No result is recorded for {', '.join(silent)}.")
+    open_ends += [f"{label}: {text}" for label, text in checks if label == "Not checked"]
+    if undone := re.findall(r"(?m)^- \[ \] \*\*(.+?)\*\*", check_skill.section(plan, "Milestones") or ""):
+        open_ends.append(f"Not finished: {'; '.join(undone)}.")
+    yield "\n### Failed or unchecked\n"
+    yield "\n".join(f"- {each}" for each in open_ends) or "Nothing, as far as the plan says."
+    yield "\n_To fill in: the few decisions that shape it, each with its number in the plan._\n"
+
+
+def git(plugin, *given):
+    """What a git command prints, as bytes; nothing where it fails or git is not there."""
+    try:
+        return subprocess.run(["git", "-C", str(plugin), *given], capture_output=True, check=False).stdout
+    except OSError:
+        return b""
+
+
+def last_version(plugin):
+    """(version, its last commit, the commits of the work since) for the version before this; None if git knows none."""
+    now, last = check_skill.read_json(plugin / check_skill.MANIFEST).get("version"), "HEAD"
+    for commit in git(plugin, "log", "--format=%H", "--", check_skill.MANIFEST).decode().split():
+        found = re.search(rb'"version":\s*"([^"]+)"', git(plugin, "show", f"{commit}:./{check_skill.MANIFEST}"))
+        if found and found[1].decode() != now:
+            # On a branch the work began where it left main, which may be long after that version was set.
+            left = git(plugin, "merge-base", "HEAD", "main").decode().strip()
+            on_branch = left and left != git(plugin, "rev-parse", "HEAD").decode().strip()
+            since = git(plugin, "rev-list", f"{left if on_branch else commit}..HEAD").decode().split()
+            return found[1].decode(), last, since
+        last = f"{commit}^"
+    return None
+
+
+def hook_parts(plugin):
+    """{event: {name: what it holds}}: the texts, scripts, commands and addresses of a plugin's hooks."""
+    held = {}
+    for _, event, _, hook in check_skill.declared_hooks(plugin):
+        texts, scripts = check_skill.hook_texts(plugin, event, hook)
+        held.setdefault(event, {}).update(dict(texts))
+        held[event].update({name: (plugin / name).read_bytes() for name in scripts if (plugin / name).is_file()})
+        held[event].update({runs: runs.encode() for runs in [hook.get("command") or hook.get("url")] if runs})
+    return held
+
+
+def old_hooks(plugin, commit):
+    """The same for the plugin as a commit holds it, its evals left where they are."""
+    packed = git(plugin, "archive", "--format=tar", commit, "--", ".", ":(exclude)evals")
+    with tempfile.TemporaryDirectory() as folder:
+        with tarfile.open(fileobj=io.BytesIO(packed)) if packed else contextlib.nullcontext([]) as files:
+            for file in files:
+                if file.isfile():
+                    Path(folder, file.name).parent.mkdir(parents=True, exist_ok=True)
+                    Path(folder, file.name).write_bytes(files.extractfile(file).read())
+        return hook_parts(Path(folder))
+
+
+def what_changed(new, old):
+    """How a hook differs from the last version: "new", "unchanged", or "changed" and a line for each difference."""
+    if not old:
+        return "new"
+    lines = []
+    for name, held in new.items():
+        if isinstance(held, bytes):
+            lines += [f"`{name}` is {'another script now' if name in old else 'new'}"] * (old.get(name) != held)
+        elif name not in old:
+            lines.append(f"{name} is new")
+        else:
+            was, now = ([each for line in text.split("\n") for each in sentences(line)] for text in (old[name], held))
+            lines += [f"taken out: {each}" for each in was if each not in now]
+            lines += [f"put in: {each}" for each in now if each not in was]
+    gone = {name: "printed" if isinstance(held, str) else "run" for name, held in old.items() if name not in new}
+    lines += [f"`{name}` is no longer {done}" for name, done in gone.items()]
+    return "\n  - ".join(["changed", *lines]) if lines else "unchanged"
+
+
+def show_hooks(plugin, before):
+    """Each hook by its moment: whether it can block, all it says, and what changed since the last version."""
+    hooks, held, printed = check_skill.declared_hooks(plugin), hook_parts(plugin), {}
+    old = old_hooks(plugin, before[1]) if before else {}
+    for _, event, matcher, hook in hooks:
+        when, blocks = MOMENTS.get(event, (NOT_SAID, None))
+        texts, scripts = check_skill.hook_texts(plugin, event, hook)
+        yield f"### `{event}`: {when}\n"
+        yield f"- **Can it block?** {NOT_SAID if blocks is None else f'Yes: {blocks}.' if blocks else 'No.'}"
+        if matcher:
+            yield f"- **Only for**: `{matcher}`"
+        for does, key in (("Runs", "command"), ("Sends to", "url"), ("Calls", "tool")):
+            if key in hook:
+                yield f"- **{does}**: `{' '.join([hook[key], *map(str, hook.get('args', []))])}`"
+        for name in scripts:
+            if (plugin / name).is_file():
+                yield f"- **Script**: `{name}`: {split_sentence(opening(plugin / name))[0] or NOT_SAID}"
+        changed = what_changed(held[event], old.get(event)) if before else NOT_SAID
+        yield f"- **Since {before[0] if before else 'the last version'}**: {changed}\n"
+        if scripts and texts:
+            yield "A script prints all or some of what follows.\n"
+        for name, text in texts:
+            fixed = "What a small model is asked" if "prompt" in hook else "What it prints"
+            label = f"`{name}`" if (plugin / name).is_file() else fixed
+            if printed.setdefault(name, event) != event:
+                yield f"{label}: The same text as at `{printed[name]}`, above.\n"
+            else:
+                yield f"{label}:\n\n{quote(text)}\n"
+        for name in scripts[:1]:
+            what = f"`{name}`" if (plugin / name).is_file() else name
+            yield f"_To fill in: a sample of what {what} prints, which no file holds: read it, run it and paste that._\n"
+    for event in old:
+        if event not in held:
+            had = ", ".join(f"`{name}`" for name in old[event] if " " not in name)
+            yield f"**Gone since {before[0]}**: `{event}`, with {had or 'a command'}\n"
+    if not hooks:
+        yield "Nothing: it has no hook.\n"
+
+
+def show_tests(plugin, skills):
+    """Each case with the sections that name it, then how much of each skill's map is tested."""
+    naming, counts = {f"`{name}`": [] for name in cases(plugin / "evals")}, []
+    for skill in skills:
+        sections, files = map_rows(skill)
+        rows = [*sections, *files.values()]
+        for row in rows:
+            for name in re.findall(r"`[^`]+`(?: \(missing\))?", row["tests"]):
+                naming.setdefault(name, []).append(f"`{skill.parent.name}`, {row['section']}")
+        tested_rows = sum("`" in row["tests"] and "(missing)" not in row["tests"] for row in rows)
+        told = f"{tested_rows} of its map's {len(rows)} rows {'is' if tested_rows == 1 else 'are'} tested"
+        counts.append(f"- `{skill.parent.name}`: {told if rows else NOT_SAID}")
+    if any(not (plugin / part[0] / "SKILL.md").is_file() for part in check_skill.parts(plugin)):
+        counts.append(f"- The agents, hooks and other parts: {NOT_SAID}")
+    yield from (f"- {name}: {'; '.join(by) or 'no map says what it tests'}" for name, by in naming.items())
+    yield from ["", *counts, ""]
 
 
 def show_skill(plugin, skill, asked):
@@ -234,26 +452,37 @@ def main(folder, in_full=()):
     if not plugin.is_dir():
         print(f"no such folder: {folder}")
         return 2
-    skills = {path.parent.name: path for path in check_skill.walk(plugin) if path.name == "SKILL.md"}
+    skills = {path.parent.name: path for path in check_skill.walk(plugin, ()) if path.name == "SKILL.md"}
     asked = [tuple(each.split(": ", 1)) for each in in_full]
     found = {key: find_section(skills[key[0]], key[-1]) if key[0] in skills else None for key in asked}
     if missing := [": ".join(key) for key, section in found.items() if section is None]:
         print(*(f"no such section: {each}" for each in missing), sep="\n")
         return 2
-    manifest = read_json(plugin / ".claude-plugin" / "plugin.json")
+    manifest = check_skill.read_json(plugin / check_skill.MANIFEST)
     rows = {path: row for skill in skills.values() for path, row in map_rows(skill)[1].items()}
+    before = last_version(plugin)
     print(f"# `{manifest.get('name', plugin.name)}` {manifest.get('version', '(no version)')}\n")
     print(f"{manifest.get('description', 'No `plugin.json` says what it is for.')}\n")
+    print("## What it is for\n")
+    print(*show_purpose(plugin, before and before[2]), sep="\n")
     print("## What is in it\n")
     print('"Tested" names the case that checks a thing, never whether the case passed when it last ran.\n')
     print(*tree(plugin, rows), sep="\n", end="\n\n")
+    print("## Its map\n")
+    its_map = plugin / "MAP.md"
+    told = re.sub(r"\A# .*\n+", "", its_map.read_text("utf-8")).strip() if its_map.is_file() else ""
+    print(told or "It has no `MAP.md`, so no file says what each part gets Claude to do and when.", end="\n\n")
     print("## What each skill does\n")
     files = {key: path for key, (path, _) in found.items()}
     shown = [line for skill in skills.values() for line in show_skill(plugin, skill, files)]
     print(*shown or ["No skills.\n"], sep="\n")
+    print("## What runs by itself\n")
+    print(*show_hooks(plugin, before), sep="\n")
+    print("## What is tested\n")
+    print(*show_tests(plugin, skills.values()), sep="\n")
     print("## Removed or reversed since the version you have\n\n_To fill in, each with its reason._\n")
     print("## Worth reading in full\n")
-    full = [f"### `{name}`: {title}\n\n{re.sub('(?m)^', '> ', text)}\n" for (name, title), (_, text) in found.items()]
+    full = [f"### `{name}`: {title}\n\n{quote(text)}\n" for (name, title), (_, text) in found.items()]
     print(*full or [f'_To fill in: {WORTH_READING}, each by `--in-full "<skill>: <section>"`._\n'], sep="\n")
     print(
         "## Left for you to choose\n\n_To fill in last, since these rest on all above, each with a recommended answer._"

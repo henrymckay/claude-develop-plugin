@@ -178,7 +178,7 @@ def hook_texts(plugin, event, hook):
                 scripts.append(name.as_posix())
                 code.append(text)
     if not texts and not scripts:
-        said = f"the command at {event}"
+        said = f"the hook at {event}"
         return ([(said, command)], []) if re.match(r"(echo|printf)\b", command) else ([], [said])
     return texts, scripts
 
@@ -246,7 +246,7 @@ def check_tests(skill, map_rows):
 
 
 def parts(plugin):
-    """What a plugin is made of, as its map names it: (file or skill folder,), or (file, hook, server or setting in it)."""
+    """What a plugin is made of, as its map names it: (file or skill folder,), or (file, a hook or setting in it)."""
     hooks = [(file, event) for file, event, _, _ in declared_hooks(plugin)]
     found = {(MANIFEST, setting) for setting in read_json(plugin / MANIFEST).get("userConfig", {})} | set(hooks)
     for file, key in ((".mcp.json", "mcpServers"), (".lsp.json", "lspServers")):
@@ -370,7 +370,8 @@ def check_sizes(skill):
     if not length:
         yield "fault", "no description"
     elif listed > DESCRIPTION_CUT:
-        yield "fault", f"a description of {listed:,} characters, over the {DESCRIPTION_CUT:,} at which Claude Code cuts it"
+        cut = f"over the {DESCRIPTION_CUT:,} at which Claude Code cuts it"
+        yield "fault", f"a description of {listed:,} characters, {cut}"
     elif length > DESCRIPTION_LIMIT:
         yield "fault", f"a description of {length} characters, over {DESCRIPTION_LIMIT}"
     elif length >= DESCRIPTION_AIM:
@@ -467,7 +468,7 @@ def main(folders, another_owners=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("folders", nargs="+", metavar="folder")
-    parser.add_argument("--another-owners", action="store_true", help="no map is asked of a plugin that is not the user's")
-    parser.add_argument("--needs-map", nargs="*", action="extend", help="does nothing; an old command may still give it")
+    parser.add_argument("--another-owners", action="store_true", help="ask no map of a plugin that is not the user's")
+    parser.add_argument("--needs-map", nargs="*", action="extend", help="does nothing; old commands still give it")
     given = parser.parse_args()
     sys.exit(main(given.folders, given.another_owners))

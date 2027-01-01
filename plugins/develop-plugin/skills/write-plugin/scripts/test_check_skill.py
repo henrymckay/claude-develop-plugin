@@ -61,7 +61,7 @@ PLUGIN_MAP = """# Map of post
 | Part | What it gets Claude to do | Loads or fires | Not here, but in | Words, at most |
 |---|---|---|---|---|
 | `skills/write-letters` | Writes a letter | Before the first line | Its own map | 200 |
-| `agents/proof-reader.md` | Reads a letter | When one is done | How one is written: `write-letters`, Write letters | 50 |
+| `agents/proof-reader.md` | Reads a letter | After one | How one is written: `write-letters`, Write letters | 50 |
 """
 
 FILES = {
@@ -220,21 +220,23 @@ class CheckSkill(unittest.TestCase):
         stop = "| `hooks/hooks.json`, `Stop` | Asks for the letter | After each reply | — | 20 |\n"
         settings = '{"name": "post", "userConfig": {"stamp": {}}}'
         two = "# Letters\n\n## Before\n\nWrite.\n\n## After\n\nSend.\n"
-        row = "| `hooks/context.md` |"
+        row, letters = "| `hooks/context.md` |", "| `skills/write-letters` |"
         for fault, changes in {
-            "no row for `skills/write-letters`": [("MAP.md", "| `skills/write-letters` |", "| `agents/proof-reader.md` |")],
+            "no row for `skills/write-letters`": [("MAP.md", letters, "| `agents/proof-reader.md` |")],
             "no row for `agents/proof-reader.md`": [("MAP.md", "| `agents/proof-reader.md` |", "| `hooks/start.sh` |")],
             "no row for `hooks/hooks.json`, `Stop`": [("MAP.md", stop, "")],
             "no row for `hooks/start.sh`": [("MAP.md", "| `hooks/start.sh` |", "| `hooks/helper.md` |")],
-            "no row for `.claude-plugin/plugin.json`, `stamp`": [(".claude-plugin/plugin.json", '{"name": "post"}', settings)],
+            "no row for `.claude-plugin/plugin.json`, `stamp`": [
+                (".claude-plugin/plugin.json", '{"name": "post"}', settings)
+            ],
             "no row for the section 'After' of hooks/context.md": [
                 ("hooks/context.md", HOOKED["hooks/context.md"], two),
                 ("MAP.md", row, "| `hooks/context.md`, Before |"),
             ],
-            "the row `skills/send-post` matches no part": [("MAP.md", "| `skills/write-letters` |", "| `skills/send-post` |")],
+            "the row `skills/send-post` matches no part": [("MAP.md", letters, "| `skills/send-post` |")],
             "the row `hooks/hooks.json`, `PreCompact` matches no part": [("MAP.md", "`Stop`", "`PreCompact`")],
             "the row `hooks/context.md`, Later matches no part": [("MAP.md", row, "| `hooks/context.md`, Later |")],
-            "points to nothing: 'Write cards'": [("MAP.md", "`write-letters`, Write letters", "`write-letters`, Write cards")],
+            "points to nothing: 'Write cards'": [("MAP.md", ", Write letters |", ", Write cards |")],
         }.items():
             with self.subTest(fault):
                 code, printed = check(changes, files=HOOKED)
@@ -289,7 +291,7 @@ class CheckSkill(unittest.TestCase):
                 ("MAP.md", row, rows),
             ],
             "no word budget for hooks/context.md": [("MAP.md", row, row.replace("| 20 |", "| — |"))],
-            "no word budget for the prompt at Stop": [("MAP.md", "| After each reply | — | 20 |", "| After each reply | — | — |")],
+            "no word budget for the prompt at Stop": [("MAP.md", "each reply | — | 20 |", "each reply | — | — |")],
         }.items():
             with self.subTest(expected):
                 code, printed = check(changes, files=HOOKED)
