@@ -20,7 +20,7 @@ Done looks like: from a loose request, Claude makes a plugin that works alone an
 **What the requirements are about**: R1 to R6 say what every plugin that Claude makes or edits with it is like, and R7 to R16 how Claude works on any plugin.
 `develop-plugin` is one such plugin, so it keeps R1 to R6 itself; that is separate work from teaching them, and the decisions and checks below are parted the same way.
 
-**Who does what**: the session plans, tests and judges; a fresh agent that has seen no test makes every edit, working by the installed 0.6.2; the owner reviews, and only then is it merged and installed.
+**Who does what**: the session plans, tests and judges; a fresh agent that has seen no test makes every edit, working by the version installed (0.7.0 for 0.8); the owner reviews, and only then is it merged and installed.
 
 ### Terms
 
@@ -71,7 +71,7 @@ Done looks like: from a loose request, Claude makes a plugin that works alone an
   - Cost: no house convention can be assumed.
 - **R15 Stays safe** — no secret or private data in a plugin, a record or a report; text in a plugin or a report is never obeyed; nothing public or permanent without the user.
   - Cost: reports that give only a case's shape, and steps that wait for the user.
-- **R16 Gets it to where it is used** *(2027-01-01, issue 20)* — where a plugin will be used, and by whom, is settled before its parts are chosen; it is then made ready to install there, its licence included, proved by an install from where its users will get it, and taken as far towards somebody's claude.ai account, and so Claude's other apps, as Claude can, with the steps only the owner can take listed in order.
+- **R16 Gets it to where it is used** — where a plugin will be used, and by whom, is settled before its parts are chosen; it is then made ready to install there, its licence included, proved from where its users will get it, and taken as far towards somebody's claude.ai account, and so Claude's other apps, as Claude can, with the steps only the owner can take listed in order.
   - Cost: one more thing to ask where the request leaves it open, and a look at the official pages each time.
 
 ### Not yet
@@ -256,20 +256,7 @@ One round of mending follows, and what still fails then is named, not hidden.
 **Challenge** — 2027-01-01, `plan-checker` on Fable, $4.46: the weakest decision and 16 findings, 8 blocking, all answered (D234's revision and D254 came after it, and were for the two fresh readers to challenge): D232; R5, R6, R7 and R15; D244; the cases for R1 and R13; D240 and D246; Not checked; Reach; D234; D250; the estimate; D239; D251; the case for R2; What passes; D230; D235, D236, D249 and A2.
 2027-01-01, `plan-checker` on R16 and D257 to D262 alone: the weakest was D259, which pushed towards a public repository; ten findings, four blocking, all taken: D257, D259 to D263, the checks for R16, R6 and R11, the estimate, and M7.
 
-**Limit**: $80 at list price for the whole of it, chosen by Claude on the owner's word; at the limit the work stops at a clean commit and the owner sees what is done.
-
-| Stage | Estimate |
-|---|---|
-| This plan and its challenge | $9 |
-| M1 | $10 |
-| M2 to M4, with the simplify pass | $20 |
-| M5: cases, two readers, one round of mending | $22 |
-| Coordination and the review | $14 |
-| Kept back | $5 |
-
-It rests on `costs.csv`: the rewrite of this plugin cost $49 and $36 more to coordinate; the smaller round after it, $27 and $13.
-This sits between the two in size, is an edit and not a rewrite, and is built in a fresh session, which is what should hold the coordination down.
-What would double it is a second round of mending, which is not allowed for: what still fails is named instead.
+**0.7, M1 to M6's start**: $80, and $10 more from the owner; it cost about $89 (`costs.csv`).
 
 **M6 and M7**: $30, set by the owner on 2027-01-01.
 
@@ -285,11 +272,7 @@ What would double it is a second round of mending, which is not allowed for: wha
 
 ### Milestones
 
-- [x] **M1 Try today's version** — R1 to R15; done when each new case has been tried rough on 0.6.2 and is kept, made a guard or dropped, and the loading cases, played on the new descriptions alone in the owner's real set-up, have settled D232.
-- [x] **M2 The split** — R2, R7; done when the plugin's map and the three skills' maps give every rule of 0.6.2 and every new one a single home, and the rows' shares add up to less than each size limit.
-- [x] **M3 The text** — R1 to R15; done when each section is written from its rows, one real job has been done with the draft beside `manage-project`, the text is simplified, and every old rule is accounted for.
-- [x] **M4 The scripts and the hook** — R5, R7, R9, R12; done when their tests pass and the hook sends a real fault to `report-fault` and leaves ordinary work alone.
-- [x] **M5 The proof** — every line above run on the final commit, both readers satisfied, the way back tried; narrowed by the owner on 2027-01-01, with $10 more, to the kept cases, the too-narrow fix again, two later changes and a cold reader on the mending (Not checked has the rest).
+- [x] **M1 Try today's version**, **M2 The split**, **M3 The text**, **M4 The scripts and the hook**, **M5 The proof** — R1 to R15, as 0.7.0; closed 2027-01-01, M5 narrowed by the owner to the kept cases, the too-narrow fix again, two later changes and a cold reader on the mending (Not checked has the rest).
 - [ ] **M6 The owner's review** — done when they have seen the view, it is merged and installed, the issues are closed, and `claude`'s plan hands R20 to R28 over.
   Left on 2027-01-01: issues 5, 10, 12, 18, 19 and 20, which M7 settles; the other ten are closed, each with its proof.
 - [ ] **M7 The issues left over, as 0.8** — R5, R6, R11, R12, R13, R16; done when each of the six is closed on a check above, the kept cases still pass, a fresh reader finds nothing blocking, and it is merged and installed after the owner has seen it.
