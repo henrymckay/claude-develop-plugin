@@ -7,7 +7,7 @@ Records: [`DEPENDENCIES.md`](DEPENDENCIES.md), [`costs.csv`](costs.csv), [`verif
 **Signed off by the owner:** R1 to R15 and every decision below, on 2027-01-01, from a short form of this plan; R3, D234 and D254 as they revised them the same day; R16 and D257 to D263 the same day too, from a batch that showed each, with the choice left to Claude.
 **Not signed:** details marked *(proposed)*, which that form did not show; those marked *(delegated)* were left to Claude.
 R1 to R15 replace R20 to R28 of the `claude` repository's plan, and its R1 to R9 for this plugin: 20 went to R9; 21 to R10; 22 to R1 and R4; 23 to R6; 24 to R3 and R5; 25 to R2 and R7; 26 to R8; 27 to R11; 28 to R14; of the shared ones, 1 and 7 to R13, 2 to R1, 3 to R15, 4 to R3, 5 to R11, 6 to R10, 8 to R4, 9 to R12.
-Decisions below D230 keep the number they had there; new ones start at D230.
+Decisions below D230 keep the number they had there, and those that still hold are written out at the end of Decisions; new ones start at D230.
 
 ## Brief
 
@@ -95,7 +95,7 @@ Done looks like: from a loose request, Claude makes a plugin that works alone an
 1. **Rules** — each rule of 0.6.2, those inside its hooks and scripts included, gets a row: kept, moved, merged, reworded or replaced, and by which decision.
 2. **Maps** — the plugin's map and each skill's are drawn from R1 to R15 before any text, each row with its share of the size limit.
 3. **Text** — each section written whole from its rows.
-4. **Reach** — the version raised here, then the commit pinned in `claude-marketplace`'s list, then the installed copy; with it change the lines elsewhere that describe this plugin: two in `manage-project`'s `build-project`, one in `deploy-project`, and `claude`'s README and `instructions/symlinked.md`.
+4. **Reach** — the version raised here, then the commit pinned in `claude-marketplace`'s list, then the installed copy.
 
 ### Outputs
 
@@ -209,12 +209,46 @@ claude plugin install develop-plugin@henrymckay
   Each description opens with its moment, since Claude Code shortens those of little-used skills first and keeps every name.
   Over today's 557 words a session, 108 of them its own. Replaces D32, D92, D93 and D96 here, the start-up half of D142, and D4's "always on".
 - **D233** *(the owner)* The general rules on skills, compaction and subagents are `manage-project`'s job; this plugin's copy, its marker script and the check that compares them go (issue 16).
-  The master stays in `claude` until the plugins there are rebuilt.
+  Their master in `claude` serves only the coding plugins there, until each is rebuilt; nothing here reads it.
 - **D237** *(the owner)* The small model's check after each reply stays until other people use the plugin (D25), and names `report-fault`; a subagent's fault reaches it through the session that started the subagent.
 - **D238** *(the owner)* Sweeps run when asked, and filing a fault says how many are open; the review by the strongest model is for a plugin that was reworked. Replaces D28, D126, D146 and D152.
 - **D242** *(delegated)* Issue 1 is closed unbuilt, and issues 3 and 5 after a check that today's text settles them.
 - **D249** Of the ten rules the owner never signed, D96, D126 with D146, D152 and half of D142 are replaced above; D54, D127, D128, D148, D150, D161 and the other half of D142, that a description names a moment, stay as they are.
-- D2, D11, D12, D13, D23, D24, D39, D42, D44, D61, D63, D64, D65, D130, D153, D154, D164 and D222 of `claude`'s plan hold here too.
+
+**Carried over from `claude`'s plan**
+
+Copied word for word on 2027-01-01, so that this plan stands without that one; an R number or issue number in these is one of that plan's.
+Where a later decision above amends one, the later one holds: D3 and D33 by D236, D149 by D230, D142's start-up half by D232.
+
+- **D2** Commit as the owner's no-reply identity; only an edit the owner makes or asks for goes straight to `main`; overrides `use-git`, Branches.
+- **D3** Skill feedback as GitHub issues.
+- **D11** The README is for humans and points here.
+- **D12** Memory holds only what this plan doesn't. *Amended (proposed): next steps live in `Next`.*
+- **D13** A skill's default is a default: a signed decision overrides it, a reason Claude finds is a proposed decision. *Amended 2026-12-30, for R8: Claude builds on a better choice and reports it, asking first only where it is dear to undo, touches security or money, or overturns a signed decision. Proposed: a skill gives the aim and the reason, and fixes steps only where a real failure showed they matter; a model, effort, tool or count is a dated default, never a ceiling; safety, money and the user's limits stay fixed; issue 222.*
+- **D23** A trigger suite per plugin at `plugins/<plugin>/evals/`.
+- **D24** Every sweep lands as one pull request.
+- **D25** a `Stop` hook prompts for unfiled gaps, kept until others use the plugin, then removed (2026-12-30).
+- **D33** it goes to the owning plugin's repository, or a file where it must not be public. *Amended 2026-12-30, for R3: only where the user can push, else reported.*
+- **D39** A requirement is verified by behaviour.
+- **D42** No skill names a model in its frontmatter.
+- **D44** Nothing in the repo tells the owner's machines apart.
+- **D54** Word budgets for the always-on files and the README; an addition says what it removed; **D81, D91, D95, D106, D115** raised them.
+- **D61** The owning account is named only where an install needs it *(proposed: `author.name` reads `claude contributors`)*.
+- **D63** A description under 500 characters, never past 1,000.
+- **D64** a should-not-trigger case only beside a near neighbour.
+- **D65** beside another authoring plugin, `write-plugin` sets what a skill says.
+- **D127** *(proposed)* `review-plugin` says how a sweep is run and checked, over a coordinator's memory; issue 166.
+- **D128** *(proposed)* This repo keeps the three records; issue 167.
+- **D130** no coverage map, by the owner on 2026-12-30, over keeping one in step by hand: its grades repeated `verification.csv` and its gaps the open issues; each record answers one question (D75); issue 220.
+- **D142** *(proposed)* A skill fires at a moment the session sees before acting, named alike in its description and context line, and invokes the next skill, over topic triggers, which left four skills unloaded in two builds; `write-plugin`; issue 181.
+- **D148** *(proposed; model and effort now D162's)* Preset agents in `agents/` carry a role's brief, tools and preloaded skills, over relying on triggers, which work in subagents and often miss in the main session; `develop-plugin` has one, a fresh reader, over six hard to tell apart.
+- **D149** A `MAP.md` beside each skill says what each section adds and holds; `write-plugin` owns how a skill is changed and `review-plugin` how improvement is run; over a third maintenance skill.
+- **D150** *(proposed; supersedes D40)* Skill edits are kept small, a file rewritten whole only with every rule accounted for (R26), and proved by behaviour tests against plain Claude, some hidden from the editor, with separate agents to test, edit and judge; over trigger cases alone.
+- **D153** Better ideas (R2) are listed, never built unasked, over building them: extras nobody asked for are a common complaint.
+- **D154** `develop-plugin` merges its own fixes once it passes `upkeep` twice running on fresh issues *(the exam's form proposed)*, never a change to a skill's purpose, money or security, over the owner merging each.
+- **D161** *(proposed)* How to choose checks (R13) is written once, in `plan-project`, and what is special to skills in `run-tests.md`, over leaving it to Claude: the first rebuild spent about $248 on tests that missed what the plugins are for; issues 212 and 216.
+- **D164** A rule enters a skill once Claude has failed without it, and may leave when a new model passes its case three times without it; the owner's choices, facts and safety are exempt (2026-12-30).
+- **D222** no plugin holds a count or a list of the others, since each is now developed on its own, and what they all inject is read together so that none repeats or contradicts another (the owner, 2027-01-01).
 
 ## Delivery
 
