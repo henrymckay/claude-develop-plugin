@@ -269,7 +269,7 @@ def check_cases(plugin):
             continue
         if not tried:
             yield f"{case}: no line on its rough try"
-        elif re.search(r"^description:[ \t]*[^\s>|'\"].*?Tried ", fields, re.DOTALL | re.MULTILINE):
+        elif re.search(r"^description:\s*(?![\s>|'\"]).*?Tried ", fields, re.DOTALL | re.MULTILINE):
             yield f"{case}: the line on its rough try breaks an unfolded description, so write that as `>-`"
         elif tried[1] != "fell short" and "guard" not in tags:
             yield f"{case}: passed its rough try and is not tagged `guard`"
