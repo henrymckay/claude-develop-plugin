@@ -47,4 +47,4 @@ agents,cache_read,cache_write,dollars,effort,input,model,output,session,source,s
 ,,,2.75,medium,,claude-opus-5-6,,,the test sessions' own totals,"0.8 M7: the first draft on a phone, and on five merges",2027-01-01,
 ,,,5.27,medium,,claude-opus-5-6,,,"claude plugin eval's and the test sessions' own totals, Sonnet 5.6 judging included","0.8 M7: the kept cases, the phone again, one edit",2027-01-01,
 1,,,0.16,xhigh,,claude-opus-5-6,,,"the writer's session's own total, less its first two rounds",0.8 M7: the last four phrases,2027-01-01,
-2,,,10.69,xhigh,,claude-opus-5-6,,3c310f84-613d-47a6-9293-07f719b1bba7,"costs.py on the session, less the challenge, the merge estimated","0.8 M6 and M7: coordinator, with two fresh readers",2027-01-01,
+2,,,12.58,xhigh,,claude-opus-5-6,,3c310f84-613d-47a6-9293-07f719b1bba7,"costs.py on the session, less the challenge, this last correction estimated","0.8 M6 and M7: coordinator, with two fresh readers",2027-01-01,
