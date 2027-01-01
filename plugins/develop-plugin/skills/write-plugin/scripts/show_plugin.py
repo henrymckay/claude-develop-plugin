@@ -434,7 +434,7 @@ def show_skill(plugin, skill, asked):
     if user_starts(skill):
         yield f"**Loads only when you type its name**, `{name}`: Claude never loads it by itself.\n"
     else:
-        yield f"**Loads on its description**: {split_sentence(said)[1] or said or NOT_SAID}\n"
+        yield f"**Loads on its description**: {said or NOT_SAID}\n"
     yield from (f"**Loads on the start-up text**: {line}\n" for line in startup_lines(plugin, name))
     if not sections:
         yield "It has no `MAP.md`, so no file says what a section gets Claude to do or whether it is tested.\n"

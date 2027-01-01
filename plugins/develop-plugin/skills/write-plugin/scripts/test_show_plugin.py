@@ -275,10 +275,12 @@ class ShowPlugin(unittest.TestCase):
         )
 
     def test_a_skill_shows_what_loads_it_and_what_its_sections_do(self):
-        printed = show(PLUGIN)[1]
+        said = 'Load before you "write to the council". How to write a letter.'
+        skill = PLUGIN[SKILL_FILE].replace(DESCRIPTION, f"description: {said}")
+        printed = show(PLUGIN | {SKILL_FILE: skill})[1]
         self.assert_shows(
             printed,
-            '**Loads on its description**: Load it before "write to the council".\n',
+            f"**Loads on its description**: {said}\n",
             "**Loads on the start-up text**: before any letter.\n",
             "| Write the subject | Says | `vague-subject` |  |",
             "| Pick the readers | Picks | no |  |",
